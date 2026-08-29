@@ -116,5 +116,18 @@ const canonicalURL = new URL(
         revealElements.forEach((el) => observer.observe(el));
       });
     </script>
+
+    <!-- Ko-fi Support Widget -->
+    <script
+      is:inline
+      src="https://storage.ko-fi.com/cdn/scripts/overlay-widget.js"></script>
+    <script is:inline>
+      kofiWidgetOverlay.draw("thehackersbrain", {
+        type: "floating-chat",
+        "floating-chat.donateButton.text": "Support Us",
+        "floating-chat.donateButton.background-color": "#323842",
+        "floating-chat.donateButton.text-color": "#fff",
+      });
+    </script>
   </body>
 </html>
