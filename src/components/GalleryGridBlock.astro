@@ -1,5 +1,5 @@
 ---
-import { Maximize2, MonitorSmartphone, Send, X } from "lucide-react";
+import { ArrowRight, Maximize2, MonitorSmartphone, Send, X } from "lucide-react";
 import DiscordIcon from "./DiscordIcon.tsx";
 import { DISCORD_URL, REDDIT_URL } from "../lib/links";
 import BgArt from "./BgArt.astro";
@@ -13,6 +13,14 @@ const screenshots = [
   { src: "/images/hyprland.png", alt: "BerserkArch Hyprland Desktop", label: "04_HYPRLAND", name: "Hyprland", title: "DESKTOP / HYPRLAND", desc: "Dynamic tiling Wayland compositor. Smooth animations, GPU-accelerated." },
   { src: "/images/i3wm.png", alt: "BerserkArch I3WM Desktop", label: "05_I3WM", name: "i3wm", title: "DESKTOP / I3WM", desc: "A tiling window manager that gives you full control over your desktop. Perfect for power users." },
   { src: "/images/dwm.png", alt: "BerserkArch DWM Desktop", label: "06_DWM", name: "dwm", title: "DESKTOP / DWM", desc: "A minimalist and highly efficient window manager." },
+];
+
+// The Berserker desktop shell, shown on the i3 edition
+const shellShots = [
+  { src: "/images/i3wm-4.png", alt: "Berserker dashboard with calendar, weather and focus timer", name: "Dashboard", desc: "Media, calendar, weather and a focus timer, one key away." },
+  { src: "/images/i3wm-1.png", alt: "Berserker network panel showing the wired connection", name: "Network panel", desc: "Interfaces, addresses and gateway; click an address to copy it." },
+  { src: "/images/i3wm-2.png", alt: "Berserker wallpaper picker", name: "Wallpaper picker", desc: "Browse and apply wallpapers; the shell's colours follow." },
+  { src: "/images/i3wm-3.png", alt: "Berserker system monitor with CPU, memory and disk usage", name: "System monitor", desc: "Live CPU, memory and disk usage in the sidebar." },
 ];
 ---
 
@@ -63,6 +71,50 @@ const screenshots = [
         </div>
       ))
     }
+  </div>
+
+  <!-- Berserker shell -->
+  <div class="mt-24">
+    <div class="reveal mb-10 flex flex-wrap items-end justify-between gap-6">
+      <div class="max-w-xl">
+        <span class="eyebrow mb-5">Desktop shell</span>
+        <h2 class="section-title mb-4 font-display text-3xl font-bold text-bone md:text-4xl">Berserker.</h2>
+        <p class="text-sm leading-relaxed text-on-surface-variant">
+          The shell on the i3 and Hyprland editions: bar, dashboard, notifications and quick settings, built on Quickshell.
+        </p>
+      </div>
+      <a href="/wiki/desktop/berserker" class="btn-outline btn-sm">
+        Read about Berserker
+        <ArrowRight className="size-3.5" aria-hidden="true" />
+      </a>
+    </div>
+    <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+      {
+        shellShots.map((shot, i) => (
+          <div class={`reveal ${i % 2 ? "reveal-delay-100" : ""} card group overflow-hidden rounded-3xl p-2 transition-all duration-300 hover:border-primary/30`}>
+            <div class="shot aspect-video border-0">
+              <img alt={shot.alt} src={shot.src} loading="lazy" />
+              <button
+                type="button"
+                class="gallery-expand absolute inset-0 flex cursor-pointer items-center justify-center border-none opacity-0 outline-none transition-opacity duration-300 group-hover:opacity-100 focus-visible:opacity-100"
+                data-src={shot.src}
+                data-alt={shot.alt}
+                data-title={`Berserker / ${shot.name}`}
+                aria-label={`Expand ${shot.name}`}
+              >
+                <span class="icon-btn size-12">
+                  <Maximize2 className="size-5" aria-hidden="true" />
+                </span>
+              </button>
+            </div>
+            <div class="px-4 pb-4 pt-5">
+              <p class="mb-1.5 text-[15px] font-medium text-on-surface">{shot.name}</p>
+              <p class="text-[13px] leading-relaxed text-on-surface-variant">{shot.desc}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
   </div>
 
   <!-- Bottom Banner -->
