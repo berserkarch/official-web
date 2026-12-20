@@ -8,6 +8,7 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
 import vercel from '@astrojs/vercel';
+import { unified } from '@astrojs/markdown-remark';
 import remarkDirective from 'remark-directive';
 import remarkAsides from './src/lib/remark-asides.mjs';
 
@@ -15,8 +16,17 @@ import remarkAsides from './src/lib/remark-asides.mjs';
 export default defineConfig({
   site: 'https://berserkarch.org',
 
+  // Astro 7 defaults to 'jsx', which strips whitespace between inline elements
+  // ("Press <kbd>Ctrl K</kbd> to" → "Press<kbd>…"). Keep the v6 behaviour.
+  compressHTML: true,
+
   vite: {
-    plugins: [tailwindcss()]
+    plugins: [tailwindcss()],
+    build: {
+      // Vite's default browser targets, so Lightning CSS keeps the vendor
+      // prefixes they need (e.g. -webkit-backdrop-filter on Safari)
+      cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'],
+    },
   },
 
   // The changelog used to be one page per repository
@@ -30,8 +40,11 @@ export default defineConfig({
   },
 
   markdown: {
-    // `:::note|tip|caution|danger` callouts in Markdown (used by the wiki)
-    remarkPlugins: [remarkDirective, remarkAsides],
+    // The remark/rehype pipeline (Astro 7's default is Sätteri, which can't run
+    // remark plugins). `:::note|tip|caution|danger` callouts are used by the wiki.
+    processor: unified({
+      remarkPlugins: [remarkDirective, remarkAsides],
+    }),
   },
 
   integrations: [react(), mdx(), sitemap()],

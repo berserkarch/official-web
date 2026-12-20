@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-The official Berserk Arch website (https://berserkarch.org). It is Astro 6 with React, Tailwind v4 and shadcn, deployed on Vercel. The workspace-level `../../CLAUDE.md` covers the rest of the distro. The README is the unchanged Astro starter.
+The official Berserk Arch website (https://berserkarch.org). It is Astro 7 (Vite 8, Rust compiler) with React, Tailwind v4 and shadcn, deployed on Vercel. The workspace-level `../../CLAUDE.md` covers the rest of the distro. The README is the unchanged Astro starter.
 
 **Division of labor:** the maintainer owns logic (API routes, data flow, behavior). Claude owns design and UI/UX, and makes those calls itself without asking the maintainer to choose between visual options.
 
@@ -16,9 +16,15 @@ npm run preview
 
 There is no lint, test or type-check setup: `astro check` would need `@astrojs/check`, which isn't installed. `npm run build` is the verification step.
 
-Requires Node ≥ 22.12. `/api/downloads` needs `KV_REST_API_URL` and `KV_REST_API_TOKEN` (Upstash Redis, provided by Vercel KV) in `.env`. Without them the Redis reads fail, so GET returns only the SourceForge count, and POST errors.
+Requires Node ≥ 22.23.4 (Astro 7). Vercel runs the API functions on its own Node version (26 at the time of the upgrade). `/api/downloads` needs `KV_REST_API_URL` and `KV_REST_API_TOKEN` (Upstash Redis, provided by Vercel KV) in `.env`. Without them the Redis reads fail, so GET returns only the SourceForge count, and POST errors.
 
 ## Architecture
+
+- **Astro 7 settings to keep** (`astro.config.mjs`):
+  - `markdown.processor: unified({...})` from `@astrojs/markdown-remark`: Astro 7's default Markdown processor (Sätteri) can't run remark plugins, and the wiki callouts need one.
+  - `compressHTML: true`: the v7 default `'jsx'` strips whitespace between inline elements and glues words together.
+  - `vite.build.cssTarget`: Vite's usual browser list, so Lightning CSS keeps `-webkit-` prefixes (Safari's `backdrop-filter`).
+  - The Rust compiler doesn't decode HTML entities in component props: write `title="A & B"`, not `title="A &amp; B"` (which renders literally).
 
 - **Pages are composed of "Block" components.** `src/pages/index.astro` is just `Home*Block` components stacked inside `Layout`. `gallery.astro` uses the `Gallery*Block` ones, and `GlobalGalleryBlock` is shared. Every page goes through `src/layouts/Layout.astro`, which holds SEO/OG meta, Google Fonts (Space Grotesk, JetBrains Mono), `Navbar`, `Footer`, `SearchModal` and the Ko-fi overlay script.
 - **Interactivity is in inline `<script>` tags, not React islands.** No component uses `client:*`. React (`FooterIcons.tsx`, `components/ui/*` shadcn) only renders static HTML. Client behavior (search modal, download progress animation, the download counter) is plain DOM scripts inside the `.astro` files. Server values reach those scripts through `define:vars`.
