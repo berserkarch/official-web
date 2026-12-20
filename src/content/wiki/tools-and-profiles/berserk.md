@@ -3,141 +3,153 @@ title: berserk — Tool Manager
 description: "berserk, Berserk Arch's offensive security tool manager: install, update and organise your toolkit from original sources."
 ---
 
-`berserk` is the tool manager that ships pre-installed on every BerserkArch system. It handles installing, updating, and removing offensive security tools — pulling from their original sources so you always get the latest version: PyPI, crates.io, GitHub releases, RubyGems, npm, and pacman. It also manages a Docker container catalog for GUI tools and isolated environments.
+`berserk` is the tool manager that ships pre-installed on every Berserk Arch system. It installs, updates and removes offensive security tools from their original sources, so you always get the latest version: PyPI (through `pipx`), Go modules, crates.io, RubyGems, npm, GitHub releases, git repositories and the system package manager. It also runs a catalog of Docker containers for GUI tools and isolated environments.
 
-You don't need to set anything up — on BerserkArch, `berserk` is ready to use out of the box.
+It isn't a replacement for `pacman`: system packages stay with pacman, and berserk handles the security tools that are better installed straight from upstream.
 
----
+On Berserk Arch, `berserk` is ready to use out of the box.
 
 ## First steps
 
-Run `berserk doctor` to confirm all backends are available, then `berserk sync` to pull the latest curated catalog:
-
 ```bash
-berserk doctor    # check pipx, cargo, go, gem, npm are installed
-berserk sync      # pull the latest tools catalog
+berserk doctor    # check the installer backends and set up PATH
+berserk sync      # fetch the latest tool catalog
 ```
 
-From there, explore what's available:
+- **`berserk doctor`** checks that every backend is installed (`pipx`, `go`, `cargo`, `gem`, `npm`, `git`), installs the helpers berserk needs (such as `cargo-install-update`), creates `/opt/berserk` for tools cloned from git, and adds the directories berserk installs into to your `PATH` in your shell's startup file (`.bashrc`, `.zshrc` or fish's `config.fish`). Open a new terminal afterwards.
+- **`berserk sync`** clones the curated catalog from [github.com/berserkarch/berserk-repo](https://github.com/berserkarch/berserk-repo) into `/usr/share/berserk`, or pulls the latest changes if it's already there.
+
+Then explore what's available:
 
 ```bash
-berserk list                   # browse every tool in the catalog
-berserk list -p                # list available profiles
-berserk list -c                # list available categories
-berserk list -d                # browse the Docker container catalog
-berserk search bloodhound      # search by name, alias, category, or description
+berserk list          # every tool in the catalog
+berserk list -p       # profiles, with how many tools each holds
+berserk list -c       # categories
+berserk list -d       # the Docker container catalog
+berserk search bloodhound
 ```
 
----
+:::note
+Some installs need root (system packages, writing to `/usr/local/bin`, `berserk sync`). berserk asks for your `sudo` password once, before a batch of installs or updates starts, so a prompt never gets lost in the middle of the output.
+:::
 
 ## Installing tools
 
-Install a specific tool by name — aliases work too:
+Install tools by name. Aliases work too (`nxc` installs `netexec`):
 
 ```bash
-berserk install <tool>
-berserk install <tool> <tool> <tool>   # multiple at once
+berserk install nuclei
+berserk install nuclei httpx ffuf      # several at once
 ```
 
-Install an entire profile in one shot — run `berserk list -p` to see what's available:
+Install a whole profile or category. `berserk list -p` and `berserk list -c` show what exists:
 
 ```bash
-berserk install --profile <name>
+berserk install --profile ad-attacks
+berserk install -c recon,web           # every tool tagged recon or web
+berserk install --all                  # the entire catalog
 ```
 
-Install everything in a category — run `berserk list -c` to see what's available:
+Not sure what you're getting? Add `--dry-run` to see what would be installed without installing anything:
 
 ```bash
-berserk install --category <name>
-berserk install --category <name> --category <name>    # combine multiple
+berserk install --profile ad-attacks --dry-run
 ```
-
-Install the full catalog:
-
-```bash
-berserk install --all
-```
-
-Not sure what you're getting? Preview first with `--dry-run`:
-
-```bash
-berserk install --profile <name> --dry-run
-berserk install --all --dry-run
-```
-
----
 
 ## Updating and removing
 
-Keep everything current:
-
 ```bash
-berserk update                       # update all backends at once
-berserk update <tool>                # update a specific tool
-berserk update --profile <name>
-berserk update --backend cargo       # update only cargo-installed tools
+berserk update                         # update everything, every backend at once
+berserk update nuclei                  # one tool
+berserk update --profile ad-attacks    # a profile
+berserk update --backend cargo         # only one backend: pipx, cargo, gem, npm, go or git
+berserk update --dry-run               # preview
 ```
 
-Remove a tool:
+A plain `berserk update` runs every backend's updater in parallel:
+
+| Backend | What runs |
+|---|---|
+| pipx | `pipx upgrade-all` |
+| cargo | `cargo install-update -a` (`berserk doctor` installs the helper) |
+| gem | `gem update` for each gem berserk installed |
+| go | `go install <package>@latest` for each Go tool berserk installed |
+| git | `git pull --ff-only` in each repository berserk cloned |
+| npm | `sudo npm update -g` |
+
+:::caution
+The npm step updates **every** globally installed npm package, not only the ones berserk installed. Use `berserk update --backend <name>` to skip it.
+:::
+
+Remove tools, or preview a removal:
 
 ```bash
-berserk remove <tool>
-berserk remove <tool> <tool>
+berserk remove nuclei
+berserk remove nuclei httpx --dry-run
 ```
 
----
+Update berserk itself to the latest release:
+
+```bash
+berserk self-update
+```
 
 ## Searching and browsing
 
-```bash
-berserk search <query>                 # search across names, aliases, categories, descriptions
-berserk search -c <category>           # filter by category
-berserk search -p <profile>            # search within a profile
-berserk search -i                      # only show installed tools
-berserk search --available             # only show tools not yet installed
-berserk search info <tool>             # show source, repo, and installer details for one tool
-```
+`berserk search` ranks matches across tool names, aliases, categories and descriptions, and also searches the Docker containers by name.
 
----
+```bash
+berserk search kerberos                # free-text search
+berserk search -c recon                # filter by category
+berserk search -p ad-attacks           # only tools in a profile
+berserk search -b pipx                 # only tools from one installer
+berserk search -i                      # only tools you've installed
+berserk search --available             # only tools you haven't
+berserk search web -n 10               # at most 10 results
+berserk search info netexec            # the source, repo and installer of one tool
+```
 
 ## Profiles and categories
 
-Profiles are curated collections of tools grouped by use case — things like an OSCP loadout, an AD-attacks kit, or a web testing profile. Categories are finer-grained labels (recon, exploitation, lateral-movement, etc.) that tools are tagged with.
-
-Use the CLI to see what's currently in the catalog:
+**Profiles** are curated loadouts grouped by job, such as an AD-attacks kit or a web-testing set. A profile can include other profiles, so a big engagement profile can roll several smaller ones together. **Categories** are finer labels that tools are tagged with: `recon`, `ad`, `lateral-movement` and so on.
 
 ```bash
-berserk list -p      # all profiles with member counts
-berserk list -c      # all categories
+berserk list -p      # profiles, with member counts
+berserk list -c      # categories
 ```
 
-You can also define your own — see [Crafting your own toolkit](#crafting-your-own-toolkit).
-
----
+You can also define your own: see [Crafting your own toolkit](#crafting-your-own-toolkit).
 
 ## Docker containers
 
-`berserk` ships a curated container catalog alongside the tool catalog. Run containers directly from the catalog without needing to remember image names or flags:
+berserk ships a container catalog alongside the tools, so you can run a container without remembering its image name or flags:
 
 ```bash
 berserk list -d                              # browse the container catalog
-berserk search <query>                       # search containers by name
-berserk run <name>                           # run a container (replaces current process)
-berserk run <name> -t                        # open in a new kitty terminal window
-berserk run <name> -f "--rm --name foo"      # inject extra docker run flags
+berserk run kali-cli                         # run it in this terminal
+berserk run tor-browser -t                   # run it in a new kitty window
+berserk run kali-cli -f "--rm --name k1"     # add extra flags to `docker run`
 ```
 
-Volume paths under `~/berserk/` are created automatically before the container launches. Run `berserk --docker-clean` to stop all containers, remove all images, and wipe the local volume data.
+`berserk run` matches the name you give case-insensitively and by substring, and prefers an exact match. Folders mounted into a container under `~/berserk/` are created automatically before it starts, so data you save there persists between runs.
 
----
+:::danger
+`berserk --docker-clean` stops **all** running containers, removes **all** Docker images on the machine (not just berserk's), prunes Docker, and deletes `~/berserk/docker` and `~/berserk/containers`. Only run it when you mean to wipe Docker completely.
+:::
 
 ## Crafting your own toolkit
 
-The entire catalog is yours to extend. berserk reads from `/usr/share/berserk` by default (override with `--config <dir>`), and everything in that directory is plain YAML you can edit or add to. You can build profiles for specific engagements, add tools that aren't in the catalog, define your own categories, and wire up containers for your workflow.
+The whole catalog is plain YAML, and you can add your own tools, profiles, categories and containers.
 
-### Adding your own profile
+berserk reads its catalog from `/usr/share/berserk` (or the folder you pass with `--config <dir>`). It merges the `tools:`, `profiles:` and `categories:` sections of **every** `.yaml`/`.yml` file in that folder and its sub-folders, so the file names and layout are up to you. Docker containers are the exception: they live in the `containers/` folder.
 
-Open `/usr/share/berserk/profiles/profiles.yaml` and add your entry:
+:::tip[Keep your additions in your own files]
+`/usr/share/berserk` is a git checkout that `berserk sync` updates with `git pull`. If you edit the files that ship with it, a later sync can fail on your changes. Put your entries in a **new** file instead, such as `/usr/share/berserk/local/my-tools.yaml` (it needs `sudo`, as the folder belongs to root). Or keep a full copy of the catalog somewhere you own and point berserk at it with `--config`.
+:::
+
+berserk checks the merged catalog every time it runs. A duplicate tool name or alias, a malformed entry, or a reference to a profile or category that isn't declared anywhere stops it with an error that names the file, so mistakes show up immediately.
+
+### Your own profiles and categories
 
 ```yaml
 profiles:
@@ -147,19 +159,7 @@ profiles:
   - name: full-engagement
     description: "Everything I need on a red team op"
     includes: [ad-attacks, web, post-exploitation, credentials, recon]
-```
 
-A profile can include other profiles via `includes` — all members are resolved automatically. Install it with:
-
-```bash
-berserk install --profile iot-assessment
-```
-
-### Adding your own categories
-
-Open `/usr/share/berserk/categories.yaml` and add your labels:
-
-```yaml
 categories:
   - name: iot
     description: "IoT and embedded device testing"
@@ -167,9 +167,13 @@ categories:
     description: "Firmware analysis and extraction"
 ```
 
-### Adding your own tools
+`includes` pulls in every member of the listed profiles. Install your profile like any other:
 
-Create a new YAML file under `/usr/share/berserk/packages/` — for example `packages/my-tools.yaml`. All files in that directory are merged automatically:
+```bash
+berserk install --profile iot-assessment
+```
+
+### Your own tools
 
 ```yaml
 tools:
@@ -189,86 +193,97 @@ tools:
     aliases: [at]
 ```
 
-#### Installer quick reference
+Every tool needs a `name` and an `installer`.
 
-| Installer | What it uses | Key fields |
+#### Installers
+
+| Installer | Installs from | Needs |
 |---|---|---|
-| `pipx` | Python/PyPI | `repo: author/project` or `package: pypi-name` |
-| `go` | Go modules | `repo: projectdiscovery/nuclei/v3/cmd/nuclei` |
-| `cargo` | Rust/crates.io | `package: crate-name` (defaults to `name`) |
-| `gem` | RubyGems | `package: gem-name` (defaults to `name`) |
-| `npm` | npm | `package: npm-name` (defaults to `name`) |
-| `binary` | GitHub releases | `repo: owner/repo` + `asset_pattern: linux-amd64` |
-| `system` | pacman / apt | `arch_package: pkgname` and/or `debian_package: pkgname` |
-| `custom` | Shell commands | `steps: [cmd1, cmd2, ...]` |
+| `pipx` | PyPI or a Python repo | `repo: author/project` or `package: pypi-name` |
+| `go` | Go modules | `repo` or `package`, e.g. `repo: projectdiscovery/nuclei/v3/cmd/nuclei` |
+| `cargo` | crates.io | `package` (defaults to `name`) |
+| `gem` | RubyGems | `package` (defaults to `name`) |
+| `npm` | npm | `package` (defaults to `name`) |
+| `binary` | GitHub releases | `repo: owner/repo` and `asset_pattern`, e.g. `linux-amd64` |
+| `git` | A git repository, cloned to `/opt/berserk/<name>` | `repo: owner/repo` |
+| `system` | pacman, or apt on Debian-based systems | `arch_package` and/or `debian_package` (default to `name`) |
+| `custom` | Your own shell commands | `steps: [cmd1, cmd2, ...]` |
 
-#### Common optional fields
+#### Optional fields
 
 | Field | Effect |
 |---|---|
-| `description` | One-line description shown in `list` and `search` |
-| `category` | List of categories — must exist in `categories.yaml` |
-| `profiles` | List of profiles — must exist in `profiles.yaml` |
-| `aliases` | Alternative install names (e.g. `nxc` for `netexec`) |
-| `depends.arch` | pacman packages to install before this tool |
-| `depends.debian` | apt packages to install before this tool (also Kali/Parrot) |
-| `python_version` | pipx only — pin the Python version |
+| `description` | The one-line description shown in `list` and `search` |
+| `category` | Categories the tool belongs to (must be declared) |
+| `profiles` | Profiles the tool belongs to (must be declared) |
+| `aliases` | Other names it can be installed by |
+| `depends` | Packages to install first, per distro: `depends: {arch: [openssl], debian: [libssl-dev]}` |
+| `python_version` | `pipx` only: the Python version to use |
+| `branch` | `git` only: the branch to clone (defaults to the repo's default) |
+| `entry_scripts` | `git` only: scripts to turn into commands (see below) |
+| `runtime` | `git` only, required with `entry_scripts`: currently `python` |
+| `pip_deps` | `git` only: extra pip packages, on top of the repo's `requirements.txt` |
 
-#### One entry per installer type
+#### Python script repositories
+
+Some tools are a repository of Python scripts rather than an installable package. For those, use the `git` installer with `entry_scripts` and `runtime: python`. berserk clones the repo, creates a virtual environment for it in `/opt/berserk/venvs/<name>`, installs its `requirements.txt` (plus any `pip_deps`), and gives each script its own command in `/opt/berserk/bin`, named after the script without `.py`:
 
 ```yaml
 tools:
-  # pipx — Python tool from PyPI or a GitHub repo
-  - name: mytool
+  - name: pkinittools
+    installer: git
+    repo: dirkjanm/PKINITtools
+    entry_scripts: [gettgtpkinit.py, gets4uticket.py, getnthash.py]
+    runtime: python
+```
+
+That gives you `gettgtpkinit`, `gets4uticket` and `getnthash` as commands. `berserk update pkinittools` pulls the repo and refreshes its dependencies, and `berserk remove pkinittools` deletes the clone, the virtual environment and the commands.
+
+#### One example per installer
+
+```yaml
+tools:
+  - name: mytool              # pipx: Python, from PyPI or a GitHub repo
     installer: pipx
     repo: author/mytool
-    category: [exploitation]
-    profiles: [my-profile]
 
-  # go — installed via go install
-  - name: gobin
+  - name: gobin               # go: go install
     installer: go
     repo: author/gobin/cmd/gobin
-    category: [recon]
 
-  # cargo — Rust crate
-  - name: rusttool
+  - name: rusttool            # cargo: a Rust crate
     installer: cargo
     package: rusttool
-    category: [recon]
 
-  # gem — Ruby gem
-  - name: rubytool
+  - name: rubytool            # gem: a Ruby gem
     installer: gem
     package: rubytool
-    category: [exploitation]
     aliases: [rt]
 
-  # binary — static release downloaded from GitHub
-  - name: mytool-client
+  - name: mytool-client       # binary: a release asset from GitHub
     installer: binary
     repo: author/mytool
     asset_pattern: mytool-client_linux
-    category: [c2]
 
-  # system — pacman or apt
-  - name: systool
+  - name: sharpcollection     # git: clone a repository
+    installer: git
+    repo: flangvik/SharpCollection
+
+  - name: systool             # system: pacman or apt
     installer: system
     arch_package: systool
     debian_package: systool
-    category: [recon]
 
-  # custom — arbitrary shell steps
-  - name: my-internal-tool
+  - name: my-internal-tool    # custom: your own shell steps
     installer: custom
     steps:
-      - "git clone https://github.com/myorg/tool /opt/tool"
-      - "cd /opt/tool && make install"
+      - "git clone https://github.com/myorg/tool /tmp/tool"
+      - "cd /tmp/tool && sudo make install"
 ```
 
-### Adding your own containers
+### Your own containers
 
-Create a YAML file under `/usr/share/berserk/containers/`. Categories referenced must exist in `categories.yaml`.
+Add a YAML file under `containers/` in the catalog folder. Each file is a plain list of containers, and container names must be unique across all files:
 
 ```yaml
 - name: my-kali
@@ -277,69 +292,76 @@ Create a YAML file under `/usr/share/berserk/containers/`. Categories referenced
   command: "docker pull myuser/kali-custom"
   run: "docker run -it --rm --network host -v ~/berserk/containers/kali:/root/data myuser/kali-custom /bin/bash"
   runtime_comments:
-    - "- Data persists at ~/berserk/containers/kali between sessions"
+    - "Data persists at ~/berserk/containers/kali between sessions"
 ```
 
----
+`command` fetches the image and `run` starts it. In `run`, `~` is expanded to your home folder, while variables like `$DISPLAY` or `$(pwd)` are left for the shell, so GUI containers can use your display. `-f` adds its flags right after `docker run`, so `run` needs to contain `docker run` for `-f` to work.
 
 ## Configuration
 
-The config file lives at `/usr/share/berserk/config.yaml`. All keys are optional — omit anything you don't need.
+Settings live in `config.yaml` in the catalog folder (`/usr/share/berserk/config.yaml`). Every key is optional:
 
 ```yaml
-github_token: ""           # set this to avoid GitHub API rate limits when using binary installer
-install_dir: /usr/local/bin
-parallel: true             # install multiple tools at once
-verbose: false             # stream installer output to terminal
-docker_data_dir: ~/berserk
+github_token: ""            # default: ""
+install_dir: /usr/local/bin # default: /usr/local/bin
+parallel: false             # default: false
+verbose: false              # default: false
+docker_data_dir: ~/berserk  # default: ~/berserk
 ```
 
 | Key | Effect |
 |---|---|
-| `github_token` | GitHub personal access token — raises the download rate limit from 60 to 5000 req/h. `$GITHUB_TOKEN` in the environment overrides this. |
-| `install_dir` | Where downloaded binaries land. berserk uses `sudo` if the directory isn't user-writable. |
-| `parallel` | Run installs and updates concurrently. System package manager calls are still serialized to avoid lock conflicts. |
-| `verbose` | Show raw output from pip, cargo, go, etc. instead of capturing it. Useful for debugging a failing install. |
-| `docker_data_dir` | Root path for container volume mounts. The `--docker-clean` flag deletes `<docker_data_dir>/{docker,containers}`. |
+| `github_token` | A GitHub personal access token for the `binary` installer, which raises GitHub's download rate limit from 60 to 5,000 requests an hour. The `GITHUB_TOKEN` environment variable overrides it. |
+| `install_dir` | Where downloaded binaries go. berserk uses `sudo` when you can't write there yourself. |
+| `parallel` | Install and update several tools at once. Calls to pacman or apt still run one at a time, so they never fight over the package lock. |
+| `verbose` | Show the raw output of `pipx`, `cargo`, `go` and the rest instead of capturing it. Useful when an install fails. |
+| `docker_data_dir` | Where container data lives. `~/` means your home folder. `--docker-clean` deletes its `docker` and `containers` sub-folders. |
 
-**Global flags** (pass on any command):
+**Flags you can add to any command:**
 
 ```bash
-berserk --config /path/to/myconfig install netexec   # use a different config directory
-berserk -y install --profile recon                   # skip pacman/apt confirmation prompts
-NO_COLOR=1 berserk list                              # disable ANSI colors
+berserk --config ~/my-catalog install netexec   # use another catalog folder
+berserk -y install --profile recon              # don't stop at pacman/apt confirmation prompts
+NO_COLOR=1 berserk list                         # no colours
+berserk --version                               # which berserk you're running
 ```
-
----
 
 ## How berserk tracks what's installed
 
-Every successful install is recorded in `~/.local/state/berserk/installed.yaml`. This is how `search --installed` and `search --available` know what's on your system — rather than relying on a `$PATH` lookup, which doesn't work for tools whose installed binary name doesn't match the package name.
+Every successful install is recorded in `~/.local/state/berserk/installed.yaml` (or under `$XDG_STATE_HOME` if you set it). That's how `list`, `search -i` and `search --available` know what you have, even for tools whose commands don't match their name: `impacket` installs `secretsdump.py` and friends, never an `impacket` command.
 
-If you installed a tool before berserk knew about it, PATH lookup works as a fallback.
-
-System fallback installs (tools not in the catalog, installed via pacman/apt) are not tracked — berserk doesn't claim ownership of your OS packages.
-
----
+For tools you installed before berserk knew about them, it falls back to looking for the command on your `PATH`. Tools from the `git` installer have no such fallback, because a cloned repository puts nothing on `PATH`: a repository you cloned into `/opt/berserk` yourself won't count as installed until berserk installs it.
 
 ## Installing berserk on another system
 
-berserk comes pre-installed on BerserkArch. For Kali, Parrot, or any Arch-based system:
+berserk comes pre-installed on Berserk Arch. On Kali, Parrot or another Arch-based system, install its backends first.
 
-**Prerequisites — Arch Linux**
+**Arch-based:**
+
 ```bash
 sudo pacman -Syy rust cargo nodejs npm ruby git python-pipx go pkgconf openssl base-devel cmake make --noconfirm
 ```
 
-**Prerequisites — Kali Linux**
+**Kali and Debian-based:**
+
 ```bash
 sudo apt install golang-go cargo pipx gem ruby-dev make openssl libssl-dev -y
 ```
 
-**Install**
+**Then install berserk**, from source:
+
 ```bash
 git clone https://github.com/thehackersbrain/berserk
 cd berserk
-make install
+make install      # installs the binary to /usr/local/bin
+berserk sync      # fetches the catalog into /usr/share/berserk
+```
+
+Or with Go:
+
+```bash
+go install -v github.com/thehackersbrain/berserk@latest
 berserk sync
 ```
+
+Then run `berserk doctor` to finish setting up.
