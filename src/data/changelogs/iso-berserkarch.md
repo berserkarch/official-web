@@ -3,13 +3,124 @@ title: MainISO
 description: Changes made through-out the project life-cycle related everything.
 ---
 
-This is the changelogs for [BerserkArch VM XFCE](https://gitlab.com/berserkarch/iso-profiles/berserkarch) ISO profile
-
 # Changelog
 
 **Repository:** [berserkarch](https://gitlab.com/berserkarch/iso-profiles/berserkarch.git)
 
-**Generated:** 2025-07-31 05:36:36
+**Generated:** 2026-12-20 19:24:42
+
+## September 2026
+
+### 🔧 Other Changes
+
+- **Removed obselete package** ([c001bd3](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/c001bd3526d2510b196a994513112ec15a74102c)) - *Gaurav Raj* `2026-09-07 23:11` *(1 files, +0/-1)*
+
+## June 2026
+
+### ✨ Features
+
+- **Added the package repo - how tf I can forget to add it before....** ([2239463](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/223946330364caca00eea29437854d9d2e4d798d)) - *Gaurav Raj* `2026-06-21 14:08` *(1 files, +4/-0)*
+- **Added kernel** ([644db85](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/644db85312acaeebb2a3c0fa0495f7cf4863d86a)) - *Gaurav Raj* `2026-06-09 00:31` *(1 files, +4/-0)*
+
+## May 2026
+
+### 🚀 Major Changes
+
+- **Cleaned up version** ([12b3b70](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/12b3b70a609b47b794aa7e86376a8805fa4538af)) - *Gaurav Raj* `2026-05-17 04:50` *(47 files, +66/-1143)*
+
+### ✨ Features
+
+- **Added berserk cli** ([2d83832](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/2d838326682fb74839f8ae4c2186f1f3c129da64)) - *Gaurav Raj* `2026-05-12 01:41` *(1 files, +1/-0)*
+
+### 👷 CI/CD
+
+- **Removed the explicit permissions** ([efdc83e](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/efdc83ed4a41dd4f3639c95c73ff9db6d0cf9470)) - *Gaurav Raj* `2026-05-17 09:20` *(1 files, +2/-5)*
+
+### 📦 Dependencies
+
+- **Updated domain** ([3782bde](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/3782bde01f2ca0d8ec47901d90fd2379322d014c)) - *Gaurav Raj* `2026-05-17 08:24`
+- **Updated domain** ([d920bea](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/d920bea2bdef91218ff690cca7b059db12d09485)) - *Gaurav Raj* `2026-05-17 08:14` *(1 files, +1/-1)*
+
+### 🔧 Other Changes
+
+- **WIP on backup: 2d83832 added berserk cli** ([001dd07](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/001dd075834476359ff89dd333c6fd7a7d6cb905)) - *Gaurav Raj* `2026-05-17 09:13` *(1 files, +2/-4)*
+- **Index on backup: 2d83832 added berserk cli** ([aac78a8](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/aac78a8637ce0d9a6a8c48e03b526aadcec9b08a)) - *Gaurav Raj* `2026-05-17 09:13`
+- **Removed local signning** ([6c59ef3](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/6c59ef344966d752b71cc2b6e29a144854394a90)) - *Gaurav Raj* `2026-05-17 08:02` *(1 files, +0/-104)*
+
+## April 2026
+
+### 🔧 Other Changes
+
+- **Removed orphaned package** ([cfef61f](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/cfef61f2c5997bf6d289f7ec213b29d49120614e)) - *Gaurav Raj* `2026-04-16 18:03` *(1 files, +0/-1)*
+
+## March 2026
+
+### 🐛 Bug Fixes
+
+- **Fixed the update problem** ([19a27db](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/19a27dbdd0deffdb1cd9385f798aeb2d03d9d8a2)) - *Gaurav Raj* `2026-03-26 20:01` *(1 files, +1/-1)*
+
+### 📦 Dependencies
+
+- **Updated tld** ([f9d7e69](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/f9d7e690e58507e1e8c7f80d7e94035277e571eb)) - *Gaurav Raj* `2026-03-27 23:34` *(1 files, +4/-4)*
+- **Updated the main domain** ([04230b1](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/04230b1c186d8bf32d9617c4347e299391110482)) - *Gaurav Raj* `2026-03-24 21:46` *(1 files, +4/-4)*
+
+## February 2026
+
+### ✨ Features
+
+- **Added btweak** ([8111c5c](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/8111c5c84b9ca4d78817ae0170f6407a3f267c25)) - *Gaurav Raj* `2026-02-15 01:23` *(1 files, +1/-0)*
+
+### 🔧 Other Changes
+
+- **Berserk sddm theme** ([339c186](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/339c186890d6dc771a79fe6093c28273ad6c480e)) - *Gaurav Raj* `2026-02-15 03:55` *(1 files, +1/-0)*
+- **Removed xfce** ([585da23](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/585da23fbab48aaf5c08bf5ac106d48d03ecc382)) - *Gaurav Raj* `2026-02-12 00:52` *(1 files, +15/-15)*
+- **Other installer working now...** ([659c2ba](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/659c2badee656912814e386512116791d728dfe6)) - *Gaurav Raj* `2026-02-07 02:11` *(2 files, +20/-11)*
+
+## January 2026
+
+### 📦 Dependencies
+
+- **Updated portfolio host** ([9ca1941](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/9ca194191b2c8a57687776786d2a65005ab0f121)) - *Gaurav Raj* `2026-01-03 20:03` *(1 files, +1/-1)*
+
+## November 2025
+
+### ✨ Features
+
+- **Added a size** ([e5e1e68](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/e5e1e68760946066735db55ae462f97d964f5679)) - *Gaurav Raj* `2025-11-18 22:38` *(1 files, +3/-0)*
+- **Added trackers** ([fc6d7be](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/fc6d7bef0f637cab4209f4ed4d99a50ed79673a1)) - *Gaurav Raj* `2025-11-10 18:32` *(1 files, +20/-2)*
+- **Added checksums** ([31c7f2f](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/31c7f2fabaef13a6137f6624300eac5205526640)) - *Gaurav Raj* `2025-11-10 17:32` *(1 files, +33/-9)*
+- **Added checksums** ([f798a68](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/f798a682be35029472abb10a14c535e38a4f498f)) - *Gaurav Raj* `2025-11-10 14:13` *(1 files, +17/-2)*
+
+## October 2025
+
+### ✨ Features
+
+- **Added default zsh shell for berserkarch** ([ec481c7](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/ec481c77953c8942abcfd86f203d840d0a2fb4c9)) - *Gaurav Raj* `2025-10-16 18:06` *(1 files, +1/-1)*
+
+## September 2025
+
+### 🚀 Major Changes
+
+- **Openbox to default for openbox** ([b569e29](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/b569e2965f3d9ecafab36d9db720dc8ccb55ed23)) - *Gaurav Raj* `2025-09-30 02:01` *(34 files, +581/-97)*
+
+### ✨ Features
+
+- **Added sddm conf** ([41187e3](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/41187e3f464de3b87283b1f08bf75e537c849bae)) - *Gaurav Raj* `2025-09-25 03:57` *(1 files, +1/-1)*
+- **Added pamac** ([c332c4d](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/c332c4d2e943193859dc93a64cf1849d5f08118e)) - *Gaurav Raj* `2025-09-25 03:00` *(1 files, +1/-0)*
+- **Added sddm as main** ([c72a37f](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/c72a37fce7a55efde870932652f96142564749ee)) - *Gaurav Raj* `2025-09-25 02:36` *(2 files, +7/-5)*
+
+### 🔧 Other Changes
+
+- **Autologin for sddm on xfce** ([719a151](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/719a1517e1de7442efbd91d76d4c567c94d32cfe)) - *Gaurav Raj* `2025-09-25 19:04` *(4 files, +8/-2)*
+- **Autologin for sddm on xfce** ([2b7235a](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/2b7235aaa21cf340af0ac8a5d726815a5cb6b49f)) - *Gaurav Raj* `2025-09-25 04:59` *(1 files, +3/-0)*
+- **Removed plasm-framework5** ([437df5a](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/437df5a999190505c0470ab8646491d245ad32a9)) - *Gaurav Raj* `2025-09-25 04:33` *(1 files, +1/-1)*
+
+## August 2025
+
+### ✨ Features
+
+- **Added wallpapers pack** ([595a393](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/595a393b8cba639d6cc3e971c6e9105b9281b8d3)) - *Gaurav Raj* `2025-08-17 04:57` *(1 files, +1/-0)*
+- **Added updated release** ([3fdb18b](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/3fdb18bf937183692bbfa7eb16e14aef2ccdc0c8)) - *Gaurav Raj* `2025-08-07 12:36` *(3 files, +5/-3)*
 
 ## July 2025
 
@@ -19,6 +130,7 @@ This is the changelogs for [BerserkArch VM XFCE](https://gitlab.com/berserkarch/
 
 ### ✨ Features
 
+- **Added updated CHANGELOG.md** ([95cd9e5](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/95cd9e57174d689c088a3132742b1b79ae90ec6b)) - *Gaurav Raj* `2025-07-31 05:39` *(1 files, +58/-41)*
 - **Added autologin** ([5654d3f](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/5654d3fcd6e6ae8712e547295c7d9858bf706793)) - *Gaurav Raj* `2025-07-30 01:29` *(1 files, +6/-1)*
 - **Added user config package** ([5e295a8](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/5e295a87ee4419232632af1b8c2eff2b65f2203b)) - *Gaurav Raj* `2025-07-26 20:33` *(1 files, +1/-0)*
 - **Added default-themes package** ([55100db](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/55100db7fc8610523644661883ca37712882d874)) - *Gaurav Raj* `2025-07-26 19:47` *(1 files, +2/-1)*
@@ -71,8 +183,6 @@ This is the changelogs for [BerserkArch VM XFCE](https://gitlab.com/berserkarch/
 - **Removed redudant packages** ([6ff501c](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/6ff501cfffa1e06e7202c311d508af9ef1d1e1bd)) - *Gaurav Raj* `2025-07-26 17:22` *(1 files, +0/-2)*
 - **Removed redudant packages** ([e9c662e](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/e9c662eb6672458c9e8e96d53290273e961bd4bd)) - *Gaurav Raj* `2025-07-24 13:49` *(1 files, +3/-2)*
 - **Removed and added some packages** ([4727cca](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/4727cca41e0916509008063c9ffacf613dd1234a)) - *Gaurav Raj* `2025-07-24 02:59` *(1 files, +1/-4)*
-- **WIP on main: 198f58a rearranged packages list** ([de57157](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/de57157f170bac8ca27952dc9e2fba5ad529ab15)) - *Gaurav Raj* `2025-07-20 00:24` *(1 files, +1/-0)*
-- **Index on main: 198f58a rearranged packages list** ([965f5a2](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/965f5a2c4f220244b4469035653db733e6ab8580)) - *Gaurav Raj* `2025-07-20 00:24`
 - **Rearranged packages list** ([198f58a](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/198f58a5cf23060bab1b3ad2ce649d08c93079ca)) - *Gaurav Raj* `2025-07-19 22:18` *(1 files, +3/-3)*
 - **Removed gpg signing for quick builds and fixed delay menu show in syslinux** ([4643af5](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/4643af5dc1103502daa23f84a1b82b90db59568d)) - *Gaurav Raj* `2025-07-17 15:08` *(3 files, +5/-5)*
 - **Rearragned packages list** ([80afc3b](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/80afc3bdbc8ae6903268e67eaeb2ca1a80723e75)) - *Gaurav Raj* `2025-07-16 22:02` *(1 files, +2/-3)*
@@ -85,4 +195,3 @@ This is the changelogs for [BerserkArch VM XFCE](https://gitlab.com/berserkarch/
 - **Removed booting from opensource and nvidia drivers from syslinux** ([082caa5](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/082caa5d19700133bd652648d42c0a06f3c6e4d8)) - *Gaurav Raj* `2025-07-04 22:14` *(1 files, +18/-18)*
 - **Refractored comments** ([56a2f15](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/56a2f15bd3f941349f3ea2b341e07339136256b5)) - *Gaurav Raj* `2025-07-03 14:00` *(1 files, +1/-3)*
 - **Initial commit** ([dda0600](https://gitlab.com/berserkarch/iso-profiles/berserkarch/-/commit/dda060007a956b4d2555c67e4383aa91869d857a)) - *Gaurav Raj* `2025-07-03 01:19` *(1 files, +93/-0)*
-

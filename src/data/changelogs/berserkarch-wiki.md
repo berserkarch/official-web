@@ -7,12 +7,16 @@ description: Changes made through-out the project life-cycle related everything.
 
 **Repository:** [berserkarch-wiki](https://github.com/berserkarch/berserkarch-wiki.git)
 
-**Generated:** 2026-12-18 18:16:06
+**Generated:** 2026-12-20 19:24:41
 
 ## December 2026
 
 ### 📦 Dependencies
 
+- **Updated core changelog** ([d5f1de2](https://github.com/berserkarch/berserkarch-wiki/commit/d5f1de2a8ca183785d27a36c2cd567c95ea9f091)) - *Gaurav Raj* `2026-12-20 18:52` *(1 files, +6/-1)*
+- **Updated core changelog** ([dee6d43](https://github.com/berserkarch/berserkarch-wiki/commit/dee6d43bfa68e047bb4e413768892152d38ad58f)) - *Gaurav Raj* `2026-12-19 18:28` *(1 files, +3/-1)*
+- **Updated core changelog** ([b7f5f46](https://github.com/berserkarch/berserkarch-wiki/commit/b7f5f460b46a66bb1cbb9f7efbb9ef478744c992)) - *Gaurav Raj* `2026-12-19 18:20` *(1 files, +3/-1)*
+- **Updated changelog** ([0b6c367](https://github.com/berserkarch/berserkarch-wiki/commit/0b6c36748517a5071d2111d66407b9347e934524)) - *Gaurav Raj* `2026-12-18 18:17` *(1 files, +8/-1)*
 - **Updated extra changelog** ([9dc1da6](https://github.com/berserkarch/berserkarch-wiki/commit/9dc1da64cf15c666206dcbb3c314db489e00b4b6)) - *Gaurav Raj* `2026-12-18 18:14` *(1 files, +94/-4)*
 - **Updated core changelog** ([43aeb5f](https://github.com/berserkarch/berserkarch-wiki/commit/43aeb5f4df8dd5a2bda5e18acbf5c2edf1ec2604)) - *Gaurav Raj* `2026-12-18 17:50` *(1 files, +3/-1)*
 - **Updated core changelog** ([1e889a2](https://github.com/berserkarch/berserkarch-wiki/commit/1e889a2cb392974148e735bb19ba0d6169a5d3f7)) - *Gaurav Raj* `2026-12-18 17:38` *(1 files, +9/-1)*
@@ -20,6 +24,9 @@ description: Changes made through-out the project life-cycle related everything.
 
 ### 🔧 Other Changes
 
+- **Berserk: v0.2.6 notes, comma-separated categories, container naming** ([022b8e5](https://github.com/berserkarch/berserkarch-wiki/commit/022b8e5a884776c8dd743108f5582e45a539b91b)) - *Gaurav Raj* `2026-12-20 18:54` *(1 files, +23/-5)*
+- **Install: i3wm and hyprland run the berserker shell** ([8e20b05](https://github.com/berserkarch/berserkarch-wiki/commit/8e20b05476c9b71695a13c649a5c49919786579e)) - *Gaurav Raj* `2026-12-19 18:31` *(1 files, +2/-0)*
+- **Hyprland keybinds: Berserker shell keys, drop cliphist** ([6702614](https://github.com/berserkarch/berserkarch-wiki/commit/6702614cdcb056a806266ec3ea7bb53cd6e5e264)) - *Gaurav Raj* `2026-12-19 18:20` *(1 files, +19/-1)*
 - **Removed openbox keybinds and install entry** ([59a66ad](https://github.com/berserkarch/berserkarch-wiki/commit/59a66adb730f81b372ffb02b8eeda59368ab38f3)) - *Gaurav Raj* `2026-12-18 17:28` *(3 files, +1/-81)*
 
 ## May 2026

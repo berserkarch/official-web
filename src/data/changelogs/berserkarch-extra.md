@@ -7,9 +7,13 @@ description: Changes made through-out the project life-cycle related everything.
 
 **Repository:** [berserk-extra-src](https://gitlab.com/berserkarch/berserk-packages/berserk-extra-src.git)
 
-**Generated:** 2026-12-18 18:14:17
+**Generated:** 2026-12-20 19:24:40
 
 ## December 2026
+
+### 📦 Dependencies
+
+- **Updated changelog** ([dac37ad](https://gitlab.com/berserkarch/berserk-packages/berserk-extra-src/-/commit/dac37adb3a390e7013c9ee4ab0b7affdad9a9492)) - *Gaurav Raj* `2026-12-18 18:14` *(1 files, +94/-3)*
 
 ### 🔧 Other Changes
 

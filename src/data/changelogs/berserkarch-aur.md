@@ -7,9 +7,13 @@ description: Changes made through-out the project life-cycle related everything.
 
 **Repository:** [berserk-aur-src](https://gitlab.com/berserkarch/berserk-packages/berserk-aur-src.git)
 
-**Generated:** 2026-12-18 17:32:10
+**Generated:** 2026-12-20 19:24:41
 
 ## December 2026
+
+### 📦 Dependencies
+
+- **Updated changelog** ([c47b52c](https://gitlab.com/berserkarch/berserk-packages/berserk-aur-src/-/commit/c47b52c10185282288d5ad9e62e1044f0de05bd0)) - *Gaurav Raj* `2026-12-18 17:33` *(1 files, +21/-1)*
 
 ### 🔧 Other Changes
 
