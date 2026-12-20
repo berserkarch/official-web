@@ -1,0 +1,35 @@
+---
+/**
+ * Decorative background artwork: a dim duotone image faded out on every side.
+ * Purely decorative (empty alt, aria-hidden, no pointer events).
+ *
+ * Position and size it with `class` (e.g. "right-0 top-0 h-full").
+ * Prepare images with scripts/make-duotone.py so they sit in the site's darks.
+ */
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+
+interface Props {
+  src: ImageMetadata;
+  /** Positioning/sizing utilities; the element is already `absolute` */
+  class?: string;
+  /** 0–1, default 0.9 */
+  opacity?: number;
+  /** Responsive widths to generate */
+  widths?: number[];
+  sizes?: string;
+  /** Also show on small screens (hidden below `md` by default) */
+  mobile?: boolean;
+}
+const { src, class: className = "", opacity = 0.9, widths = [500, 900], sizes = "480px", mobile = false } = Astro.props;
+---
+
+<Image
+  src={src}
+  alt=""
+  widths={widths}
+  sizes={sizes}
+  aria-hidden="true"
+  style={`opacity:${opacity}`}
+  class:list={["art-fade pointer-events-none absolute w-auto max-w-none select-none", !mobile && "hidden md:block", className]}
+/>

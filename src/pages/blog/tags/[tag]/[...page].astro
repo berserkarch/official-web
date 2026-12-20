@@ -4,6 +4,9 @@ import { getCollection } from 'astro:content';
 import { ArrowLeft } from 'lucide-react';
 import PostCard from '../../../../components/PostCard.astro';
 import Pagination from '../../../../components/Pagination.astro';
+import BgArt from '../../../../components/BgArt.astro';
+// Gustave Doré, Paradise Lost illustration (1866). Public domain, via Wikimedia Commons.
+import burningLake from '../../../../assets/art/burning-lake-duo.webp';
 
 export async function getStaticPaths({ paginate }) {
     const allPosts = await getCollection('blog');
@@ -30,6 +33,9 @@ const posts = page.data;
 <Layout title={`BERSERK_ARCH // TAGS: ${tag}`}>
     <main class="relative mx-auto w-full max-w-5xl px-6 pb-16 pt-20">
         <div class="glow-orb -right-40 -top-40 size-[480px]" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute inset-x-0 -top-10 hidden h-[460px] overflow-hidden md:block" aria-hidden="true">
+            <BgArt src={burningLake} class="-right-6 top-0 h-full" opacity={0.6} widths={[400, 700]} sizes="340px" mobile />
+        </div>
         <a class="btn-outline btn-sm group reveal relative mb-10" href="/blog">
             <ArrowLeft className="size-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" aria-hidden="true" />
             All posts

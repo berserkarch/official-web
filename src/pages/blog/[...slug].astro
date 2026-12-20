@@ -2,6 +2,12 @@
 import Layout from '../../layouts/Layout.astro';
 import { getCollection, render } from 'astro:content';
 import { ArrowLeft } from 'lucide-react';
+import BgArt from '../../components/BgArt.astro';
+// Gustave Doré, Orlando Furioso illustration (1879). Public domain, via Wikimedia Commons.
+import seaMonster from '../../assets/art/orlando-sea-monster-duo.webp';
+// Gustave Doré, Paradise Lost illustrations (1866). Public domain, via Wikimedia Commons.
+import darkBattle from '../../assets/art/dark-battle-duo.webp';
+import crag from '../../assets/art/satan-on-the-crag-duo.webp';
 
 export async function getStaticPaths() {
     const blogEntries = await getCollection('blog');
@@ -16,7 +22,14 @@ const { Content } = await render(entry);
 
 <Layout title={`BERSERK_ARCH // ${entry.id.toUpperCase()}`}>
     <main class="relative mx-auto max-w-6xl px-6 pb-20 pt-20 reveal">
+        <div class="pointer-events-none absolute inset-y-0 left-1/2 w-screen -translate-x-1/2 overflow-hidden" aria-hidden="true">
+            <BgArt src={darkBattle} class="-left-24 top-[28%] h-[760px] xl:left-0" opacity={0.75} widths={[500, 800]} sizes="560px" />
+            <BgArt src={crag} class="-right-20 bottom-[4%] h-[720px] xl:right-0" opacity={0.8} widths={[500, 800]} sizes="560px" />
+        </div>
         <div class="glow-orb -left-40 -top-40 size-[480px]" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute inset-x-0 -top-10 hidden h-[480px] overflow-hidden md:block" aria-hidden="true">
+            <BgArt src={seaMonster} class="-right-10 top-0 h-full" opacity={0.6} widths={[400, 700]} sizes="360px" mobile />
+        </div>
 
         <!-- Back Action -->
         <a class="btn-outline btn-sm group relative mb-12" href="/blog">

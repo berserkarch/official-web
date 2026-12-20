@@ -3,6 +3,11 @@ import Layout from '../../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
 import PostCard from '../../components/PostCard.astro';
 import Pagination from '../../components/Pagination.astro';
+import BgArt from '../../components/BgArt.astro';
+// Gustave Doré, Paradise Lost illustration (1866). Public domain, via Wikimedia Commons.
+import demonHost from '../../assets/art/demon-host-duo.webp';
+// Albrecht Dürer, "The Four Horsemen" (Apocalypse, 1498). CC0, National Gallery of Art via Wikimedia Commons.
+import horsemen from '../../assets/art/four-horsemen-duo.webp';
 
 export async function getStaticPaths({ paginate }) {
     const rawPosts = await getCollection('blog');
@@ -16,7 +21,13 @@ const posts = page.data;
 
 <Layout title="BERSERK_ARCH // ARCHIVE.LOG">
     <main class="relative mx-auto w-full max-w-5xl px-6 pb-16 pt-20">
+        <div class="pointer-events-none absolute inset-y-0 left-1/2 w-screen -translate-x-1/2 overflow-hidden" aria-hidden="true">
+            <BgArt src={demonHost} class="-left-24 bottom-0 h-[700px] xl:left-0" opacity={0.75} widths={[500, 800]} sizes="560px" />
+        </div>
         <div class="glow-orb -right-40 -top-40 size-[480px]" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute inset-x-0 -top-10 hidden h-[460px] overflow-hidden md:block" aria-hidden="true">
+            <BgArt src={horsemen} class="-right-6 top-0 h-full" opacity={0.55} widths={[400, 700]} sizes="340px" mobile />
+        </div>
         <div class="reveal relative mb-12 flex flex-wrap items-end justify-between gap-4">
             <div>
                 <span class="eyebrow mb-5">Archive.log</span>

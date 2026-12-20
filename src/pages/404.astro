@@ -1,7 +1,7 @@
 ---
 import { MessageSquareWarning, SquareTerminal } from "lucide-react";
 import Layout from '../layouts/Layout.astro';
-import { Image } from "astro:assets";
+import BgArt from '../components/BgArt.astro';
 // Gustave Doré, Inferno plate 9 (Charon, 1857). Public domain, via Wikimedia Commons.
 import charon from '../assets/art/dore-charon-duo.webp';
 ---
@@ -14,14 +14,7 @@ import charon from '../assets/art/dore-charon-duo.webp';
             <div class="ghost-text -mt-10 text-[15vw] font-semibold leading-none tracking-tight">ARCH_VOID</div>
         </div>
         <div class="glow-orb left-1/2 top-1/2 size-[600px] -translate-x-1/2 -translate-y-1/2" aria-hidden="true"></div>
-        <Image
-            src={charon}
-            alt=""
-            widths={[600, 900]}
-            sizes="(min-width: 1024px) 560px, 80vw"
-            class="pointer-events-none absolute -left-16 top-1/2 h-[105%] w-auto max-w-none -translate-y-1/2 select-none opacity-80 [mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_30%,transparent_100%)]"
-            aria-hidden="true"
-        />
+        <BgArt src={charon} class="-left-16 top-1/2 h-[105%] -translate-y-1/2" opacity={0.8} widths={[600, 900]} sizes="(min-width: 1024px) 560px, 80vw" mobile />
 
         <div class="relative z-10 w-full max-w-4xl px-4">
             <div class="rounded-[2rem] border border-hairline-strong bg-background/80 p-8 backdrop-blur-xl md:p-12">

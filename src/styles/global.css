@@ -239,6 +239,11 @@ body::after {
         mask-image: linear-gradient(135deg, #000 0%, transparent 55%);
     }
 
+    /* Background artwork fade (see BgArt.astro) */
+    .art-fade {
+        mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 30%, transparent 100%);
+    }
+
     /* Ink brush underline below section titles (see BrushStroke.astro) */
     .brush {
         @apply pointer-events-none mt-3 block h-3 w-40 text-blood md:w-52;

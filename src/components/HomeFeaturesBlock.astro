@@ -2,10 +2,14 @@
 import { Feather, SquareTerminal, TriangleAlert, Zap } from "lucide-react";
 import FeatureCard from "./FeatureCard.astro";
 import BrushStroke from "./BrushStroke.astro";
+import BgArt from "./BgArt.astro";
+// Gustave Doré, Paradise Lost illustration (1866). Public domain, via Wikimedia Commons.
+import rebelAngels from "../assets/art/rebel-angels-fall-duo.webp";
 ---
 
 <!-- Features Section -->
-<section class="relative py-24">
+<section class="relative overflow-x-clip py-24">
+  <BgArt src={rebelAngels} class="-right-16 -top-4 h-[115%]" opacity={0.8} widths={[500, 800]} sizes="560px" />
   <div class="container-site">
     <div class="reveal mb-14 max-w-2xl">
       <span class="eyebrow mb-5">Core modules</span>

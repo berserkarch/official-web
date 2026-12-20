@@ -1,6 +1,6 @@
 ---
 import { MessagesSquare } from "lucide-react";
-import { Image } from "astro:assets";
+import BgArt from "./BgArt.astro";
 // Albrecht Dürer, "Knight, Death and the Devil" (1513). CC0, National Gallery of Art via Wikimedia Commons.
 import knight from "../assets/art/knight-death-devil-duo.webp";
 ---
@@ -11,14 +11,7 @@ import knight from "../assets/art/knight-death-devil-duo.webp";
   >
     <!-- Ambient light + texture -->
     <!-- Engraving as a dim blood-red duotone, faded out on every side -->
-    <Image
-      src={knight}
-      alt=""
-      widths={[480, 800]}
-      sizes="(min-width: 768px) 420px, 60vw"
-      class="pointer-events-none absolute -right-10 top-1/2 h-[130%] w-auto max-w-none -translate-y-1/2 select-none opacity-90 [mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_35%,transparent_100%)] md:right-0"
-      aria-hidden="true"
-    />
+    <BgArt src={knight} class="-right-10 top-1/2 h-[130%] -translate-y-1/2 md:right-0" widths={[480, 800]} sizes="(min-width: 768px) 420px, 60vw" mobile />
     <div class="glow-orb left-1/2 top-1/2 size-[420px] -translate-x-1/2 -translate-y-1/2 bg-blood/15" aria-hidden="true"></div>
 
     <div class="relative z-10 max-w-3xl">

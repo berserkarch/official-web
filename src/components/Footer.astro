@@ -1,11 +1,15 @@
 ---
 import FooterIcons from "./FooterIcons.tsx";
+import BgArt from "./BgArt.astro";
+// Gustave Doré, Paradise Lost illustration (1866). Public domain, via Wikimedia Commons.
+import flyingHost from "../assets/art/flying-host-duo.webp";
 ---
 
 <!-- Footer -->
-<footer class="w-full border-t border-hairline bg-surface-container-lowest/60">
+<footer class="relative w-full overflow-hidden border-t border-hairline bg-surface-container-lowest/60">
+  <BgArt src={flyingHost} class="left-1/2 top-1/2 h-[700px] -translate-x-1/2 -translate-y-[42%]" opacity={0.7} widths={[640, 1000]} sizes="640px" />
   <div
-    class="container-site flex flex-col items-center justify-between gap-6 py-10 md:flex-row"
+    class="container-site relative flex flex-col items-center justify-between gap-6 py-10 md:flex-row"
   >
     <div class="flex items-center gap-2.5 text-[13px] text-on-surface-variant">
       <span class="size-2 rounded-full bg-primary" aria-hidden="true"></span>

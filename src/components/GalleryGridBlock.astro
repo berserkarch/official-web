@@ -1,5 +1,8 @@
 ---
 import { Maximize2, MonitorSmartphone, Send, X } from "lucide-react";
+import BgArt from "./BgArt.astro";
+// Gustave Doré, Paradise Lost illustration (1866). Public domain, via Wikimedia Commons.
+import serpents from "../assets/art/serpents-duo.webp";
 
 const screenshots = [
   { src: "/images/xfce4.png", alt: "BerserkArch XFCE4 Desktop", label: "01_XFCE", name: "XFCE", title: "DESKTOP / XFCE", desc: "Lightweight, fast, and highly configurable. The default BerserkArch experience." },
@@ -12,7 +15,8 @@ const screenshots = [
 ---
 
 <!-- Gallery Grid -->
-<section class="pb-24">
+<section class="relative overflow-x-clip pb-24">
+  <BgArt src={serpents} class="-right-28 top-[18%] h-[720px]" opacity={0.8} widths={[500, 800]} sizes="560px" />
 <div class="container-site">
   <!-- DE Counter -->
   <div class="reveal mb-10 inline-flex items-center gap-3 rounded-full border border-hairline-strong bg-surface-container/60 py-1.5 pl-1.5 pr-5">

@@ -5,6 +5,9 @@
  * plays the progress animation, counts the download, then redirects.
  */
 import { BookOpen, House } from "lucide-react";
+import BgArt from "./BgArt.astro";
+// Gustave Doré, Orlando Furioso illustration (1879). Public domain, via Wikimedia Commons.
+import knights from "../assets/art/orlando-knights-duo.webp";
 
 interface Props {
   /** Name of the txt file on iso.berserkarch.org holding the link */
@@ -45,6 +48,7 @@ const { file, source } = Astro.props;
 
 <main class="relative flex min-h-[calc(100vh-76px)] flex-col items-center justify-center overflow-hidden px-6 py-20">
   <div class="glow-orb left-1/2 top-1/2 size-[640px] -translate-x-1/2 -translate-y-1/2" aria-hidden="true"></div>
+  <BgArt src={knights} class="left-1/2 top-1/2 h-[110%] -translate-x-1/2 -translate-y-1/2" widths={[600, 1000]} sizes="640px" />
 
   <div
     class="relative w-full max-w-3xl rounded-[2rem] border border-hairline-strong bg-surface-container/80 p-8 backdrop-blur-xl md:p-12"

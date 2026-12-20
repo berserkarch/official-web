@@ -1,10 +1,14 @@
 ---
+import BgArt from "./BgArt.astro";
+// Albrecht Dürer, "St. Michael Fighting the Dragon" (Apocalypse, 1498). Public domain, Library of Congress via Wikimedia Commons.
+import michael from "../assets/art/st-michael-dragon-duo.webp";
 ---
 
 <!-- Hero Section -->
 <header class="relative -mt-[76px] overflow-hidden pb-16 pt-40">
   <div class="screentone" aria-hidden="true"></div>
   <div class="glow-orb -right-32 -top-20 size-[520px]" aria-hidden="true"></div>
+  <BgArt src={michael} class="right-[4%] top-0 h-full" widths={[500, 800]} sizes="420px" />
   <div class="container-site relative z-10 flex flex-col items-start">
     <span class="eyebrow reveal mb-6">Gallery</span>
     <h1 class="reveal reveal-delay-100 font-display text-5xl font-bold leading-[1] tracking-[0.01em] text-bone md:text-7xl">

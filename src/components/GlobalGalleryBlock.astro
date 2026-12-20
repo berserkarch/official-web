@@ -1,6 +1,9 @@
 ---
 import { ArrowRight } from "lucide-react";
 import BrushStroke from "./BrushStroke.astro";
+import BgArt from "./BgArt.astro";
+// Gustave Doré, Paradise Lost illustration (1866). Public domain, via Wikimedia Commons.
+import hostOnHill from "../assets/art/host-on-the-hill-duo.webp";
 
 const screenshots = [
   {
@@ -37,7 +40,8 @@ const screenshots = [
 ---
 
 <!-- Gallery Section -->
-<section id="gallery" class="relative w-full py-20 md:py-24">
+<section id="gallery" class="relative w-full overflow-x-clip py-20 md:py-24">
+  <BgArt src={hostOnHill} class="-left-24 -top-10 h-[70%]" opacity={0.85} widths={[500, 800]} sizes="480px" />
   <div class="container-site">
     <div class="reveal mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
       <div>
