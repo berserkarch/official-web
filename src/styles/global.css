@@ -585,3 +585,15 @@ body::after {
     .kind-update { @apply text-on-surface-variant; }
     .kind-update::before { @apply bg-on-surface-variant; }
 }
+
+/* Ko-fi "Support Us" widget (Layout.astro). Its iframes hold a light document;
+   on our dark page (color-scheme: dark) the browser would give them an opaque
+   white backdrop, so match their scheme to keep them transparent. */
+.floatingchat-container,
+.floatingchat-container-mobi {
+    color-scheme: light !important;
+}
+.floatingchat-container-wrap,
+.floatingchat-container-wrap-mobi {
+    filter: drop-shadow(0 10px 24px rgb(6 6 10 / 0.5));
+}
