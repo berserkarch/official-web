@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import { ArrowUpRight, ChevronDown, Download, HardDrive, Magnet, Server, Sparkles } from "lucide-react";
 import logo from "../assets/images/logo.svg";
+import SpeedLines from "./SpeedLines.astro";
 
 const mirrors = [
   { label: "Direct ISO", hint: "Fastest · our own mirror", href: "/download", icon: Download },
@@ -13,24 +14,24 @@ const mirrors = [
 
 <!-- Hero Section -->
 <section
-  class="relative -mt-[76px] flex min-h-[min(85svh,800px)] flex-col justify-center pb-20 pt-36 md:min-h-[min(920px,100svh)] md:pb-24"
+  class="relative -mt-[76px] flex overflow-x-clip min-h-[min(85svh,800px)] flex-col justify-center pb-20 pt-36 md:min-h-[min(920px,100svh)] md:pb-24"
 >
-  <!-- Ambient light + texture: clipped in their own layer so the ISO menu can overflow the section -->
+  <!-- Ambient texture: clipped in their own layer so the ISO menu can overflow the section -->
   <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-    <div class="dot-grid"></div>
-    <div class="glow-orb -right-40 top-10 size-[640px]"></div>
+    <div class="screentone"></div>
     <div class="absolute inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent to-background"></div>
   </div>
 
   <div class="container-site relative z-10 flex items-center justify-between gap-12">
-    <!-- Background mark, kept inside the content column -->
-    <div class="pointer-events-none absolute -right-6 top-1/2 hidden -translate-y-1/2 opacity-[0.06] lg:block" aria-hidden="true">
-      <Image src={logo} alt="" width={520} height={520} />
+    <!-- Background mark (original logo, untouched) with faint manga focus lines around it -->
+    <div class="pointer-events-none absolute -right-6 top-1/2 hidden size-[520px] -translate-y-1/2 lg:block" aria-hidden="true">
+      <SpeedLines class="absolute left-1/2 top-1/2 size-[240%] -translate-x-1/2 -translate-y-1/2 text-bone/[0.04] [mask-image:radial-gradient(circle,#000_22%,transparent_60%)]" inner={0.26} count={170} />
+      <Image src={logo} alt="" width={520} height={520} class="relative opacity-[0.06]" />
     </div>
     <div class="relative max-w-4xl">
       <span class="eyebrow reveal mb-8">For hackers, by hackers</span>
       <h1
-        class="reveal mb-6 text-6xl font-semibold leading-[0.95] tracking-[-0.045em] text-on-background md:text-8xl"
+        class="reveal mb-6 font-display text-6xl font-bold leading-[0.95] tracking-[0.01em] text-bone md:text-8xl"
       >
         Berserk <span class="text-primary">Arch</span>
       </h1>

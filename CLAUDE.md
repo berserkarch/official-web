@@ -33,8 +33,13 @@ Requires Node ≥ 22.12. `/api/downloads` needs `KV_REST_API_URL` and `KV_REST_A
 - **Palette is the berserker shell's panel colours** (the maintainer picked these from their desktop). Tokens are in `src/styles/global.css`:
   - Deep navy-black surfaces: page `#191a25`, cards `surface-container` `#20222d`, raised `surface-container-high` `#272937`, terminals `surface-container-lowest` `#13141c`.
   - Blue-grey text: `on-surface` for primary text, `on-surface-variant` (`#9aa1bd`) for secondary, `subtle` for tertiary.
-  - One periwinkle accent, `primary` (`#87abf8`). Main buttons are filled periwinkle with dark `on-primary` text. Otherwise use the accent sparingly.
-  - No glows, coloured text-shadows or gradient text. Status colours are `danger`, `error` and `warning`.
+  - Accent is Eclipse crimson: `primary` (`#e0625a`) for text, links and markers, `blood` (`#b3302b`) for filled buttons with `on-blood` text. `bone` (`#e9e2d6`) is for display headings. (`dev` had periwinkle `#87abf8` before the berserk-flare branch.)
+  - No neon glows or gradient text. The only red light allowed is the hero eclipse and the CTA's faint blood glow. Status colours are `danger`, `error` and `warning`.
+- **Berserk (manga) flair**, evoked rather than copied. Don't use Miura's artwork, characters or the Brand of Sacrifice symbol.
+  - Big headings use `font-display` (Cinzel, an inscriptional serif) in `text-bone`. Body text and UI stay in Geist.
+  - Textures: `screentone` (halftone fade), `SpeedLines.astro` (seeded manga focus lines), `BrushStroke.astro` (ink underline under `section-title`), and a page-wide paper grain (`body::after`).
+  - The hero logo stays the original dragon as a faint mark, with focus lines around it. Don't recolour or recompose the logo (an eclipse treatment was tried and rejected).
+  - **Images: never use actual Berserk manga art.** It's copyrighted, and the maintainer's OK doesn't cover it. Use public-domain engravings that fit the mood instead, rendered as dim duotones remapped into the site's darks and faded with a radial mask. Keep them minimal and in backgrounds only. Current ones live in `src/assets/art/`, with their source noted in a code comment where they're imported: Dürer's *Knight, Death and the Devil* (CC0, NGA) behind the home CTA, and Doré's *Inferno* Charon plate (public domain) behind the 404.
   - Rejected along the way: neon cyan, near-black `#0b0c0e` (too dark), slate `#222431` (too blue/light), and charcoal + lavender.
 - **Type:** Geist (sans) and Geist Mono, self-hosted through `@fontsource-variable` and imported in `Layout.astro` (there are no Google Fonts).
   - Headings are `font-semibold` with tight negative tracking and sentence case. Don't use all-caps `font-black`.

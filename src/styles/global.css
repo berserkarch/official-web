@@ -6,13 +6,15 @@
 
 @theme inline {
     /*
-     * Palette: the berserker shell's panel colours (deep navy-black), blue-grey text, periwinkle accent.
+     * Palette: the berserker shell's panel colours (deep navy-black), blue-grey text,
+ * Eclipse-crimson accent (berserk-flare branch).
      * The accent is used sparingly (links, active states, small markers) — no glows.
      * To retint the site, change --primary (and --ring) in :root below.
      */
     --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
     --font-mono: "Geist Mono Variable", ui-monospace, "SFMono-Regular", monospace;
-    --font-headline: var(--font-sans);
+    --font-display: "Cinzel Variable", "Cinzel", ui-serif, Georgia, serif;
+    --font-headline: var(--font-display);
     --font-body: var(--font-sans);
     --font-label: var(--font-sans);
 
@@ -50,24 +52,29 @@
     --color-inverse-surface: #e4e7f2;
     --color-inverse-on-surface: #20222d;
 
-    /* Accent (periwinkle, the shell's active-toggle colour) */
-    --color-primary-fixed: #b4c9fb;
+    /* Accent: Eclipse crimson.
+       primary = readable crimson for text/markers; blood = deep fill for buttons. */
+    --color-blood: #b3302b;
+    --color-blood-bright: #c93b34;
+    --color-on-blood: #fdf1ef;
+    --color-bone: #e9e2d6;
+    --color-primary-fixed: #f2a59e;
     --color-primary-fixed-dim: var(--primary);
-    --color-primary-container: #25314a;
-    --color-on-primary: #141a2b;
-    --color-on-primary-fixed: #141a2b;
-    --color-on-primary-container: #b4c9fb;
-    --color-on-primary-fixed-variant: #25314a;
-    --color-inverse-primary: #4a6bb5;
+    --color-primary-container: #3b1a1f;
+    --color-on-primary: #1a0b0c;
+    --color-on-primary-fixed: #1a0b0c;
+    --color-on-primary-container: #f2a59e;
+    --color-on-primary-fixed-variant: #3b1a1f;
+    --color-inverse-primary: #8f2520;
     --color-surface-tint: var(--primary);
     --color-tertiary: var(--primary);
-    --color-tertiary-fixed: #b4c9fb;
+    --color-tertiary-fixed: #f2a59e;
     --color-tertiary-fixed-dim: var(--primary);
-    --color-tertiary-container: #25314a;
-    --color-on-tertiary: #141a2b;
-    --color-on-tertiary-container: #b4c9fb;
-    --color-on-tertiary-fixed: #141a2b;
-    --color-on-tertiary-fixed-variant: #25314a;
+    --color-tertiary-container: #3b1a1f;
+    --color-on-tertiary: #1a0b0c;
+    --color-on-tertiary-container: #f2a59e;
+    --color-on-tertiary-fixed: #1a0b0c;
+    --color-on-tertiary-fixed-variant: #3b1a1f;
 
     /* Light neutral (kept for rare high-contrast use) */
     --color-ink: #e4e7f2;
@@ -103,8 +110,8 @@
     --card-foreground: #e4e7f2;
     --popover: #20222d;
     --popover-foreground: #e4e7f2;
-    --primary: #87abf8;
-    --primary-foreground: #141a2b;
+    --primary: #e0625a;
+    --primary-foreground: #1a0b0c;
     --secondary: #272937;
     --secondary-foreground: #e4e7f2;
     --muted: #1c1d29;
@@ -114,8 +121,19 @@
     --destructive: #ee7d8f;
     --border: #2f3242;
     --input: #20222d;
-    --ring: #87abf8;
+    --ring: #e0625a;
     --radius: 0.75rem;
+}
+
+/* Faint ink-on-paper grain over the whole page */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 @layer base {
@@ -154,7 +172,7 @@
 
     /* ── Buttons ─────────────────────────────────────────────── */
     .btn-primary {
-        @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-on-primary transition-all duration-200 ease-out hover:bg-primary-fixed active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary;
+        @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-blood px-6 py-3 text-sm font-medium text-on-blood transition-all duration-200 ease-out hover:bg-blood-bright active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary;
     }
     .btn-outline {
         @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-hairline-strong bg-surface-container/60 px-6 py-3 text-sm font-medium text-on-surface transition-all duration-200 ease-out hover:border-white/20 hover:bg-surface-container-high active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary;
@@ -198,7 +216,7 @@
         @apply rounded-md border border-hairline-strong bg-surface-container-high px-1.5 py-0.5 font-mono text-[10px] text-on-surface-variant;
     }
     .section-title {
-        @apply text-3xl font-semibold tracking-[-0.03em] text-on-surface md:text-[2.75rem] md:leading-[1.1];
+        @apply font-display text-3xl font-bold tracking-[0.01em] text-bone md:text-[2.6rem] md:leading-[1.1];
     }
 
     /* ── Decoration (all pointer-events: none) ───────────────── */
@@ -209,9 +227,21 @@
     /* Dot grid that fades out toward the edges */
     .dot-grid {
         @apply pointer-events-none absolute inset-0;
-        background-image: radial-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px);
-        background-size: 22px 22px;
-        mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+        background-image: radial-gradient(circle, rgb(233 226 214 / 0.075) 1.2px, transparent 1.7px);
+        background-size: 7px 7px;
+        mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 72%);
+    }
+    /* Manga screentone gradient: dense in one corner, fading out */
+    .screentone {
+        @apply pointer-events-none absolute inset-0;
+        background-image: radial-gradient(circle, rgb(233 226 214 / 0.09) 1.3px, transparent 1.8px);
+        background-size: 7px 7px;
+        mask-image: linear-gradient(135deg, #000 0%, transparent 55%);
+    }
+
+    /* Ink brush underline below section titles (see BrushStroke.astro) */
+    .brush {
+        @apply pointer-events-none mt-3 block h-3 w-40 text-blood md:w-52;
     }
 
     /* Terminal window chrome */
@@ -231,6 +261,18 @@
 
     .feature-card {
         @apply flex h-full flex-col rounded-3xl border border-hairline bg-surface-container/70 p-8 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-white/12 hover:bg-surface-container-high hover:shadow-[0_24px_48px_-28px_rgba(6,6,10,0.6)];
+    }
+
+    .feature-card {
+        position: relative;
+        overflow: hidden;
+    }
+    .feature-card::before {
+        content: "";
+        @apply absolute inset-x-8 top-0 h-px origin-left scale-x-0 bg-linear-to-r from-blood via-primary/60 to-transparent transition-transform duration-500 ease-out;
+    }
+    .feature-card:hover::before {
+        @apply scale-x-100;
     }
 
     /* Screenshot tile: dimmed until hovered */
@@ -341,7 +383,7 @@
 
     /* Headings */
     .mdx-content h1, .mdx-content h2, .mdx-content h3, .mdx-content h4 {
-        @apply font-semibold tracking-[-0.02em] text-on-surface mt-12 mb-4;
+        @apply font-display font-bold tracking-[0.01em] text-bone mt-12 mb-4;
     }
 
     .mdx-content h1 { @apply text-3xl md:text-4xl; }

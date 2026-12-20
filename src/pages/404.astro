@@ -1,6 +1,9 @@
 ---
 import { MessageSquareWarning, SquareTerminal } from "lucide-react";
 import Layout from '../layouts/Layout.astro';
+import { Image } from "astro:assets";
+// Gustave Doré, Inferno plate 9 (Charon, 1857). Public domain, via Wikimedia Commons.
+import charon from '../assets/art/dore-charon-duo.webp';
 ---
 
 <Layout title="BERSERK_ARCH // 404">
@@ -11,12 +14,20 @@ import Layout from '../layouts/Layout.astro';
             <div class="ghost-text -mt-10 text-[15vw] font-semibold leading-none tracking-tight">ARCH_VOID</div>
         </div>
         <div class="glow-orb left-1/2 top-1/2 size-[600px] -translate-x-1/2 -translate-y-1/2" aria-hidden="true"></div>
+        <Image
+            src={charon}
+            alt=""
+            widths={[600, 900]}
+            sizes="(min-width: 1024px) 560px, 80vw"
+            class="pointer-events-none absolute -left-16 top-1/2 h-[105%] w-auto max-w-none -translate-y-1/2 select-none opacity-80 [mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_30%,transparent_100%)]"
+            aria-hidden="true"
+        />
 
         <div class="relative z-10 w-full max-w-4xl px-4">
             <div class="rounded-[2rem] border border-hairline-strong bg-background/80 p-8 backdrop-blur-xl md:p-12">
                 <div class="flex flex-col items-center gap-6 text-center">
                     <div class="reveal space-y-4">
-                        <h1 class="text-8xl font-semibold leading-none tracking-[-0.06em] text-on-surface md:text-[11rem]">404</h1>
+                        <h1 class="font-display text-8xl font-bold leading-none text-bone md:text-[11rem]">404</h1>
                         <span class="inline-flex items-center gap-2 rounded-full border border-danger/20 bg-danger/10 px-4 py-1.5 font-mono text-xs tracking-[0.12em] text-error">
                             <span class="size-1.5 animate-pulse rounded-full bg-danger"></span>
                             CRITICAL_ERROR: RESOURCE_NOT_FOUND

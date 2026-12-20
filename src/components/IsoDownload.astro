@@ -52,7 +52,7 @@ const { file, source } = Astro.props;
     <!-- Header -->
     <div class="mb-12">
       <span class="eyebrow mb-5">System requisition</span>
-      <h1 class="text-4xl font-semibold leading-none tracking-[-0.035em] text-on-surface md:text-5xl">
+      <h1 class="font-display text-4xl font-bold leading-none text-bone md:text-5xl">
         Preparing your download
       </h1>
     </div>
@@ -99,7 +99,7 @@ const { file, source } = Astro.props;
 </main>
 
   <script define:vars={{ file, source }}>
-    const PRIMARY = "#87abf8"; // --primary
+    const PRIMARY = "#b3302b"; // --color-blood
     const segments = Array.from(document.querySelectorAll(".segment-block"));
     const pctLabel = document.getElementById("pct-label");
     const statusLine = document.getElementById("status-line");
