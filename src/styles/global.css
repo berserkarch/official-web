@@ -5,8 +5,18 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    /* ShadCN Core */
-    --font-sans: "Space Grotesk", monospace;
+    /*
+     * Palette: the berserker shell's panel colours (deep navy-black), blue-grey text, periwinkle accent.
+     * The accent is used sparingly (links, active states, small markers) — no glows.
+     * To retint the site, change --primary (and --ring) in :root below.
+     */
+    --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "Geist Mono Variable", ui-monospace, "SFMono-Regular", monospace;
+    --font-headline: var(--font-sans);
+    --font-body: var(--font-sans);
+    --font-label: var(--font-sans);
+
+    /* shadcn core */
     --color-background: var(--background);
     --color-foreground: var(--foreground);
     --color-border: var(--border);
@@ -20,84 +30,91 @@
     --radius-md: calc(var(--radius) * 0.8);
     --radius-lg: var(--radius);
 
-    /* Berserk Theme Extensions */
-    --color-surface-container-low: #111318;
-    --color-on-primary-fixed: #002026;
-    --color-inverse-surface: #e2e2e2;
-    --color-on-background: #e2e2e2;
-    --color-inverse-primary: #006775;
-    --color-secondary: #c8c6c6;
-    --color-error-container: #93000a;
-    --color-on-tertiary-container: #8be9fd;
-    --color-primary: #8be9fd;
-    --color-on-tertiary-fixed-variant: #004e59;
-    --color-primary-fixed: #bcdeff;
-    --color-on-error-container: #ffdad6;
-    --color-primary-container: #004e59;
-    --color-outline-variant: #3c5054;
-    --color-background: #0b0c0e;
-    --color-on-error: #690005;
-    --color-inverse-on-surface: #1a1c22;
-    --color-surface-variant: #1e2028;
-    --color-tertiary-container: #004e59;
-    --color-on-tertiary: #00363d;
-    --color-on-primary-fixed-variant: #004e59;
-    --color-error: #ffb4ab;
-    --color-on-primary-container: #8be9fd;
-    --color-on-secondary: #1a1c22;
-    --color-on-secondary-container: #b6b5b4;
-    --color-surface-dim: #08090b;
-    --color-tertiary: #8be9fd;
-    --color-surface-tint: #8be9fd;
-    --color-surface-bright: #252830;
-    --color-on-surface-variant: #b8dee3;
-    --color-secondary-fixed-dim: #c8c6c6;
-    --color-surface-container-high: #1a1c22;
-    --color-primary-fixed-dim: #8be9fd;
-    --color-outline: #84a4aa;
-    --color-on-primary: #00363d;
-    --color-tertiary-fixed-dim: #8be9fd;
-    --color-secondary-container: #2b303b;
-    --color-on-secondary-fixed-variant: #2b303b;
-    --color-surface: #0b0c0e;
-    --color-secondary-fixed: #e4e2e1;
-    --color-surface-container: #14161b;
-    --color-tertiary-fixed: #bcdeff;
-    --color-on-tertiary-fixed: #002026;
-    --color-surface-container-lowest: #060709;
-    --color-on-surface: #e2e2e2;
-    --color-surface-container-highest: #21262d;
-    --color-on-secondary-fixed: #1b1c1c;
+    /* Surfaces, darkest → lightest. Taken from the berserker shell's panels:
+       panel #191a25, card #20222d, raised #272937. */
+    --color-surface-container-lowest: #13141c;
+    --color-surface-dim: #13141c;
+    --color-surface: #191a25;
+    --color-surface-container-low: #1c1d29;
+    --color-surface-container: #20222d;
+    --color-surface-container-high: #272937;
+    --color-surface-container-highest: #2f3242;
+    --color-surface-bright: #383b4d;
+    --color-surface-variant: #2f3242;
 
-    --font-headline: "Space Grotesk", sans-serif;
-    --font-body: "Space Grotesk", sans-serif;
-    --font-label: "Space Grotesk", sans-serif;
-    --font-mono: "JetBrains Mono", monospace;
+    /* Text (cool blue-grey, as in the shell) */
+    --color-on-background: #e4e7f2;
+    --color-on-surface: #e4e7f2;
+    --color-on-surface-variant: #9aa1bd;
+    --color-subtle: #6c7290;
+    --color-inverse-surface: #e4e7f2;
+    --color-inverse-on-surface: #20222d;
 
-    /* Soft UI: faint neutral hairlines; cyan is reserved for hover/focus/active */
-    --color-hairline: rgb(255 255 255 / 0.07);
-    --color-hairline-strong: rgb(255 255 255 / 0.12);
+    /* Accent (periwinkle, the shell's active-toggle colour) */
+    --color-primary-fixed: #b4c9fb;
+    --color-primary-fixed-dim: var(--primary);
+    --color-primary-container: #25314a;
+    --color-on-primary: #141a2b;
+    --color-on-primary-fixed: #141a2b;
+    --color-on-primary-container: #b4c9fb;
+    --color-on-primary-fixed-variant: #25314a;
+    --color-inverse-primary: #4a6bb5;
+    --color-surface-tint: var(--primary);
+    --color-tertiary: var(--primary);
+    --color-tertiary-fixed: #b4c9fb;
+    --color-tertiary-fixed-dim: var(--primary);
+    --color-tertiary-container: #25314a;
+    --color-on-tertiary: #141a2b;
+    --color-on-tertiary-container: #b4c9fb;
+    --color-on-tertiary-fixed: #141a2b;
+    --color-on-tertiary-fixed-variant: #25314a;
+
+    /* Light neutral (kept for rare high-contrast use) */
+    --color-ink: #e4e7f2;
+
+    /* Neutral secondaries */
+    --color-secondary-fixed: #dfe3f0;
+    --color-secondary-fixed-dim: #c0c6da;
+    --color-secondary-container: #2f3242;
+    --color-on-secondary: #20222d;
+    --color-on-secondary-container: #b6bcd2;
+    --color-on-secondary-fixed: #20222d;
+    --color-on-secondary-fixed-variant: #2f3242;
+
+    /* Lines */
+    --color-outline: #6c7290;
+    --color-outline-variant: #2f3242;
+    --color-hairline: rgb(255 255 255 / 0.06);
+    --color-hairline-strong: rgb(255 255 255 / 0.11);
+
+    /* Status */
+    --color-error: #f2a0ad;
+    --color-error-container: #4a2229;
+    --color-on-error: #2a1116;
+    --color-on-error-container: #f8d0d6;
+    --color-danger: #ee7d8f;
+    --color-warning: #e6c384;
 }
 
 :root, .dark {
-    --background: #0b0c0e;
-    --foreground: #e2e2e2;
-    --card: #14161b;
-    --card-foreground: #e2e2e2;
-    --popover: #14161b;
-    --popover-foreground: #e2e2e2;
-    --primary: #8be9fd;
-    --primary-foreground: #002026;
-    --secondary: #1a1c22;
-    --secondary-foreground: #e2e2e2;
-    --muted: #111318;
-    --muted-foreground: #808080;
-    --accent: #1a1c22;
-    --accent-foreground: #e2e2e2;
-    --destructive: #93000a;
-    --border: #3c5054;
-    --input: #111318;
-    --ring: #8be9fd;
+    --background: #191a25;
+    --foreground: #e4e7f2;
+    --card: #20222d;
+    --card-foreground: #e4e7f2;
+    --popover: #20222d;
+    --popover-foreground: #e4e7f2;
+    --primary: #87abf8;
+    --primary-foreground: #141a2b;
+    --secondary: #272937;
+    --secondary-foreground: #e4e7f2;
+    --muted: #1c1d29;
+    --muted-foreground: #9aa1bd;
+    --accent: #272937;
+    --accent-foreground: #e4e7f2;
+    --destructive: #ee7d8f;
+    --border: #2f3242;
+    --input: #20222d;
+    --ring: #87abf8;
     --radius: 0.75rem;
 }
 
@@ -114,7 +131,7 @@
     width: 100%;
     height: 100px;
     z-index: 10;
-    background: linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(139, 233, 253, 0.03) 50%, rgba(0, 0, 0, 0) 100%);
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(255, 255, 255, 0.02) 50%, rgba(0, 0, 0, 0) 100%);
     opacity: 0.1;
     position: absolute;
     pointer-events: none;
@@ -137,17 +154,17 @@
 
     /* ── Buttons ─────────────────────────────────────────────── */
     .btn-primary {
-        @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-bold uppercase tracking-widest text-on-primary-fixed shadow-[0_0_28px_-6px_rgba(139,233,253,0.55)] transition-all duration-200 ease-out hover:bg-white hover:shadow-[0_0_40px_-6px_rgba(139,233,253,0.7)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary;
+        @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-on-primary transition-all duration-200 ease-out hover:bg-primary-fixed active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary;
     }
     .btn-outline {
-        @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-primary/35 bg-primary/5 px-7 py-3.5 text-sm font-bold uppercase tracking-widest text-primary transition-all duration-200 ease-out hover:border-primary/70 hover:bg-primary/15 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary;
+        @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-hairline-strong bg-surface-container/60 px-6 py-3 text-sm font-medium text-on-surface transition-all duration-200 ease-out hover:border-white/20 hover:bg-surface-container-high active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary;
     }
     .btn-sm {
-        @apply px-4 py-2 text-[11px];
+        @apply px-4 py-2 text-[13px];
     }
     /* Round icon-only button */
     .icon-btn {
-        @apply inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-hairline-strong bg-surface-container/60 text-primary backdrop-blur-sm transition-all duration-150 hover:border-primary/50 hover:bg-primary/15 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:pointer-events-none disabled:opacity-35;
+        @apply inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-hairline-strong bg-surface-container/60 text-on-surface-variant backdrop-blur-sm transition-all duration-150 hover:border-white/20 hover:bg-surface-container-high hover:text-on-surface active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:pointer-events-none disabled:opacity-35;
     }
 
     /* ── Surfaces ────────────────────────────────────────────── */
@@ -155,51 +172,51 @@
         @apply rounded-2xl border border-hairline bg-surface-container/70;
     }
     .card-interactive {
-        @apply transition-all duration-300 ease-out hover:-translate-y-1 hover:border-primary/30 hover:bg-surface-container-high hover:shadow-[0_24px_48px_-24px_rgba(139,233,253,0.3)];
+        @apply transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-white/12 hover:bg-surface-container-high hover:shadow-[0_24px_48px_-28px_rgba(6,6,10,0.6)];
     }
     /* Round tinted badge holding an icon */
     .icon-badge {
-        @apply inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary ring-1 ring-primary/20 shadow-[0_0_20px_-4px_rgba(139,233,253,0.35)];
+        @apply inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary ring-1 ring-primary/15;
     }
 
     /* ── Labels ──────────────────────────────────────────────── */
     /* Small pill label with a glowing dot, used above headings */
     .eyebrow {
-        @apply inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-primary;
+        @apply inline-flex items-center gap-2 rounded-full border border-hairline-strong bg-surface-container/60 px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-on-surface-variant;
     }
     .eyebrow::before {
         content: "";
-        @apply size-1.5 rounded-full bg-primary shadow-[0_0_8px_2px_rgba(139,233,253,0.6)];
+        @apply size-1.5 rounded-full bg-primary;
     }
     .chip {
-        @apply inline-flex items-center rounded-full border border-hairline-strong bg-surface-container-high/60 px-2.5 py-0.5 font-mono text-[11px] text-on-surface-variant transition-colors duration-150 hover:border-primary/40 hover:text-primary;
+        @apply inline-flex items-center rounded-full border border-hairline-strong bg-surface-container-high/60 px-2.5 py-0.5 font-mono text-[11px] text-on-surface-variant transition-colors duration-150 hover:border-white/20 hover:text-on-surface;
     }
     .chip-active {
-        @apply border-primary bg-primary font-bold text-on-primary-fixed hover:text-on-primary-fixed;
+        @apply border-primary/40 bg-primary/15 text-primary hover:text-primary;
     }
     .kbd {
-        @apply rounded-md border border-hairline-strong bg-surface-container-high px-1.5 py-0.5 font-mono text-[10px] text-primary/70;
+        @apply rounded-md border border-hairline-strong bg-surface-container-high px-1.5 py-0.5 font-mono text-[10px] text-on-surface-variant;
     }
     .section-title {
-        @apply text-4xl font-black uppercase tracking-tight md:text-5xl;
+        @apply text-3xl font-semibold tracking-[-0.03em] text-on-surface md:text-[2.75rem] md:leading-[1.1];
     }
 
     /* ── Decoration (all pointer-events: none) ───────────────── */
     /* Blurred light source; position + size it per use */
     .glow-orb {
-        @apply pointer-events-none absolute rounded-full bg-primary/20 blur-[120px];
+        @apply pointer-events-none absolute rounded-full bg-primary/[0.07] blur-[140px];
     }
     /* Dot grid that fades out toward the edges */
     .dot-grid {
         @apply pointer-events-none absolute inset-0;
-        background-image: radial-gradient(rgb(139 233 253 / 0.18) 1px, transparent 1px);
+        background-image: radial-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px);
         background-size: 22px 22px;
         mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
     }
 
     /* Terminal window chrome */
     .terminal {
-        @apply overflow-hidden rounded-2xl border border-hairline-strong bg-surface-container-lowest shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9),0_0_60px_-30px_rgba(139,233,253,0.35)];
+        @apply overflow-hidden rounded-2xl border border-hairline-strong bg-surface-container-lowest shadow-[0_30px_80px_-30px_rgba(6,6,10,0.6)];
     }
     .terminal-bar {
         @apply flex items-center justify-between gap-4 border-b border-hairline bg-surface-container-high/70 px-4 py-3;
@@ -210,20 +227,18 @@
     .terminal-dots > span {
         @apply size-3 rounded-full;
     }
-    .terminal-dots > span:nth-child(1) { @apply bg-[#ff5f57]/80; }
-    .terminal-dots > span:nth-child(2) { @apply bg-[#febc2e]/80; }
-    .terminal-dots > span:nth-child(3) { @apply bg-[#28c840]/80; }
+    .terminal-dots > span { @apply bg-white/12; }
 
     .feature-card {
-        @apply flex h-full flex-col rounded-3xl border border-hairline bg-surface-container/70 p-8 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-primary/30 hover:bg-surface-container-high hover:shadow-[0_24px_48px_-24px_rgba(139,233,253,0.3)];
+        @apply flex h-full flex-col rounded-3xl border border-hairline bg-surface-container/70 p-8 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-white/12 hover:bg-surface-container-high hover:shadow-[0_24px_48px_-28px_rgba(6,6,10,0.6)];
     }
 
     /* Screenshot tile: dimmed until hovered */
     .shot {
-        @apply relative overflow-hidden rounded-2xl border border-hairline bg-surface-container transition-all duration-300 hover:border-primary/40 hover:shadow-[0_24px_60px_-28px_rgba(139,233,253,0.45)];
+        @apply relative overflow-hidden rounded-2xl border border-hairline bg-surface-container transition-all duration-300 hover:border-white/15 hover:shadow-[0_24px_60px_-30px_rgba(6,6,10,0.7)];
     }
     .shot img {
-        @apply h-full w-full object-cover brightness-[0.45] saturate-[0.6] transition-all duration-500 ease-out;
+        @apply h-full w-full object-cover brightness-[0.6] saturate-[0.7] transition-all duration-500 ease-out;
     }
     .shot:hover img,
     .shot:focus-within img,
@@ -232,13 +247,13 @@
     }
     /* Frosted pill laid over an image */
     .glass-pill {
-        @apply inline-flex items-center gap-2 rounded-full border border-hairline-strong bg-background/70 px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-widest text-primary backdrop-blur-md;
+        @apply inline-flex items-center gap-2 rounded-full border border-hairline-strong bg-background/70 px-3 py-1 font-mono text-[11px] font-medium text-on-surface backdrop-blur-md;
     }
 
     /* ── Navbar ──────────────────────────────────────────────── */
     /* Desktop links: underline wipes in from the left on hover */
     .nav-link {
-        @apply relative inline-flex items-center gap-1 py-1 text-sm font-bold uppercase tracking-tighter text-foreground transition-colors duration-150 hover:text-primary focus-visible:text-primary focus-visible:outline-none;
+        @apply relative inline-flex items-center gap-1 py-1 text-sm font-medium text-on-surface-variant transition-colors duration-150 hover:text-on-surface focus-visible:text-on-surface focus-visible:outline-none;
     }
     .nav-link::after {
         content: "";
@@ -250,10 +265,10 @@
         @apply scale-x-100;
     }
     .nav-link-active {
-        @apply text-primary;
+        @apply text-on-surface;
     }
     .nav-btn {
-        @apply flex h-10 min-w-10 cursor-pointer items-center justify-center rounded-full border border-hairline-strong px-2.5 text-primary outline-none transition-colors duration-150 hover:border-primary/50 hover:bg-primary/15 focus-visible:border-primary focus-visible:bg-primary/15;
+        @apply flex h-10 min-w-10 cursor-pointer items-center justify-center rounded-full border border-hairline-strong px-2.5 text-on-surface-variant outline-none transition-colors duration-150 hover:border-white/20 hover:bg-surface-container-high hover:text-on-surface focus-visible:border-white/30 focus-visible:bg-surface-container-high;
     }
     .mobile-menu {
         @apply invisible -translate-y-2 scale-[0.98] opacity-0 transition-[opacity,translate,scale,visibility] duration-150 ease-out;
@@ -262,15 +277,15 @@
         @apply visible translate-y-0 scale-100 opacity-100;
     }
     .mobile-link {
-        @apply flex items-center justify-between rounded-xl px-4 py-3.5 font-mono text-xs font-bold uppercase tracking-widest text-on-surface transition-colors duration-150 hover:bg-primary/10 hover:text-primary focus-visible:bg-primary/10 focus-visible:text-primary focus-visible:outline-none;
+        @apply flex items-center justify-between rounded-xl px-4 py-3 text-[15px] font-medium text-on-surface-variant transition-colors duration-150 hover:bg-white/5 hover:text-on-surface focus-visible:bg-white/5 focus-visible:text-on-surface focus-visible:outline-none;
     }
     .mobile-link-active {
-        @apply bg-primary/10 text-primary;
+        @apply bg-white/5 text-on-surface;
     }
 
     /* ── Dropdown menu (hero "Get the ISO") ──────────────────── */
     .menu-panel {
-        @apply invisible absolute left-0 top-full z-50 mt-2 w-72 origin-top-left translate-y-1 scale-[0.98] rounded-2xl border border-hairline-strong bg-surface-container-low/95 p-1.5 opacity-0 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9),0_0_40px_-20px_rgba(139,233,253,0.4)] backdrop-blur-xl transition-[opacity,translate,scale,visibility] duration-150 ease-out;
+        @apply invisible absolute left-0 top-full z-50 mt-2 w-72 origin-top-left translate-y-1 scale-[0.98] rounded-2xl border border-hairline-strong bg-surface-container-low/95 p-1.5 opacity-0 shadow-[0_24px_60px_-20px_rgba(6,6,10,0.6)] backdrop-blur-xl transition-[opacity,translate,scale,visibility] duration-150 ease-out;
     }
     /* Invisible bridge over the gap so hover survives the trip from button to panel */
     .menu-panel::before {
@@ -293,7 +308,7 @@
         }
     }
     .menu-item {
-        @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors duration-150 hover:bg-primary/10 focus-visible:bg-primary/10 focus-visible:outline-none;
+        @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors duration-150 hover:bg-white/5 focus-visible:bg-white/5 focus-visible:outline-none;
     }
 }
 
@@ -316,24 +331,24 @@
 /* MDX Syntax Styling */
 @layer components {
     .mdx-content p {
-        @apply text-base md:text-lg leading-relaxed font-light text-on-surface-variant mb-6;
+        @apply text-base md:text-[17px] leading-[1.75] text-on-surface-variant mb-6;
     }
 
     /* Links — the key missing piece */
     .mdx-content a {
-        @apply text-primary font-medium underline decoration-primary/40 underline-offset-4 hover:decoration-primary hover:text-primary-fixed transition-colors;
+        @apply text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary transition-colors;
     }
 
     /* Headings */
     .mdx-content h1, .mdx-content h2, .mdx-content h3, .mdx-content h4 {
-        @apply font-bold font-headline uppercase tracking-tight text-on-surface mt-12 mb-4;
+        @apply font-semibold tracking-[-0.02em] text-on-surface mt-12 mb-4;
     }
 
     .mdx-content h1 { @apply text-3xl md:text-4xl; }
     .mdx-content h2 {
-        @apply text-xl md:text-2xl border-b border-primary/20 pb-3 mb-6;
+        @apply text-xl md:text-2xl border-b border-hairline pb-3 mb-6;
     }
-    .mdx-content h3 { @apply text-lg md:text-xl text-primary; }
+    .mdx-content h3 { @apply text-lg md:text-xl; }
     .mdx-content h4 { @apply text-base md:text-lg text-on-surface-variant; }
 
     /* First heading shouldn't have excessive top margin */
@@ -362,11 +377,11 @@
     }
 
     .mdx-content ol {
-        @apply list-decimal marker:text-primary marker:font-bold marker:font-mono;
+        @apply list-decimal marker:text-subtle marker:font-mono;
     }
 
     .mdx-content li {
-        @apply text-base md:text-lg leading-relaxed font-light text-on-surface-variant relative;
+        @apply text-base md:text-[17px] leading-[1.75] text-on-surface-variant relative;
     }
 
     .mdx-content ul > li {
@@ -375,7 +390,7 @@
 
     .mdx-content ul > li::before {
         content: "▸";
-        @apply text-primary font-bold font-mono text-sm absolute left-0 top-0.5;
+        @apply text-subtle font-mono text-sm absolute left-0 top-0.5;
     }
 
     /* Nested lists */
@@ -390,11 +405,11 @@
 
     /* Code blocks */
     .mdx-content pre {
-        @apply bg-surface-container-lowest border border-hairline-strong rounded-2xl p-6 overflow-x-auto my-8 relative shadow-[0_20px_50px_-30px_rgba(0,0,0,0.9)];
+        @apply bg-surface-container-lowest border border-hairline-strong rounded-2xl p-6 overflow-x-auto my-8 relative shadow-[0_20px_50px_-30px_rgba(6,6,10,0.6)];
     }
     .mdx-content pre::before {
         content: "terminal";
-        @apply block font-mono text-[10px] text-primary/50 uppercase tracking-[0.3em] mb-4 border-b border-hairline pb-3;
+        @apply block font-mono text-[11px] text-subtle mb-4 border-b border-hairline pb-3;
     }
     .mdx-content code {
         @apply font-mono text-sm leading-relaxed text-primary-fixed;
@@ -416,10 +431,10 @@
         @apply w-full text-left border-collapse font-mono text-sm my-8 overflow-hidden;
     }
     .mdx-content thead tr {
-        @apply border-b border-primary/30;
+        @apply border-b border-hairline-strong;
     }
     .mdx-content th {
-        @apply py-3 pr-4 uppercase text-primary tracking-widest;
+        @apply py-3 pr-4 text-xs font-medium uppercase tracking-wider text-on-surface-variant;
     }
     .mdx-content tbody {
         @apply divide-y divide-outline-variant/50;
@@ -430,6 +445,6 @@
 
     /* Images */
     .mdx-content img {
-        @apply w-full rounded-2xl border border-hairline-strong my-8 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.9)];
+        @apply w-full rounded-2xl border border-hairline-strong my-8 shadow-[0_24px_60px_-30px_rgba(6,6,10,0.6)];
     }
 }

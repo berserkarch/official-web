@@ -4,28 +4,28 @@ import { ArrowUpRight, Menu, Search, X } from "lucide-react";
 const { pathname } = Astro.url;
 
 const links = [
-  { label: "SYSTEM_CORE", href: "/", active: pathname === "/" },
-  { label: "WIKI", href: "https://wiki.berserkarch.org", external: true },
-  { label: "GALLERY", href: "/gallery", active: pathname.startsWith("/gallery") },
-  { label: "BLOG", href: "/blog", active: pathname.startsWith("/blog") },
-  { label: "SOURCE", href: "https://github.com/berserkarch", external: true },
+  { label: "Home", href: "/", active: pathname === "/" },
+  { label: "Wiki", href: "https://wiki.berserkarch.org", external: true },
+  { label: "Gallery", href: "/gallery", active: pathname.startsWith("/gallery") },
+  { label: "Blog", href: "/blog", active: pathname.startsWith("/blog") },
+  { label: "Source", href: "https://github.com/berserkarch", external: true },
 ];
 ---
 
 <header class="sticky top-0 z-50 px-3 pt-3 md:px-5">
 <nav
   id="site-nav"
-  class="relative mx-auto max-w-7xl rounded-2xl border border-hairline-strong bg-background/70 shadow-[0_12px_40px_-16px_rgba(0,0,0,0.8)] backdrop-blur-xl"
+  class="relative mx-auto max-w-7xl rounded-2xl border border-hairline-strong bg-background/70 shadow-[0_12px_40px_-16px_rgba(6,6,10,0.55)] backdrop-blur-xl"
 >
   <div class="flex items-center justify-between gap-6 py-2.5 pl-5 pr-2.5">
     <a
       href="/"
-      class="group flex items-center gap-2.5 rounded-full text-xl font-black tracking-[-0.05em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+      class="group flex items-center gap-2.5 rounded-full text-[17px] font-semibold tracking-[-0.02em] text-on-surface focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
     >
       <span
-        class="size-2.5 rounded-full bg-primary shadow-[0_0_12px_3px_rgba(139,233,253,0.55)] transition-transform duration-300 group-hover:scale-125"
+        class="size-2 rounded-full bg-primary transition-transform duration-300 group-hover:scale-125"
         aria-hidden="true"></span>
-      <span>BERSERK <span class="text-primary">ARCH</span></span>
+      <span>Berserk <span class="text-on-surface-variant">Arch</span></span>
     </a>
 
     <!-- Desktop links -->
@@ -56,8 +56,8 @@ const links = [
         aria-label="Search (Ctrl+K)"
       >
         <Search className="size-[18px]" aria-hidden="true" />
-        <span class="hidden font-mono text-[11px] font-bold tracking-widest text-primary/60 lg:inline">SEARCH</span>
-        <kbd class="kbd hidden lg:inline">CTRL K</kbd>
+        <span class="hidden text-[13px] text-on-surface-variant lg:inline">Search</span>
+        <kbd class="kbd hidden lg:inline">Ctrl K</kbd>
       </button>
 
       <!-- Mobile menu toggle -->
@@ -78,7 +78,7 @@ const links = [
   <!-- Mobile menu -->
   <div
     id="mobile-menu"
-    class="mobile-menu absolute inset-x-0 top-full mt-2 origin-top rounded-2xl border border-hairline-strong bg-surface-container-low/95 p-1.5 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9)] backdrop-blur-xl lg:hidden"
+    class="mobile-menu absolute inset-x-0 top-full mt-2 origin-top rounded-2xl border border-hairline-strong bg-surface-container-low/95 p-1.5 shadow-[0_24px_60px_-20px_rgba(6,6,10,0.6)] backdrop-blur-xl lg:hidden"
     data-open="false"
   >
     <ul class="flex flex-col gap-0.5">

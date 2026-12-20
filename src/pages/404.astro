@@ -4,22 +4,21 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="BERSERK_ARCH // 404">
-    <div class="crt-overlay"></div>
     <main class="relative flex min-h-[calc(100vh-76px)] cursor-crosshair items-center justify-center overflow-hidden pb-12 pt-8">
         <!-- Background ghost text + light -->
         <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center p-12">
-            <div class="ghost-text text-[20vw] font-black uppercase leading-none tracking-tighter">BERSERK</div>
-            <div class="ghost-text -mt-10 text-[15vw] font-black uppercase leading-none tracking-tighter">ARCH_VOID</div>
+            <div class="ghost-text text-[20vw] font-semibold leading-none tracking-tight">BERSERK</div>
+            <div class="ghost-text -mt-10 text-[15vw] font-semibold leading-none tracking-tight">ARCH_VOID</div>
         </div>
-        <div class="glow-orb left-1/2 top-1/2 size-[600px] -translate-x-1/2 -translate-y-1/2 bg-primary/10" aria-hidden="true"></div>
+        <div class="glow-orb left-1/2 top-1/2 size-[600px] -translate-x-1/2 -translate-y-1/2" aria-hidden="true"></div>
 
         <div class="relative z-10 w-full max-w-4xl px-4">
-            <div class="rounded-[2rem] border border-hairline-strong bg-background/80 p-8 shadow-[0_40px_100px_-40px_rgba(0,0,0,0.9),0_0_80px_-40px_rgba(139,233,253,0.35)] backdrop-blur-xl md:p-12">
+            <div class="rounded-[2rem] border border-hairline-strong bg-background/80 p-8 backdrop-blur-xl md:p-12">
                 <div class="flex flex-col items-center gap-6 text-center">
                     <div class="reveal space-y-4">
-                        <h1 class="glitch-text text-8xl font-black leading-none tracking-tighter text-primary md:text-[12rem]">404</h1>
-                        <span class="inline-flex items-center gap-2 rounded-full border border-[#ff5555]/25 bg-[#ff5555]/10 px-4 py-1.5 font-mono text-xs font-bold tracking-[0.2em] text-[#ff8080]">
-                            <span class="size-1.5 animate-pulse rounded-full bg-[#ff5555]"></span>
+                        <h1 class="text-8xl font-semibold leading-none tracking-[-0.06em] text-on-surface md:text-[11rem]">404</h1>
+                        <span class="inline-flex items-center gap-2 rounded-full border border-danger/20 bg-danger/10 px-4 py-1.5 font-mono text-xs tracking-[0.12em] text-error">
+                            <span class="size-1.5 animate-pulse rounded-full bg-danger"></span>
                             CRITICAL_ERROR: RESOURCE_NOT_FOUND
                         </span>
                     </div>
@@ -31,15 +30,15 @@ import Layout from '../layouts/Layout.astro';
                             <span class="font-mono text-[11px] tracking-wider text-on-surface-variant">recovery.log</span>
                             <span class="w-[52px]" aria-hidden="true"></span>
                         </div>
-                        <div class="flex flex-col gap-1 p-6 font-mono text-[10px] leading-relaxed text-primary/80 md:text-xs">
-                            <p class="font-bold text-primary">&gt; INITIATING_RECOVERY_PROTOCOL_SUBROUTINE...</p>
+                        <div class="flex flex-col gap-1 p-6 font-mono text-[11px] leading-relaxed text-on-surface-variant md:text-xs">
+                            <p class="text-on-surface">&gt; INITIATING_RECOVERY_PROTOCOL_SUBROUTINE...</p>
                             <p>&gt; [FETCH] GET /SYSTEM/ARCHIVES/INDEX.DB ... FAILED (404)</p>
                             <p>&gt; [MEM_DUMP] 0x0045F2A: 42 45 52 53 45 52 4b 5f 41 52 43 48 5f 4e 55 4c 4c</p>
                             <p>&gt; [MEM_DUMP] 0x0045F3A: 00 00 FF 71 6C FF FF FF 00 00 00 00 1A 19 19 0E</p>
                             <p>&gt; [SYSLOG] WARNING: Pointer at 0xDEADBEEF resolved to void space.</p>
-                            <p class="text-[#ff8080]">&gt; FATAL: SEGMENTATION_FAULT IN MODULE 'REALITY_PARSER'</p>
+                            <p class="text-error">&gt; FATAL: SEGMENTATION_FAULT IN MODULE 'REALITY_PARSER'</p>
                             <p>&gt; [TRACE] Node_01 &gt; Node_02 &gt; [X] NULL_POINTER</p>
-                            <p class="mt-2 animate-pulse text-primary">_</p>
+                            <p class="mt-2 animate-pulse text-on-surface">_</p>
                         </div>
                     </div>
 
@@ -47,11 +46,11 @@ import Layout from '../layouts/Layout.astro';
                     <div class="reveal reveal-delay-200 mt-2 flex w-full flex-col justify-center gap-3 md:flex-row">
                         <a href="/" class="btn-primary">
                             <SquareTerminal className="size-4" aria-hidden="true" />
-                            RETURN_BASE
+                            Back to home
                         </a>
                         <a href="https://reddit.com/r/berserkarch" target="_blank" rel="noopener noreferrer" class="btn-outline">
                             <MessageSquareWarning className="size-4" aria-hidden="true" />
-                            REPORT_ANOMALY
+                            Report a problem
                         </a>
                     </div>
                 </div>
@@ -60,7 +59,7 @@ import Layout from '../layouts/Layout.astro';
 
         <!-- Decorative info -->
         <div class="absolute bottom-16 right-8 z-10 hidden lg:block">
-            <div class="chip block rounded-2xl px-4 py-3 text-[10px] uppercase leading-relaxed tracking-tight text-primary/50 hover:text-primary/50">
+            <div class="chip block rounded-2xl px-4 py-3 text-[10px] uppercase leading-relaxed tracking-tight text-subtle hover:text-subtle">
                 SESS_ID: BRSK_9921_0XF<br/>
                 LOC: SECTOR_NULL<br/>
                 TIME: 00:00:00.000000
@@ -70,18 +69,6 @@ import Layout from '../layouts/Layout.astro';
 </Layout>
 
 <style>
-.crt-overlay {
-    position: fixed;
-    top: 0; left: 0; bottom: 0; right: 0;
-    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
-    z-index: 100;
-    background-size: 100% 2px, 3px 100%;
-    opacity: 0.5;
-    pointer-events: none;
-}
-.glitch-text {
-    text-shadow: 2px 0 var(--color-error), -2px 0 var(--color-primary);
-}
 .ghost-text {
     color: rgba(255, 255, 255, 0.02);
     user-select: none;

@@ -11,10 +11,10 @@ const cliFeatures = [
 
 <!-- Installation Section -->
 <section class="relative overflow-x-clip py-24">
-  <div class="glow-orb -right-40 top-1/3 size-[560px] bg-primary/10" aria-hidden="true"></div>
+  <div class="glow-orb -right-40 top-1/3 size-[560px]" aria-hidden="true"></div>
   <div class="container-site relative flex flex-col gap-14 lg:flex-row lg:gap-16">
     <div class="reveal lg:w-1/3">
-      <span class="eyebrow mb-5">SETUP</span>
+      <span class="eyebrow mb-5">Setup</span>
       <h2 class="section-title mb-5">Installation</h2>
       <p class="mb-10 leading-relaxed text-on-surface-variant">
         Get up and running in three steps. CLI-based installer, no bloat, full control over your system from the start.
@@ -26,7 +26,7 @@ const cliFeatures = [
       </ol>
 
       <div class="card mt-12 rounded-3xl p-6 md:p-7">
-        <h3 class="mb-3 flex items-center gap-3 text-2xl font-black uppercase tracking-tight">
+        <h3 class="mb-3 text-xl font-semibold tracking-[-0.02em]">
           Berserk CLI
         </h3>
         <p class="mb-6 text-sm leading-relaxed text-on-surface-variant">
@@ -40,8 +40,8 @@ const cliFeatures = [
                   <Icon className="size-4" aria-hidden="true" />
                 </span>
                 <div>
-                  <div class="text-sm font-bold uppercase tracking-wide text-on-surface">{title}</div>
-                  <div class="text-xs leading-relaxed text-on-surface-variant">{desc}</div>
+                  <div class="text-sm font-medium text-on-surface">{title}</div>
+                  <div class="text-[13px] leading-relaxed text-on-surface-variant">{desc}</div>
                 </div>
               </li>
             ))
@@ -54,7 +54,7 @@ const cliFeatures = [
           class="btn-outline btn-sm"
         >
           <ExternalLink className="size-3.5" aria-hidden="true" />
-          VIEW ON GITHUB
+          View on GitHub
         </a>
       </div>
     </div>
@@ -66,7 +66,7 @@ const cliFeatures = [
           <span class="font-mono text-[11px] tracking-wider text-on-surface-variant">guts@berserkarch: ~</span>
           <span class="w-[52px]" aria-hidden="true"></span>
         </div>
-<pre class="m-0 overflow-x-auto p-6 font-mono text-[13px] leading-relaxed text-on-surface-variant md:p-8"><code><span class="text-primary font-bold">guts@berserkarch</span> ~ $ <span class="text-on-surface">berserk</span>
+<pre class="m-0 overflow-x-auto p-6 font-mono text-[13px] leading-relaxed text-on-surface-variant md:p-8"><code><span class="text-primary">guts@berserkarch</span> ~ $ <span class="text-on-surface">berserk</span>
 Package Manager for Security Tools, always from original sources, always latest.
 
 <span class="text-on-surface">Usage:</span>
@@ -74,15 +74,15 @@ Package Manager for Security Tools, always from original sources, always latest.
   berserk [command]
 
 <span class="text-on-surface">Available Commands:</span>
-  <span class="text-primary">doctor</span>      Verify all installer backends are available
-  <span class="text-primary">install</span>     Install one or more tools
-  <span class="text-primary">list</span>        List tools, profiles, categories, or Docker container groups
-  <span class="text-primary">remove</span>      Remove one or more installed tools
-  <span class="text-primary">run</span>         Run a Docker container from the catalog
-  <span class="text-primary">search</span>      Search the catalog for tools you can install
-  <span class="text-primary">self-update</span> Update berserk itself to the latest release
-  <span class="text-primary">sync</span>        Sync tools catalog (clone if absent, pull if present)
-  <span class="text-primary">update</span>      Update tools to latest versions
+  <span class="text-on-surface">doctor</span>      Verify all installer backends are available
+  <span class="text-on-surface">install</span>     Install one or more tools
+  <span class="text-on-surface">list</span>        List tools, profiles, categories, or Docker container groups
+  <span class="text-on-surface">remove</span>      Remove one or more installed tools
+  <span class="text-on-surface">run</span>         Run a Docker container from the catalog
+  <span class="text-on-surface">search</span>      Search the catalog for tools you can install
+  <span class="text-on-surface">self-update</span> Update berserk itself to the latest release
+  <span class="text-on-surface">sync</span>        Sync tools catalog (clone if absent, pull if present)
+  <span class="text-on-surface">update</span>      Update tools to latest versions
 
 <span class="text-on-surface">Flags:</span>
       --config string   config directory holding config.yaml and tool catalog yaml files
@@ -92,7 +92,7 @@ Package Manager for Security Tools, always from original sources, always latest.
   -y, --yes             assume yes to system pkg mgr prompts (pacman --noconfirm / apt -y)
 
 Use "berserk [command] --help" for more information about a command.
-<span class="text-primary font-bold">guts@berserkarch</span> ~ $ <span class="animate-pulse text-primary font-bold">_</span></code></pre>
+<span class="text-primary">guts@berserkarch</span> ~ $ <span class="animate-pulse text-on-surface">_</span></code></pre>
       </div>
     </div>
   </div>

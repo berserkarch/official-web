@@ -16,24 +16,24 @@ const { Content } = await render(entry);
 
 <Layout title={`BERSERK_ARCH // ${entry.id.toUpperCase()}`}>
     <main class="relative mx-auto max-w-6xl px-6 pb-20 pt-20 reveal">
-        <div class="glow-orb -left-40 -top-40 size-[480px] bg-primary/10" aria-hidden="true"></div>
+        <div class="glow-orb -left-40 -top-40 size-[480px]" aria-hidden="true"></div>
 
         <!-- Back Action -->
         <a class="btn-outline btn-sm group relative mb-12" href="/blog">
             <ArrowLeft className="size-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" aria-hidden="true" />
-            RETURN_TO_LOGS
+            Back to blog
         </a>
 
         <article class="relative">
             <!-- Article Header -->
             <header class="reveal reveal-delay-100 mb-12 max-w-4xl">
-                <div class="mb-6 flex flex-wrap gap-2 font-mono text-[11px] tracking-[0.15em]">
-                    <span class="chip">DATE:&nbsp;<span class="text-on-surface">{entry.data.pubDate.toISOString().split('T')[0]}</span></span>
-                    <span class="chip">STATUS:&nbsp;<span class="text-primary">VERIFIED</span></span>
-                    <span class="chip">AUTHOR:&nbsp;<span class="text-on-surface">{entry.data.author}</span></span>
-                    <span class="chip">NODE:&nbsp;<span class="text-on-surface">127.0.0.1</span></span>
+                <div class="mb-6 flex flex-wrap gap-2">
+                    <span class="chip">date:&nbsp;<span class="text-on-surface">{entry.data.pubDate.toISOString().split('T')[0]}</span></span>
+                    <span class="chip">status:&nbsp;<span class="text-primary">verified</span></span>
+                    <span class="chip">author:&nbsp;<span class="text-on-surface">{entry.data.author}</span></span>
+                    <span class="chip">node:&nbsp;<span class="text-on-surface">127.0.0.1</span></span>
                 </div>
-                <h1 class="text-4xl font-black uppercase leading-[0.95] tracking-tighter text-on-surface md:text-6xl">
+                <h1 class="text-4xl font-semibold leading-[1.05] tracking-[-0.035em] text-on-surface md:text-6xl">
                     {entry.data.title}
                 </h1>
             </header>
@@ -49,7 +49,7 @@ const { Content } = await render(entry);
                     <div class="card space-y-4 p-5 font-mono text-[10px] uppercase tracking-widest">
                         <div class="border-b border-hairline pb-3">
                             <span class="block text-on-surface-variant">Build_Hash</span>
-                            <span class="break-all text-primary">8F32-X091-B77C-4421-E001</span>
+                            <span class="break-all text-on-surface">8F32-X091-B77C-4421-E001</span>
                         </div>
                         <div class="border-b border-hairline pb-3">
                             <span class="block text-on-surface-variant">Dependencies</span>
@@ -62,7 +62,7 @@ const { Content } = await render(entry);
                     </div>
 
                     <div class="card space-y-4 p-5">
-                        <h4 class="text-sm font-bold uppercase tracking-tight">Tags</h4>
+                        <h4 class="text-sm font-medium text-on-surface">Tags</h4>
                         <nav class="flex flex-wrap gap-2">
                             {entry.data.tags?.map(tag => (
                                 <a class="chip" href={`/blog/tags/${tag}`}>#{tag}</a>

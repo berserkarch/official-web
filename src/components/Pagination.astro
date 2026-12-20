@@ -24,7 +24,7 @@ const { currentPage, lastPage, prev, next } = Astro.props;
       )
     }
     <span class="px-3 font-mono text-xs text-on-surface-variant" aria-current="page">
-      <span class="font-bold text-primary">{currentPage}</span> / {lastPage}
+      <span class="text-on-surface">{currentPage}</span> / {lastPage}
     </span>
     {
       next ? (

@@ -30,12 +30,22 @@ Requires Node ≥ 22.12. `/api/downloads` needs `KV_REST_API_URL` and `KV_REST_A
 ## Design system
 
 - **Dark-only.** `<html class="dark">`, and there is no light theme.
-- **Tokens are in `src/styles/global.css`.** It keeps shadcn's core variables plus a Material-3-style palette (`surface-container-*`, `on-surface`, `primary` = `#8be9fd` cyan, `outline-variant`, …) exposed as Tailwind colors. Use these tokens rather than raw hex values. 
-- **Visual language: "soft terminal".** Keep the terminal identity (uppercase snake-case copy like `DIRECT_ISO`, mono labels, cyan glow), but with soft shapes. Don't reintroduce sharp boxes, corner-bracket decorations or thick left-border accent bars.
-  - Corners are rounded: cards `rounded-2xl`/`rounded-3xl`, big panels `rounded-[2rem]`, and buttons, chips and badges are pills.
-  - Borders are neutral hairlines (`border-hairline`, `border-hairline-strong`). Cyan borders are only for hover, focus and active states.
-  - Decoration is light, not lines: `glow-orb` (blurred cyan light) and `dot-grid` (a dot pattern that fades out).
-- **Reuse the shared classes in `global.css` (`@layer components`)** before writing long utility strings: `btn-primary`, `btn-outline` (+ `btn-sm`), `icon-btn`, `card`, `card-interactive`, `icon-badge`, `eyebrow` (pill label above headings), `chip`/`chip-active`, `kbd`, `section-title`, `terminal`/`terminal-bar`/`terminal-dots`, `shot` (screenshot tile, dimmed until hover), `glass-pill`, `menu-panel`/`menu-item`. Tailwind v4 can't `@apply` these classes inside one another.
+- **Palette is the berserker shell's panel colours** (the maintainer picked these from their desktop). Tokens are in `src/styles/global.css`:
+  - Deep navy-black surfaces: page `#191a25`, cards `surface-container` `#20222d`, raised `surface-container-high` `#272937`, terminals `surface-container-lowest` `#13141c`.
+  - Blue-grey text: `on-surface` for primary text, `on-surface-variant` (`#9aa1bd`) for secondary, `subtle` for tertiary.
+  - One periwinkle accent, `primary` (`#87abf8`). Main buttons are filled periwinkle with dark `on-primary` text. Otherwise use the accent sparingly.
+  - No glows, coloured text-shadows or gradient text. Status colours are `danger`, `error` and `warning`.
+  - Rejected along the way: neon cyan, near-black `#0b0c0e` (too dark), slate `#222431` (too blue/light), and charcoal + lavender.
+- **Type:** Geist (sans) and Geist Mono, self-hosted through `@fontsource-variable` and imported in `Layout.astro` (there are no Google Fonts).
+  - Headings are `font-semibold` with tight negative tracking and sentence case. Don't use all-caps `font-black`.
+  - Buttons and nav use plain sentence-case words.
+  - Terminal flavour (uppercase snake_case, mono) is limited to small labels like `eyebrow` and `chip`, terminal windows, and the download and 404 status lines.
+- **Shapes are soft:**
+  - Corners are rounded: cards `rounded-2xl`/`rounded-3xl`, big panels `rounded-[2rem]`, and buttons and chips are pills.
+  - Borders are neutral hairlines (`border-hairline`, `border-hairline-strong`).
+  - Don't reintroduce sharp boxes, corner-bracket decorations or thick left-border accent bars.
+- **Layout:** sections use `container-site`, whose edges line up with the navbar's contents. Full-width panels use `gutter-site` + `container-box`, which match the navbar's outer edges.
+- **Reuse the shared classes in `global.css` (`@layer components`)** before writing long utility strings: `btn-primary`, `btn-outline` (+ `btn-sm`), `icon-btn`, `card`, `card-interactive`, `icon-badge`, `eyebrow` (pill label above headings), `chip`/`chip-active`, `kbd`, `section-title`, `container-site`, `terminal`/`terminal-bar`/`terminal-dots`, `shot` (screenshot tile, dimmed until hover), `glass-pill`, `menu-panel`/`menu-item`. Tailwind v4 can't `@apply` these classes inside one another.
 - **Icons are `lucide-react`**, rendered statically in `.astro` files (`<Icon className="size-4" aria-hidden="true" />`). The Material Symbols font was removed. `HomeBerserkBlock`, `ImageCard` and `DownloadInfo` are unused leftovers that still reference old styles.
 - **shadcn** is the `base-nova` style on `@base-ui/react`, with lucide icons and the `@/` → `src/` alias. Add components with `npx shadcn add <name>` (they go to `src/components/ui/`).
 - **Images:** installer screenshots are in `src/assets/install/` (optimized via `astro:assets`). Desktop-edition gallery shots are in `public/images/`. Openbox is a dropped edition, so don't add it back to galleries or copy.

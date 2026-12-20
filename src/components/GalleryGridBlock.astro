@@ -2,12 +2,12 @@
 import { Maximize2, MonitorSmartphone, Send, X } from "lucide-react";
 
 const screenshots = [
-  { src: "/images/xfce4.png", alt: "BerserkArch XFCE4 Desktop", label: "01_XFCE", title: "DESKTOP / XFCE", desc: "Lightweight, fast, and highly configurable. The default BerserkArch experience." },
-  { src: "/images/kde.png", alt: "BerserkArch KDE Plasma Desktop", label: "02_KDE", title: "DESKTOP / KDE", desc: "Full-featured desktop with deep customization and modern Wayland support." },
-  { src: "/images/gnome.png", alt: "BerserkArch GNOME Desktop", label: "03_GNOME", title: "DESKTOP / GNOME", desc: "Minimal and clean. A focused workflow for operators who want zero distractions." },
-  { src: "/images/hyprland.png", alt: "BerserkArch Hyprland Desktop", label: "04_HYPRLAND", title: "DESKTOP / HYPRLAND", desc: "Dynamic tiling Wayland compositor. Smooth animations, GPU-accelerated." },
-  { src: "/images/i3wm.png", alt: "BerserkArch I3WM Desktop", label: "05_I3WM", title: "DESKTOP / I3WM", desc: "A tiling window manager that gives you full control over your desktop. Perfect for power users." },
-  { src: "/images/dwm.png", alt: "BerserkArch DWM Desktop", label: "06_DWM", title: "DESKTOP / DWM", desc: "A minimalist and highly efficient window manager." },
+  { src: "/images/xfce4.png", alt: "BerserkArch XFCE4 Desktop", label: "01_XFCE", name: "XFCE", title: "DESKTOP / XFCE", desc: "Lightweight, fast, and highly configurable. The default BerserkArch experience." },
+  { src: "/images/kde.png", alt: "BerserkArch KDE Plasma Desktop", label: "02_KDE", name: "KDE Plasma", title: "DESKTOP / KDE", desc: "Full-featured desktop with deep customization and modern Wayland support." },
+  { src: "/images/gnome.png", alt: "BerserkArch GNOME Desktop", label: "03_GNOME", name: "GNOME", title: "DESKTOP / GNOME", desc: "Minimal and clean. A focused workflow for operators who want zero distractions." },
+  { src: "/images/hyprland.png", alt: "BerserkArch Hyprland Desktop", label: "04_HYPRLAND", name: "Hyprland", title: "DESKTOP / HYPRLAND", desc: "Dynamic tiling Wayland compositor. Smooth animations, GPU-accelerated." },
+  { src: "/images/i3wm.png", alt: "BerserkArch I3WM Desktop", label: "05_I3WM", name: "i3wm", title: "DESKTOP / I3WM", desc: "A tiling window manager that gives you full control over your desktop. Perfect for power users." },
+  { src: "/images/dwm.png", alt: "BerserkArch DWM Desktop", label: "06_DWM", name: "dwm", title: "DESKTOP / DWM", desc: "A minimalist and highly efficient window manager." },
 ];
 ---
 
@@ -19,10 +19,10 @@ const screenshots = [
     <span class="icon-badge size-9 shadow-none">
       <MonitorSmartphone className="size-4" aria-hidden="true" />
     </span>
-    <span class="font-mono text-[11px] font-bold uppercase tracking-[0.25em] text-on-surface-variant">
+    <span class="text-[13px] text-on-surface-variant">
       Available environments
     </span>
-    <span class="font-mono text-xl font-black text-primary">{String(screenshots.length).padStart(2, "0")}</span>
+    <span class="font-mono text-base font-medium text-on-surface">{String(screenshots.length).padStart(2, "0")}</span>
   </div>
 
   <!-- Screenshot Grid -->
@@ -30,7 +30,7 @@ const screenshots = [
     {
       screenshots.map((shot, i) => (
         <div
-          class={`reveal ${i > 0 ? `reveal-delay-${Math.min(i, 3) * 100}` : ""} card group overflow-hidden rounded-3xl p-2 transition-all duration-300 hover:border-primary/30 hover:shadow-[0_24px_60px_-28px_rgba(139,233,253,0.4)]`}
+          class={`reveal ${i > 0 ? `reveal-delay-${Math.min(i, 3) * 100}` : ""} card group overflow-hidden rounded-3xl p-2 transition-all duration-300 hover:border-primary/30`}
         >
           <div class="shot h-[260px] border-0">
             <img alt={shot.alt} src={shot.src} loading={i < 3 ? "eager" : "lazy"} />
@@ -51,8 +51,8 @@ const screenshots = [
           </div>
           <!-- Info -->
           <div class="px-4 pb-4 pt-5">
-            <p class="mb-1.5 font-mono text-xs font-bold uppercase tracking-widest text-primary">{shot.title}</p>
-            <p class="text-xs leading-relaxed text-on-surface-variant">{shot.desc}</p>
+            <p class="mb-1.5 text-[15px] font-medium text-on-surface">{shot.name}</p>
+            <p class="text-[13px] leading-relaxed text-on-surface-variant">{shot.desc}</p>
           </div>
         </div>
       ))
@@ -63,19 +63,19 @@ const screenshots = [
   <div
     class="reveal relative mt-12 grid grid-cols-1 items-center gap-8 overflow-hidden rounded-[2rem] border border-hairline-strong bg-surface-container-low p-6 md:grid-cols-2 md:p-10"
   >
-    <div class="glow-orb -left-20 -top-20 size-[360px] bg-primary/15" aria-hidden="true"></div>
+    <div class="glow-orb -left-20 -top-20 size-[360px]" aria-hidden="true"></div>
     <div class="relative">
-      <span class="eyebrow mb-5">SHELL_ACCESS</span>
-      <h2 class="mb-4 text-4xl font-black uppercase tracking-tighter">Show your setup.</h2>
+      <span class="eyebrow mb-5">Shell access</span>
+      <h2 class="mb-4 text-3xl font-semibold tracking-[-0.03em] md:text-4xl">Show your setup.</h2>
       <p class="mb-7 max-w-lg text-sm leading-relaxed text-on-surface-variant">
         Running Berserk Arch? Share your desktop configuration with the community. Post your rice on the subreddit and it may be featured here.
       </p>
       <a href="https://reddit.com/r/berserkarch" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">
         <Send className="size-3.5" aria-hidden="true" />
-        SUBMIT_SETUP
+        Submit your setup
       </a>
     </div>
-    <div class="relative aspect-video overflow-hidden rounded-2xl border border-hairline-strong shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)]">
+    <div class="relative aspect-video overflow-hidden rounded-2xl border border-hairline-strong shadow-[0_30px_60px_-30px_rgba(6,6,10,0.6)]">
       <img alt="BerserkArch Hyprland Desktop" class="h-full w-full object-cover" src="/images/berserkarch.png" loading="lazy" />
     </div>
   </div>
@@ -88,9 +88,9 @@ const screenshots = [
     <X className="size-5" aria-hidden="true" />
   </button>
   <div class="relative flex max-h-[85vh] w-full max-w-6xl flex-col items-center">
-    <img id="lightbox-img" alt="" class="max-h-[75vh] max-w-full rounded-2xl border border-hairline-strong object-contain shadow-[0_40px_100px_-30px_rgba(0,0,0,0.95)]" />
+    <img id="lightbox-img" alt="" class="max-h-[75vh] max-w-full rounded-2xl border border-hairline-strong object-contain shadow-[0_40px_100px_-30px_rgba(6,6,10,0.7)]" />
     <div class="glass-pill mt-5 px-5 py-2">
-      <p id="lightbox-title" class="font-mono text-xs font-bold uppercase tracking-widest text-primary"></p>
+      <p id="lightbox-title" class="text-sm font-medium text-on-surface"></p>
     </div>
   </div>
 </div>

@@ -29,16 +29,16 @@ const posts = page.data;
 
 <Layout title={`BERSERK_ARCH // TAGS: ${tag}`}>
     <main class="relative mx-auto w-full max-w-5xl px-6 pb-16 pt-20">
-        <div class="glow-orb -right-40 -top-40 size-[480px] bg-primary/10" aria-hidden="true"></div>
+        <div class="glow-orb -right-40 -top-40 size-[480px]" aria-hidden="true"></div>
         <a class="btn-outline btn-sm group reveal relative mb-10" href="/blog">
             <ArrowLeft className="size-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" aria-hidden="true" />
-            CLEAR_FILTER
+            All posts
         </a>
         <div class="reveal relative mb-12 flex flex-wrap items-end justify-between gap-4">
-            <h1 class="text-5xl font-black uppercase tracking-tighter md:text-6xl">
+            <h1 class="text-4xl font-semibold tracking-[-0.035em] md:text-5xl">
                 <span class="text-on-surface-variant">#</span>{tag}
             </h1>
-            <span class="chip text-primary">{page.total} {page.total === 1 ? "RESULT" : "RESULTS"}</span>
+            <span class="chip">{page.total} {page.total === 1 ? "post" : "posts"}</span>
         </div>
 
         <div class="relative grid grid-cols-1 gap-5">

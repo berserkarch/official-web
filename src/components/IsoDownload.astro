@@ -22,7 +22,7 @@ const { file, source } = Astro.props;
     left: 50%;
     transform: translate(-50%, -50%);
     font-size: 25vw;
-    color: #131313;
+    color: #1f2130;
     z-index: -1;
     font-weight: 900;
     letter-spacing: -0.05em;
@@ -44,37 +44,37 @@ const { file, source } = Astro.props;
 <div class="guts-ghost" aria-hidden="true">GUTS</div>
 
 <main class="relative flex min-h-[calc(100vh-76px)] flex-col items-center justify-center overflow-hidden px-6 py-20">
-  <div class="glow-orb left-1/2 top-1/2 size-[640px] -translate-x-1/2 -translate-y-1/2 bg-primary/10" aria-hidden="true"></div>
+  <div class="glow-orb left-1/2 top-1/2 size-[640px] -translate-x-1/2 -translate-y-1/2" aria-hidden="true"></div>
 
   <div
-    class="relative w-full max-w-3xl rounded-[2rem] border border-hairline-strong bg-surface-container/80 p-8 shadow-[0_40px_100px_-40px_rgba(0,0,0,0.9),0_0_80px_-40px_rgba(139,233,253,0.35)] backdrop-blur-xl md:p-12"
+    class="relative w-full max-w-3xl rounded-[2rem] border border-hairline-strong bg-surface-container/80 p-8 backdrop-blur-xl md:p-12"
   >
     <!-- Header -->
     <div class="mb-12">
-      <span class="eyebrow mb-5">SYSTEM_REQUISITION</span>
-      <h1 class="text-4xl font-black uppercase leading-none tracking-tighter text-primary md:text-5xl">
-        BERSERK_ISO<span class="ml-1 align-top font-mono text-2xl text-on-surface-variant">_latest</span>
+      <span class="eyebrow mb-5">System requisition</span>
+      <h1 class="text-4xl font-semibold leading-none tracking-[-0.035em] text-on-surface md:text-5xl">
+        Preparing your download
       </h1>
     </div>
 
     <!-- Progress -->
     <div class="mb-12 space-y-4">
-      <div class="flex items-end justify-between font-mono text-sm text-primary">
+      <div class="flex items-end justify-between font-mono text-[13px] text-on-surface-variant">
         <span>INITIATING_BITSTREAM_TRANSFER<span class="cursor-blink">_</span></span>
-        <span class="text-2xl font-bold" id="pct-label">0%</span>
+        <span class="text-2xl font-medium text-on-surface" id="pct-label">0%</span>
       </div>
 
       <div class="flex h-5 w-full items-center rounded-full border border-hairline-strong bg-surface-container-highest/60 px-1.5">
         <div class="flex h-2 w-full gap-1" id="seg-container">
           {
             Array.from({ length: 19 }).map((_, i) => (
-              <div class="segment-block flex-1 rounded-full border border-primary/15 bg-primary/5" data-index={i} />
+              <div class="segment-block flex-1 rounded-full border border-hairline bg-white/[0.03]" data-index={i} />
             ))
           }
         </div>
       </div>
 
-      <p class="font-mono text-[10px] uppercase tracking-[0.25em] text-on-surface-variant" id="status-line">
+      <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-subtle" id="status-line">
         RESOLVING_MIRROR_NODES...
       </p>
     </div>
@@ -83,23 +83,23 @@ const { file, source } = Astro.props;
     <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
       <a href="https://wiki.berserkarch.org" target="_blank" rel="noopener noreferrer" class="btn-primary w-full">
         <BookOpen className="size-4" aria-hidden="true" />
-        READ_DOCUMENTATION
+        Read the docs
       </a>
       <a href="/" class="btn-outline w-full">
         <House className="size-4" aria-hidden="true" />
-        RETURN_TO_SYSTEM_HOME
+        Back to home
       </a>
     </div>
   </div>
 
   <div class="mt-12 flex flex-col items-center gap-2 opacity-30" aria-hidden="true">
-    <div class="h-16 w-px bg-linear-to-b from-primary to-transparent"></div>
-    <p class="font-mono text-[9px] uppercase tracking-[0.4em] text-primary">ENCRYPTED_TUNNEL_ACTIVE</p>
+    <div class="h-16 w-px bg-linear-to-b from-white/30 to-transparent"></div>
+    <p class="font-mono text-[10px] uppercase tracking-[0.3em] text-subtle">ENCRYPTED_TUNNEL_ACTIVE</p>
   </div>
 </main>
 
   <script define:vars={{ file, source }}>
-    const PRIMARY = "#8be9fd";
+    const PRIMARY = "#87abf8"; // --primary
     const segments = Array.from(document.querySelectorAll(".segment-block"));
     const pctLabel = document.getElementById("pct-label");
     const statusLine = document.getElementById("status-line");
@@ -120,7 +120,6 @@ const { file, source } = Astro.props;
     function fillSegment(el, color) {
       el.style.backgroundColor = color;
       el.style.borderColor = "transparent";
-      el.style.boxShadow = `0 0 10px -1px ${color}`;
     }
 
     const fillInterval = setInterval(() => {
@@ -180,7 +179,7 @@ const { file, source } = Astro.props;
         console.error("Redirect failed:", err);
         clearInterval(fillInterval);
         clearInterval(statusInterval);
-        segments.forEach((s) => fillSegment(s, "#ff5555"));
+        segments.forEach((s) => fillSegment(s, "#d9585c"));
         if (pctLabel) pctLabel.textContent = "ERR";
         if (statusLine)
           statusLine.textContent =

@@ -4,11 +4,11 @@ import { Search, X } from "lucide-react";
 ---
 
 <div id="search-modal" class="fixed inset-0 z-[100] hidden flex-col items-center justify-start bg-background/80 px-4 pt-24 backdrop-blur-md">
-    <div class="relative flex w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-hairline-strong bg-surface-container-low/95 shadow-[0_40px_100px_-30px_rgba(0,0,0,0.95),0_0_60px_-30px_rgba(139,233,253,0.4)]" id="search-container">
+    <div class="relative flex w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-hairline-strong bg-surface-container-low/95" id="search-container">
         <!-- Search Input -->
         <div class="flex items-center gap-3 border-b border-hairline px-5 py-4">
-            <Search className="size-5 shrink-0 text-primary" aria-hidden="true" />
-            <input type="text" id="search-input" placeholder="Search the system…" aria-label="Search" class="w-full border-none bg-transparent font-mono text-lg text-white outline-none placeholder:text-on-surface-variant/50 focus:ring-0" autocomplete="off" spellcheck="false" />
+            <Search className="size-5 shrink-0 text-on-surface-variant" aria-hidden="true" />
+            <input type="text" id="search-input" placeholder="Search the system…" aria-label="Search" class="w-full border-none bg-transparent text-lg text-on-surface outline-none placeholder:text-on-surface-variant/50 focus:ring-0" autocomplete="off" spellcheck="false" />
             <button id="close-search" type="button" class="icon-btn size-8 shrink-0" aria-label="Close search">
                 <X className="size-4" aria-hidden="true" />
             </button>
@@ -17,11 +17,11 @@ import { Search, X } from "lucide-react";
         <!-- Results Container -->
         <div id="search-results" class="flex max-h-[60vh] flex-col gap-1 overflow-y-auto p-2 font-mono">
             <!-- Matches populate here via JS -->
-            <div class="p-8 text-center text-sm font-bold tracking-widest text-primary/40">AWAITING INPUT QUERY...</div>
+            <div class="p-8 text-center font-mono text-xs text-subtle">awaiting input query…</div>
         </div>
 
         <!-- Footer -->
-        <div class="flex items-center justify-between border-t border-hairline bg-surface-container/60 px-5 py-3 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">
+        <div class="flex items-center justify-between border-t border-hairline bg-surface-container/60 px-5 py-3 text-xs text-subtle">
             <span><kbd class="kbd mr-1.5">ESC</kbd> to close</span>
             <span>Local index: <span id="search-status" class="text-white">STANDBY</span></span>
         </div>
@@ -45,19 +45,19 @@ import { Search, X } from "lucide-react";
         if (isIndexLoaded) return;
         try {
             statusText.innerText = "FETCHING...";
-            statusText.classList.add('text-[yellow]');
+            statusText.classList.add('text-warning');
             
             const res = await fetch('/api/search.json');
             searchIndex = await res.json();
             
             isIndexLoaded = true;
             statusText.innerText = "ACTIVE";
-            statusText.classList.remove('text-[yellow]');
-            statusText.classList.add('text-[lime]');
+            statusText.classList.remove('text-warning');
+            statusText.classList.add('text-primary');
         } catch (e) {
             console.error('System Failure: Search Core Dump Offline.');
             statusText.innerText = "OFFLINE";
-            statusText.classList.add('text-[red]');
+            statusText.classList.add('text-danger');
         }
     };
     
@@ -129,22 +129,22 @@ import { Search, X } from "lucide-react";
     // Render Payload
     const renderResults = (query, results) => {
         if (!query) {
-            searchResults.innerHTML = '<div class="p-8 text-center text-primary/40 text-sm tracking-widest font-bold">AWAITING INPUT QUERY...</div>';
+            searchResults.innerHTML = '<div class="p-8 text-center font-mono text-xs text-subtle">awaiting input query…</div>';
             return;
         }
         
         if (results.length === 0) {
-            searchResults.innerHTML = '<div class="m-2 rounded-2xl border border-[#ff5555]/20 bg-[#ff5555]/5 p-6 text-center text-sm font-bold tracking-widest text-[#ff8080]">0X00 - NO REGEX MATCHES FOUND IN CORE STORAGE.</div>';
+            searchResults.innerHTML = '<div class="m-2 rounded-2xl border border-hairline bg-surface-container/60 p-6 text-center font-mono text-xs text-on-surface-variant">0x00 — no matches found.</div>';
             return;
         }
         
         const html = results.map(item => `
-            <a href="${item.slug}" class="group block rounded-2xl p-4 outline-none transition-colors hover:bg-primary/10 focus:bg-primary/10">
+            <a href="${item.slug}" class="group block rounded-2xl p-4 outline-none transition-colors hover:bg-white/5 focus:bg-white/5">
                 <div class="mb-1.5 flex items-center justify-between gap-4">
-                    <span class="text-base font-bold text-white transition-colors group-hover:text-primary">${item.title}</span>
-                    <span class="shrink-0 rounded-full bg-primary/10 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-primary">${item.type}</span>
+                    <span class="text-[15px] font-medium text-on-surface">${item.title}</span>
+                    <span class="shrink-0 rounded-full border border-hairline-strong px-2 py-0.5 font-mono text-[10px] text-subtle">${item.type}</span>
                 </div>
-                <p class="text-on-surface-variant text-xs pr-8 leading-relaxed opacity-80 group-hover:opacity-100">${item.body}</p>
+                <p class="text-[13px] leading-relaxed text-on-surface-variant pr-8">${item.body}</p>
             </a>
         `).join('');
         

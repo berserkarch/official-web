@@ -18,28 +18,24 @@ const mirrors = [
   <!-- Ambient light + texture: clipped in their own layer so the ISO menu can overflow the section -->
   <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
     <div class="dot-grid"></div>
-    <div class="glow-orb -right-40 top-10 size-[640px] bg-primary/15"></div>
-    <div class="glow-orb -left-60 bottom-0 size-[520px] bg-[#50fa7b]/[0.06]"></div>
+    <div class="glow-orb -right-40 top-10 size-[640px]"></div>
     <div class="absolute inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent to-background"></div>
   </div>
 
   <div class="container-site relative z-10 flex items-center justify-between gap-12">
     <!-- Background mark, kept inside the content column -->
-    <div class="pointer-events-none absolute -right-6 top-1/2 hidden -translate-y-1/2 opacity-[0.09] lg:block" aria-hidden="true">
+    <div class="pointer-events-none absolute -right-6 top-1/2 hidden -translate-y-1/2 opacity-[0.06] lg:block" aria-hidden="true">
       <Image src={logo} alt="" width={520} height={520} />
     </div>
     <div class="relative max-w-4xl">
-      <span class="eyebrow reveal mb-8">FOR HACKERS BY HACKERS</span>
+      <span class="eyebrow reveal mb-8">For hackers, by hackers</span>
       <h1
-        class="reveal mb-6 text-6xl font-black uppercase leading-[0.9] tracking-[-0.05em] text-on-background md:text-9xl"
+        class="reveal mb-6 text-6xl font-semibold leading-[0.95] tracking-[-0.045em] text-on-background md:text-8xl"
       >
-        BERSERK <span
-          class="bg-linear-to-br from-primary to-[#bcdeff] bg-clip-text text-transparent drop-shadow-[0_0_30px_rgba(139,233,253,0.35)]"
-          >ARCH</span
-        >
+        Berserk <span class="text-primary">Arch</span>
       </h1>
       <p
-        class="reveal reveal-delay-100 mb-8 max-w-3xl text-xl font-light tracking-tight text-on-surface-variant md:text-4xl"
+        class="reveal reveal-delay-100 mb-8 max-w-2xl text-lg leading-relaxed text-on-surface-variant md:text-2xl"
       >
         A distro crafted for hackers, developers, and nerds alike.
       </p>
@@ -48,14 +44,14 @@ const mirrors = [
         class="mb-10 hidden max-w-full flex-wrap items-center gap-x-3 gap-y-1 rounded-full border border-hairline-strong bg-surface-container/60 py-1 pl-1 pr-4 opacity-0 backdrop-blur-sm transition-opacity duration-500"
       >
         <span
-          class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary/15 px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-widest text-primary"
+          class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary"
         >
           <Sparkles className="size-3" aria-hidden="true" />
-          LATEST
+          Latest
         </span>
         <span
           id="version-string"
-          class="break-all font-mono text-xs tracking-wide text-on-surface-variant/80 md:text-sm"></span>
+          class="break-all font-mono text-xs text-on-surface-variant md:text-[13px]"></span>
       </div>
       <div class="reveal reveal-delay-200 relative z-20 flex flex-wrap gap-3">
         <div id="iso-menu" class="menu-root relative" data-open="false">
@@ -67,7 +63,7 @@ const mirrors = [
             aria-expanded="false"
             aria-controls="iso-menu-panel"
           >
-            GET THE ISO
+            Get the ISO
             <ChevronDown
               className="size-4 transition-transform duration-200 group-aria-expanded:rotate-180"
               aria-hidden="true"
@@ -82,14 +78,14 @@ const mirrors = [
                   data-track={m.track}
                   {...(m.external && { target: "_blank", rel: "noopener noreferrer" })}
                 >
-                  <span class="icon-badge size-9 shadow-none">
+                  <span class="icon-badge size-9 bg-white/5 text-on-surface-variant ring-white/10 group-hover/item:text-on-surface">
                     <Icon className="size-4" aria-hidden="true" />
                   </span>
                   <span class="flex-1">
-                    <span class="block text-sm font-bold text-on-surface transition-colors group-hover/item:text-primary">
+                    <span class="block text-sm font-medium text-on-surface">
                       {m.label}
                     </span>
-                    <span class="block font-mono text-[11px] text-on-surface-variant/70">{m.hint}</span>
+                    <span class="block text-xs text-on-surface-variant">{m.hint}</span>
                   </span>
                   {m.external && (
                     <ArrowUpRight className="size-3.5 text-on-surface-variant/50" aria-hidden="true" />
@@ -105,14 +101,14 @@ const mirrors = [
           rel="noopener noreferrer"
           class="btn-outline"
         >
-          READ THE MAN
+          Read the man
         </a>
       </div>
       <p
-        class="reveal reveal-delay-300 pointer-events-none mt-6 flex select-none items-center gap-2 font-mono text-xs uppercase tracking-widest text-on-surface-variant/50"
+        class="reveal reveal-delay-300 pointer-events-none mt-6 flex select-none items-center gap-2 text-[13px] text-subtle"
       >
         <Download className="size-3.5" aria-hidden="true" />
-        <span id="dl-count" class="inline-block min-w-[5ch] transition-opacity duration-500">—</span>
+        <span id="dl-count" class="inline-block tabular-nums transition-opacity duration-500">—</span>
         <span>total downloads</span>
       </p>
 

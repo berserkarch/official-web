@@ -11,13 +11,13 @@ const screenshots = [
 ];
 ---
 
-<div class="carousel-container relative my-8 select-none overflow-hidden rounded-3xl border border-hairline-strong bg-surface-container shadow-[0_30px_70px_-35px_rgba(0,0,0,0.9)]" id="berserk-carousel" tabindex="0" aria-label="BerserkArch Environment Showcase">
+<div class="carousel-container relative my-8 select-none overflow-hidden rounded-3xl border border-hairline-strong bg-surface-container shadow-[0_30px_70px_-35px_rgba(6,6,10,0.6)]" id="berserk-carousel" tabindex="0" aria-label="BerserkArch Environment Showcase">
   <!-- Scanline effect on top -->
   
   <!-- Header bar -->
-  <div class="flex items-center justify-between border-b border-hairline bg-surface-container-low px-4 py-2.5 font-mono text-[10px] text-primary/80">
+  <div class="flex items-center justify-between border-b border-hairline bg-surface-container-low px-4 py-2.5 font-mono text-[11px] text-on-surface-variant">
     <div class="flex items-center gap-2">
-      <span class="inline-block w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+      <span class="inline-block w-1.5 h-1.5 rounded-full bg-primary"></span>
       <span class="tracking-wider">SYSTEM_GALLERY: {screenshots.length} PROFILES LOADED</span>
     </div>
     <button class="autoplay-toggle cursor-pointer rounded-full border border-hairline-strong bg-background/50 px-3 py-1 text-[9px] font-bold tracking-widest outline-none transition-colors hover:border-primary/50 hover:bg-primary/15 focus-visible:border-primary">
@@ -68,10 +68,10 @@ const screenshots = [
   <!-- Info section -->
   <div class="bg-surface-container p-5">
     <div class="flex justify-between items-start mb-2">
-      <h3 class="carousel-title font-mono text-sm uppercase tracking-widest text-primary font-bold m-0 p-0 border-none">
-        DESKTOP / XFCE
+      <h3 class="carousel-title text-[15px] font-medium text-on-surface m-0 p-0 border-none">
+        XFCE
       </h3>
-      <span class="carousel-counter font-mono text-xs text-primary/50">
+      <span class="carousel-counter font-mono text-xs text-subtle">
         [ 01 / 06 ]
       </span>
     </div>
@@ -84,7 +84,7 @@ const screenshots = [
   <div class="scrollbar-thin relative flex gap-2 overflow-x-auto border-t border-hairline bg-surface-container-lowest p-3">
     {screenshots.map((shot, idx) => (
       <button 
-        class={`carousel-thumb flex-shrink-0 w-20 md:w-24 aspect-video relative rounded-lg border transition-all duration-150 cursor-pointer overflow-hidden ${idx === 0 ? 'border-primary shadow-[0_0_10px_rgba(139,233,253,0.3)]' : 'border-primary/20 opacity-50 hover:opacity-100 hover:border-primary/50'}`}
+        class={`carousel-thumb flex-shrink-0 w-20 md:w-24 aspect-video relative rounded-lg border transition-all duration-150 cursor-pointer overflow-hidden ${idx === 0 ? 'border-primary' : 'border-primary/20 opacity-50 hover:opacity-100 hover:border-primary/50'}`}
         data-index={idx}
         aria-label={`Go to slide ${idx + 1}`}
       >
@@ -111,7 +111,7 @@ const screenshots = [
   <div class="relative max-w-6xl w-full max-h-[85vh] flex flex-col items-center">
     <img class="lightbox-img max-h-[75vh] max-w-full object-contain" src="" alt="" />
     <div class="mt-5 rounded-2xl border border-hairline-strong bg-surface-container/80 px-6 py-3 text-center backdrop-blur-md">
-      <p class="lightbox-title font-mono text-xs uppercase tracking-widest text-primary font-bold m-0"></p>
+      <p class="lightbox-title text-sm font-medium text-on-surface m-0"></p>
       <p class="lightbox-desc text-on-surface-variant text-[11px] mt-1 max-w-md m-0"></p>
     </div>
   </div>
@@ -152,11 +152,11 @@ const screenshots = [
     background: transparent;
   }
   .scrollbar-thin::-webkit-scrollbar-thumb {
-    background: rgba(139, 233, 253, 0.2);
+    background: rgba(255, 255, 255, 0.12);
     border-radius: 9999px;
   }
   .scrollbar-thin::-webkit-scrollbar-thumb:hover {
-    background: rgba(139, 233, 253, 0.5);
+    background: rgba(255, 255, 255, 0.25);
   }
   
   .carousel-container:focus-visible {
@@ -168,12 +168,12 @@ const screenshots = [
 <script>
   // Slide metadata
   const slidesData = [
-    { title: "DESKTOP / XFCE", label: "01_XFCE", desc: "Lightweight, fast, and highly configurable. The default BerserkArch experience." },
-    { title: "DESKTOP / KDE", label: "02_KDE", desc: "Full-featured desktop with deep customization and modern Wayland support." },
-    { title: "DESKTOP / GNOME", label: "03_GNOME", desc: "Minimal and clean. A focused workflow for operators who want zero distractions." },
-    { title: "DESKTOP / HYPRLAND", label: "04_HYPRLAND", desc: "Dynamic tiling Wayland compositor. Smooth animations, GPU-accelerated." },
-    { title: "DESKTOP / I3WM", label: "05_I3WM", desc: "A tiling window manager that gives you full control over your desktop. Perfect for power users." },
-    { title: "DESKTOP / DWM", label: "06_DWM", desc: "A minimalist and highly efficient window manager. Configured and pre-patched." }
+    { title: "XFCE", label: "01_XFCE", desc: "Lightweight, fast, and highly configurable. The default BerserkArch experience." },
+    { title: "KDE Plasma", label: "02_KDE", desc: "Full-featured desktop with deep customization and modern Wayland support." },
+    { title: "GNOME", label: "03_GNOME", desc: "Minimal and clean. A focused workflow for operators who want zero distractions." },
+    { title: "Hyprland", label: "04_HYPRLAND", desc: "Dynamic tiling Wayland compositor. Smooth animations, GPU-accelerated." },
+    { title: "i3wm", label: "05_I3WM", desc: "A tiling window manager that gives you full control over your desktop. Perfect for power users." },
+    { title: "dwm", label: "06_DWM", desc: "A minimalist and highly efficient window manager. Configured and pre-patched." }
   ];
 
   // DOM Elements
@@ -224,7 +224,7 @@ const screenshots = [
         const htmlThumb = thumb as HTMLElement;
         if (idx === currentIndex) {
           htmlThumb.classList.remove('border-primary/20', 'opacity-50');
-          htmlThumb.classList.add('border-primary', 'shadow-[0_0_10px_rgba(139,233,253,0.3)]');
+          htmlThumb.classList.add('border-primary', '');
           
           const thumbContainer = htmlThumb.parentElement;
           if (thumbContainer) {
@@ -238,7 +238,7 @@ const screenshots = [
             });
           }
         } else {
-          htmlThumb.classList.remove('border-primary', 'shadow-[0_0_10px_rgba(139,233,253,0.3)]');
+          htmlThumb.classList.remove('border-primary', '');
           htmlThumb.classList.add('border-primary/20', 'opacity-50');
         }
       });

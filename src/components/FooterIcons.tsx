@@ -1,7 +1,7 @@
 import { Rss } from "lucide-react";
 
 const iconClass =
-  "inline-flex size-10 items-center justify-center rounded-full border border-hairline-strong text-on-surface-variant transition-all duration-150 hover:border-primary/50 hover:bg-primary/10 hover:text-primary active:scale-95";
+  "inline-flex size-10 items-center justify-center rounded-full border border-hairline-strong text-on-surface-variant transition-all duration-150 hover:border-white/20 hover:bg-surface-container-high hover:text-on-surface active:scale-95";
 
 function XIcon({ size = 20 }: { size?: number }) {
   return (
