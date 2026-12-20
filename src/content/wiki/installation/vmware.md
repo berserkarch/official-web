@@ -1,6 +1,6 @@
 ---
 title: Install on VMware as a Guest OS
-description: Guide to install berserk arch os on vmware as a guest os.
+description: "Create a VMware virtual machine and install Berserk Arch as a guest OS."
 ---
 
 This guide provides step-by-step instructions for installing Berserk Arch Linux as a guest operating system in VMware Player using the Calamares graphical installer, optimized for penetration testing and security research.

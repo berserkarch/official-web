@@ -1,6 +1,6 @@
 ---
 title: Installing the system
-description: Guide to install berserk arch os on Virtual Machines.
+description: "Install Berserk Arch with falconia, the terminal installer: every screen, option and step, from disk to bootloader."
 ---
 
 Falconia is the TUI installer for BerserkArch. It runs entirely in your terminal and collects every configuration choice upfront before touching your disk. Once you confirm, it streams live output while performing the full installation.

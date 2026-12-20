@@ -1,6 +1,6 @@
 ---
 title: berserk — Tool Manager
-description: berserk is the offensive security tool manager built into BerserkArch. Manage your hacking toolkit, install from original sources, and build your own custom loadout.
+description: "berserk, Berserk Arch's offensive security tool manager: install, update and organise your toolkit from original sources."
 ---
 
 `berserk` is the tool manager that ships pre-installed on every BerserkArch system. It handles installing, updating, and removing offensive security tools — pulling from their original sources so you always get the latest version: PyPI, crates.io, GitHub releases, RubyGems, npm, and pacman. It also manages a Docker container catalog for GUI tools and isolated environments.

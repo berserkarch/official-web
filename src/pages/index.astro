@@ -1,4 +1,5 @@
 ---
+import { distro, organization, website } from "../lib/seo";
 import Layout from '../layouts/Layout.astro';
 import HomeHeroBlock from '../components/HomeHeroBlock.astro';
 import HomeFeaturesBlock from '../components/HomeFeaturesBlock.astro';
@@ -7,7 +8,7 @@ import GlobalGalleryBlock from '../components/GlobalGalleryBlock.astro';
 import HomeCTABlock from '../components/HomeCTABlock.astro';
 ---
 
-<Layout>
+<Layout jsonLd={[organization, website, distro]}>
 <main class="relative">
 <HomeHeroBlock />
 <HomeFeaturesBlock />

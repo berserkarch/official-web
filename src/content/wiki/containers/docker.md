@@ -1,6 +1,6 @@
 ---
 title: Berserk Arch Docker Containers
-description: Complete guide to deploying and managing BerserkArch OS in Docker containers with practical examples and configurations.
+description: "Run Berserk Arch in Docker: the available images and flavours, and how to pull, run and configure them."
 ---
 
 ## Overview

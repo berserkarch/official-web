@@ -30,7 +30,7 @@ const { tag } = Astro.params;
 const posts = page.data;
 ---
 
-<Layout title={`BERSERK_ARCH // TAGS: ${tag}`}>
+<Layout title={`Posts tagged #${tag}`} description={`Berserk Arch blog posts tagged #${tag}.`}>
     <main class="relative mx-auto w-full max-w-5xl px-6 pb-16 pt-20">
         <div class="glow-orb -right-40 -top-40 size-[480px]" aria-hidden="true"></div>
         <div class="pointer-events-none absolute inset-x-0 -top-10 hidden h-[460px] overflow-hidden md:block" aria-hidden="true">

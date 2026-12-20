@@ -47,6 +47,13 @@ export default defineConfig({
     }),
   },
 
-  integrations: [react(), mdx(), sitemap()],
+  integrations: [
+    react(),
+    mdx(),
+    // Redirect-only and download-starting pages stay out of the sitemap (they're noindex too)
+    sitemap({
+      filter: (page) => !/\/(docs|download|torrent|404)\/?$/.test(new URL(page).pathname),
+    }),
+  ],
   adapter: vercel()
 });

@@ -1,6 +1,6 @@
 ---
 title: System Requirements
-description: Guide to install berserk arch os on VMs, or bare-metal.
+description: "What you need before installing Berserk Arch on a virtual machine or bare metal."
 ---
 
 The installation requirements for **Berserk Arch** will vary depending on what you would like to install and your setup. For system requirements:

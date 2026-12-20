@@ -1,4 +1,5 @@
 ---
+import { breadcrumbs } from '../../lib/seo';
 import Layout from '../../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
 import PostCard from '../../components/PostCard.astro';
@@ -19,7 +20,7 @@ const { page } = Astro.props;
 const posts = page.data;
 ---
 
-<Layout title="BERSERK_ARCH // ARCHIVE.LOG">
+<Layout title={page.currentPage > 1 ? `Blog, page ${page.currentPage}` : "Blog"} description="Release notes, deep dives and project news from Berserk Arch." jsonLd={breadcrumbs([["Home", "/"], ["Blog", "/blog"]])}>
     <main class="relative mx-auto w-full max-w-5xl px-6 pb-16 pt-20">
         <div class="pointer-events-none absolute inset-y-0 left-1/2 w-screen -translate-x-1/2 overflow-hidden" aria-hidden="true">
             <BgArt src={demonHost} class="-left-24 bottom-0 h-[700px] xl:left-0" opacity={0.75} widths={[500, 800]} sizes="560px" />

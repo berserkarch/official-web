@@ -1,10 +1,11 @@
 ---
+import { breadcrumbs } from "../lib/seo";
 import Layout from '../layouts/Layout.astro';
 import GalleryHeroBlock from '../components/GalleryHeroBlock.astro';
 import GalleryGridBlock from '../components/GalleryGridBlock.astro';
 ---
 
-<Layout title="BERSERK_ARCH // GALLERY">
+<Layout title="Gallery" description="Screenshots of every Berserk Arch desktop edition: XFCE, GNOME, KDE Plasma, Hyprland, i3wm and DWM." jsonLd={breadcrumbs([["Home", "/"], ["Gallery", "/gallery"]])}>
 <main class="relative min-h-screen overflow-x-clip">
 <GalleryHeroBlock />
 <GalleryGridBlock />
