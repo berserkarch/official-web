@@ -8,6 +8,8 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
 import vercel from '@astrojs/vercel';
+import remarkDirective from 'remark-directive';
+import remarkAsides from './src/lib/remark-asides.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -15,6 +17,11 @@ export default defineConfig({
 
   vite: {
     plugins: [tailwindcss()]
+  },
+
+  markdown: {
+    // `:::note|tip|caution|danger` callouts in Markdown (used by the wiki)
+    remarkPlugins: [remarkDirective, remarkAsides],
   },
 
   integrations: [react(), mdx(), sitemap()],

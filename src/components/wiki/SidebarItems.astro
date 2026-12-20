@@ -1,0 +1,43 @@
+---
+/** One level of the wiki sidebar; nested groups render through Astro.self. */
+import { ChevronRight } from "lucide-react";
+import { containsSlug, type NavItem } from "../../lib/wiki";
+
+interface Props {
+  items: NavItem[];
+  current: string;
+  depth?: number;
+}
+const { items, current, depth = 0 } = Astro.props;
+---
+
+<ul class:list={["flex flex-col gap-0.5", depth > 0 && "ml-3 mt-0.5 border-l border-hairline pl-2"]}>
+  {
+    items.map((item) =>
+      item.type === "link" ? (
+        <li>
+          <a
+            href={item.href}
+            class:list={["wiki-link", { "wiki-link-active": item.slug === current }]}
+            aria-current={item.slug === current ? "page" : undefined}
+          >
+            {item.label}
+          </a>
+        </li>
+      ) : (
+        <li>
+          <details class="group/sub" open={containsSlug(item.items, current) || undefined}>
+            <summary class="wiki-link flex cursor-pointer list-none items-center justify-between gap-2 [&::-webkit-details-marker]:hidden">
+              {item.label}
+              <ChevronRight
+                className="size-3.5 shrink-0 text-subtle transition-transform duration-200 group-open/sub:rotate-90"
+                aria-hidden="true"
+              />
+            </summary>
+            <Astro.self items={item.items} current={current} depth={depth + 1} />
+          </details>
+        </li>
+      ),
+    )
+  }
+</ul>

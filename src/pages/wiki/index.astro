@@ -1,0 +1,94 @@
+---
+import { ArrowRight, BookOpen, Boxes, Download, History, Keyboard, Wrench } from "lucide-react";
+import WikiLayout from "../../layouts/WikiLayout.astro";
+import BgArt from "../../components/BgArt.astro";
+// Albrecht Dürer, "Melencolia I" (1514). CC0, National Gallery of Art via Wikimedia Commons.
+import melencolia from "../../assets/art/melencolia-duo.webp";
+import { flatten, getSidebar } from "../../lib/wiki";
+
+const sidebar = await getSidebar();
+
+const ICONS: Record<string, typeof BookOpen> = {
+  Installation: Download,
+  Containers: Boxes,
+  "Tools and profiles": Wrench,
+  "Keyboard shortcuts": Keyboard,
+  Changelogs: History,
+};
+const BLURBS: Record<string, string> = {
+  Installation: "Requirements, virtual machines, and the falconia installer, step by step.",
+  Containers: "Run Berserk Arch in Docker for throwaway labs and CI.",
+  "Tools and profiles": "The berserk tool manager: install toolkits from their original sources.",
+  "Keyboard shortcuts": "Every binding for the Hyprland, i3wm and DWM editions, plus tmux.",
+  Changelogs: "What changed in the package repos, the ISOs and this site.",
+};
+
+const sections = sidebar.map((g) => ({ ...g, links: flatten(g.items) }));
+const start = [
+  { label: "Check the requirements", href: "/wiki/installation/requirements" },
+  { label: "Install the system", href: "/wiki/installation/install" },
+  { label: "Learn the keybinds", href: "/wiki/keyboard-shortcuts/hyprland-keybinds" },
+];
+---
+
+<WikiLayout title="Wiki" description="Install, configure and get around Berserk Arch." slug="" bare>
+  <div>
+    <header class="relative mb-12">
+      <BgArt src={melencolia} class="-right-6 -top-28 h-[560px]" opacity={0.85} widths={[500, 800]} sizes="440px" />
+      <span class="eyebrow relative mb-5">Wiki</span>
+      <h1 class="relative font-display text-5xl font-bold leading-[1.05] tracking-[0.01em] text-bone md:text-6xl">The field manual</h1>
+      <p class="relative mt-5 max-w-xl text-lg leading-relaxed text-on-surface-variant">
+        Everything you need to install, configure and get around Berserk Arch.
+        Press <kbd class="kbd">Ctrl K</kbd> to search it.
+      </p>
+    </header>
+
+    <!-- Start here -->
+    <section class="relative mb-14 rounded-3xl border border-hairline-strong bg-surface-container p-6 md:p-8">
+      <p class="mb-5 text-[13px] font-semibold text-on-surface">New here? Start with these</p>
+      <ol class="grid grid-cols-1 gap-3 md:grid-cols-3">
+        {
+          start.map((s, i) => (
+            <li>
+              <a href={s.href} class="group flex h-full items-center gap-3 rounded-2xl border border-hairline bg-surface-container-high/60 px-4 py-3.5 transition-colors duration-200 hover:border-hairline-strong hover:bg-surface-container-high">
+                <span class="grid size-7 shrink-0 place-items-center rounded-full bg-blood font-mono text-[11px] font-semibold text-on-blood">{i + 1}</span>
+                <span class="text-[15px] font-medium text-on-surface">{s.label}</span>
+                <ArrowRight className="ml-auto size-4 shrink-0 text-subtle transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <!-- Sections -->
+    <div class="relative grid grid-cols-1 gap-5 md:grid-cols-2 2xl:grid-cols-3">
+      {
+        sections.map((s) => {
+          const Icon = ICONS[s.label] ?? BookOpen;
+          return (
+            <section class="card flex flex-col p-6">
+              <div class="mb-4 flex items-center gap-3">
+                <span class="icon-badge">
+                  <Icon className="size-4" aria-hidden="true" />
+                </span>
+                <h2 class="text-lg font-semibold tracking-[-0.01em] text-on-surface">{s.label}</h2>
+              </div>
+              {BLURBS[s.label] && <p class="mb-5 text-sm leading-relaxed text-on-surface-variant">{BLURBS[s.label]}</p>}
+              <ul class="mt-auto flex flex-col gap-0.5 border-t border-hairline pt-4">
+                {s.links.slice(0, 6).map((l) => (
+                  <li>
+                    <a href={l.href} class="group -mx-2 flex items-center justify-between rounded-lg px-2 py-1.5 text-sm text-on-surface-variant transition-colors hover:bg-white/[0.04] hover:text-on-surface">
+                      {l.label}
+                      <ArrowRight className="size-3.5 opacity-0 transition-opacity duration-200 group-hover:opacity-100" aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })
+      }
+    </div>
+  </div>
+</WikiLayout>

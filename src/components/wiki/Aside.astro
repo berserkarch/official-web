@@ -1,0 +1,17 @@
+---
+/**
+ * Callout for wiki MDX pages: <Aside type="tip" title="Optional">…</Aside>.
+ * Same markup as the `:::tip` Markdown syntax (src/lib/remark-asides.mjs).
+ */
+interface Props {
+  type?: "note" | "tip" | "caution" | "danger";
+  title?: string;
+}
+const LABELS = { note: "Note", tip: "Tip", caution: "Caution", danger: "Danger" };
+const { type = "note", title = LABELS[type] } = Astro.props;
+---
+
+<aside class:list={["aside", `aside-${type}`]} aria-label={title}>
+  <p class="aside-title">{title}</p>
+  <slot />
+</aside>

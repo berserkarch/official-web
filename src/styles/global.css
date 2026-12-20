@@ -490,8 +490,77 @@ body::after {
         @apply py-4 pr-4 align-top text-on-surface-variant;
     }
 
+    /* Callouts: :::note|tip|caution|danger in Markdown, <Aside> in MDX */
+    .mdx-content .aside {
+        @apply relative my-8 rounded-2xl border border-hairline-strong bg-surface-container px-5 py-4;
+    }
+    .mdx-content .aside > :last-child { @apply mb-0; }
+    .mdx-content .aside p,
+    .mdx-content .aside li { @apply text-[15px] leading-relaxed; }
+    .mdx-content .aside p { @apply mb-3; }
+    .mdx-content .aside ul, .mdx-content .aside ol { @apply mb-3; }
+    .mdx-content .aside-title {
+        @apply !mb-1.5 flex items-center gap-2 font-mono !text-[11px] font-medium uppercase tracking-[0.14em] text-on-surface;
+    }
+    .mdx-content .aside-title::before {
+        content: "";
+        @apply size-1.5 rounded-full bg-on-surface-variant;
+    }
+    .mdx-content .aside-tip { @apply border-primary/25 bg-primary/[0.05]; }
+    .mdx-content .aside-tip .aside-title { @apply text-primary; }
+    .mdx-content .aside-tip .aside-title::before { @apply bg-primary; }
+    .mdx-content .aside-caution { @apply border-warning/25 bg-warning/[0.05]; }
+    .mdx-content .aside-caution .aside-title { @apply text-warning; }
+    .mdx-content .aside-caution .aside-title::before { @apply bg-warning; }
+    .mdx-content .aside-danger { @apply border-danger/30 bg-danger/[0.06]; }
+    .mdx-content .aside-danger .aside-title { @apply text-danger; }
+    .mdx-content .aside-danger .aside-title::before { @apply bg-danger; }
+
     /* Images */
     .mdx-content img {
         @apply w-full rounded-2xl border border-hairline-strong my-8 shadow-[0_24px_60px_-30px_rgba(6,6,10,0.6)];
+    }
+}
+
+/* Wiki: sidebar, table of contents, prose extras */
+@layer components {
+    .wiki-link {
+        @apply block rounded-lg px-3 py-1.5 text-[14px] leading-snug text-on-surface-variant transition-colors duration-150 hover:bg-white/[0.04] hover:text-on-surface focus-visible:outline-2 focus-visible:outline-primary;
+    }
+    .wiki-link-active {
+        @apply bg-primary/10 font-medium text-primary hover:bg-primary/[0.14] hover:text-primary;
+    }
+
+    .toc-link {
+        @apply -ml-px block border-l border-transparent py-1 pl-4 text-[13px] leading-snug text-subtle transition-colors duration-150 hover:text-on-surface;
+    }
+    .toc-link-active {
+        @apply border-primary text-on-surface;
+    }
+
+    .wiki-scroll {
+        scrollbar-width: thin;
+        scrollbar-color: rgb(255 255 255 / 0.08) transparent;
+    }
+
+    .wiki-prose h2[id], .wiki-prose h3[id] {
+        @apply relative scroll-mt-28;
+    }
+    .wiki-prose .heading-anchor {
+        @apply ml-2 font-sans !text-subtle !no-underline opacity-0 transition-opacity duration-150 hover:!text-primary focus-visible:opacity-100;
+    }
+    .wiki-prose :is(h2, h3):hover .heading-anchor { @apply opacity-100; }
+
+    /* Wide keybind tables scroll instead of squashing */
+    .wiki-prose table {
+        @apply block overflow-x-auto whitespace-nowrap md:table md:whitespace-normal;
+    }
+
+    .wiki-prose .copy-btn {
+        @apply absolute right-3 top-3 rounded-full border border-hairline-strong bg-surface-container px-2.5 py-1 font-mono text-[11px] text-on-surface-variant opacity-0 transition-opacity duration-150 hover:text-on-surface focus-visible:opacity-100;
+    }
+    .wiki-prose pre:hover .copy-btn { @apply opacity-100; }
+    @media (hover: none) {
+        .wiki-prose .copy-btn { @apply opacity-100; }
     }
 }

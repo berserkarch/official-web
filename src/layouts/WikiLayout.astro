@@ -1,0 +1,202 @@
+---
+/**
+ * Wiki page shell: sidebar | article | "On this page".
+ * Below lg the sidebar folds into a "Menu" disclosure; below xl the TOC is hidden.
+ */
+import type { MarkdownHeading } from "astro";
+import { ArrowLeft, ArrowRight, ChevronDown, PencilLine } from "lucide-react";
+import Layout from "./Layout.astro";
+import Sidebar from "../components/wiki/Sidebar.astro";
+import { flatten, getSidebar, trail } from "../lib/wiki";
+
+interface Props {
+  title: string;
+  description?: string;
+  /** URL slug under /wiki ("" for the overview) */
+  slug: string;
+  headings?: MarkdownHeading[];
+  /** Repo-relative source path, for the "Edit this page" link */
+  filePath?: string;
+  /** Hide the page header (the overview draws its own) */
+  bare?: boolean;
+}
+const { title, description, slug, headings = [], filePath, bare = false } = Astro.props;
+
+const sidebar = await getSidebar();
+const order = [{ type: "link" as const, label: "Overview", href: "/wiki", slug: "" }, ...flatten(sidebar)];
+const at = order.findIndex((l) => l.slug === slug);
+const prev = at > 0 ? order[at - 1] : undefined;
+const next = at >= 0 && at < order.length - 1 ? order[at + 1] : undefined;
+const crumbs = trail(sidebar, slug) ?? [];
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const showToc = !bare && toc.length > 1;
+const editUrl = filePath && `https://github.com/berserkarch/official-web/edit/main/${encodeURI(filePath)}`;
+---
+
+<Layout title={`${title} · Berserk Arch Wiki`} description={description}>
+  <div
+    class:list={[
+      "container-site relative grid grid-cols-1 gap-10 pb-24 pt-10 lg:grid-cols-[15rem_minmax(0,1fr)]",
+      showToc && "xl:grid-cols-[15rem_minmax(0,1fr)_13rem]",
+    ]}
+  >
+    <!-- Sidebar (desktop) -->
+    <aside class="hidden lg:block">
+      <div class="wiki-scroll sticky top-28 -ml-3 max-h-[calc(100vh-8.5rem)] overflow-y-auto pb-8 pr-2">
+        <Sidebar groups={sidebar} current={slug} />
+      </div>
+    </aside>
+
+    <div class:list={["min-w-0", !showToc && !bare && "max-w-4xl"]}>
+      <!-- Sidebar (mobile) -->
+      <details class="group/menu mb-8 rounded-2xl border border-hairline-strong bg-surface-container lg:hidden">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm [&::-webkit-details-marker]:hidden">
+          <span class="flex min-w-0 items-center gap-2">
+            <span class="font-medium text-on-surface">Menu</span>
+            <span class="truncate text-subtle">{crumbs.length ? `${crumbs.join(" / ")} / ${title}` : title}</span>
+          </span>
+          <ChevronDown className="size-4 shrink-0 text-subtle transition-transform duration-200 group-open/menu:rotate-180" aria-hidden="true" />
+        </summary>
+        <div class="max-h-[60vh] overflow-y-auto border-t border-hairline px-1 py-4">
+          <Sidebar groups={sidebar} current={slug} />
+        </div>
+      </details>
+
+      <article>
+        {
+          !bare && (
+            <header class="mb-10 border-b border-hairline pb-8">
+              <p class="mb-4 flex flex-wrap items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-subtle">
+                <a href="/wiki" class="transition-colors hover:text-on-surface">Wiki</a>
+                {crumbs.map((c) => (
+                  <>
+                    <span aria-hidden="true">/</span>
+                    <span>{c}</span>
+                  </>
+                ))}
+              </p>
+              <h1 class="font-display text-4xl font-bold leading-[1.1] tracking-[0.01em] text-bone md:text-5xl">{title}</h1>
+              {description && <p class="mt-4 max-w-2xl text-lg leading-relaxed text-on-surface-variant">{description}</p>}
+            </header>
+          )
+        }
+
+        <div class:list={[!bare && "wiki-prose mdx-content"]}>
+          <slot />
+        </div>
+
+        {
+          !bare && editUrl && (
+            <div class="mt-14 flex">
+              <a href={editUrl} target="_blank" rel="noopener noreferrer" class="btn-outline btn-sm">
+                <PencilLine className="size-3.5" aria-hidden="true" />
+                Edit this page
+              </a>
+            </div>
+          )
+        }
+
+        {
+          (prev || next) && (
+            <nav aria-label="Pages" class:list={["grid grid-cols-1 gap-4 sm:grid-cols-2", bare ? "mt-16" : "mt-6"]}>
+              {prev ? (
+                <a href={prev.href} class="card card-interactive group flex flex-col gap-1 px-5 py-4">
+                  <span class="flex items-center gap-1.5 text-xs text-subtle">
+                    <ArrowLeft className="size-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" aria-hidden="true" />
+                    Previous
+                  </span>
+                  <span class="font-medium text-on-surface">{prev.label}</span>
+                </a>
+              ) : (
+                <span class="hidden sm:block" />
+              )}
+              {next && (
+                <a href={next.href} class="card card-interactive group flex flex-col items-end gap-1 px-5 py-4 text-right">
+                  <span class="flex items-center gap-1.5 text-xs text-subtle">
+                    Next
+                    <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+                  </span>
+                  <span class="font-medium text-on-surface">{next.label}</span>
+                </a>
+              )}
+            </nav>
+          )
+        }
+      </article>
+    </div>
+
+    <!-- On this page -->
+    {
+      showToc && (
+        <aside class="hidden xl:block">
+          <nav aria-label="On this page" class="wiki-scroll sticky top-28 max-h-[calc(100vh-8.5rem)] overflow-y-auto pb-8">
+            <p class="mb-3 text-[13px] font-semibold text-on-surface">On this page</p>
+            <ul id="wiki-toc" class="flex flex-col border-l border-hairline">
+              {toc.map((h) => (
+                <li>
+                  <a
+                    href={`#${h.slug}`}
+                    data-toc={h.slug}
+                    class:list={["toc-link", { "pl-7": h.depth === 3 }]}
+                  >
+                    {h.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </aside>
+      )
+    }
+  </div>
+</Layout>
+
+<script>
+  const prose = document.querySelector<HTMLElement>(".wiki-prose");
+
+  // "#" anchor on each section heading
+  prose?.querySelectorAll<HTMLElement>("h2[id], h3[id]").forEach((h) => {
+    const a = document.createElement("a");
+    a.href = `#${h.id}`;
+    a.className = "heading-anchor";
+    a.setAttribute("aria-label", `Link to “${h.textContent}”`);
+    a.textContent = "#";
+    h.append(a);
+  });
+
+  // Copy button on code blocks
+  prose?.querySelectorAll<HTMLPreElement>("pre").forEach((pre) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "copy-btn";
+    btn.textContent = "Copy";
+    btn.addEventListener("click", async () => {
+      const code = pre.querySelector("code")?.innerText ?? pre.innerText;
+      try {
+        await navigator.clipboard.writeText(code.replace(/\n$/, ""));
+        btn.textContent = "Copied";
+      } catch {
+        btn.textContent = "Press Ctrl+C";
+      }
+      setTimeout(() => (btn.textContent = "Copy"), 1600);
+    });
+    pre.append(btn);
+  });
+
+  // Highlight the section in view
+  const links = new Map(
+    [...document.querySelectorAll<HTMLAnchorElement>("#wiki-toc [data-toc]")].map((a) => [a.dataset.toc!, a]),
+  );
+  if (prose && links.size) {
+    const targets = [...links.keys()]
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => !!el);
+    const setActive = () => {
+      let current = targets[0];
+      for (const t of targets) if (t.getBoundingClientRect().top < 140) current = t;
+      links.forEach((a, id) => a.classList.toggle("toc-link-active", id === current?.id));
+    };
+    addEventListener("scroll", setActive, { passive: true });
+    setActive();
+  }
+</script>

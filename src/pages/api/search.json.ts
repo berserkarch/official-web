@@ -1,4 +1,5 @@
 import { getCollection } from 'astro:content';
+import { getWikiEntries, hrefOf, slugOf } from '../../lib/wiki';
 
 export const GET = async () => {
     const blog = await getCollection('blog');
@@ -24,6 +25,23 @@ export const GET = async () => {
         }
     });
     
+    // Wiki pages: section headings go in `tags` so they're searchable too
+    // (changelog headings are just dates, so those are left out)
+    const wiki = await getWikiEntries();
+    wiki.forEach(page => {
+        const slug = slugOf(page);
+        const headings = slug.startsWith('changelogs')
+            ? []
+            : [...(page.body ?? '').matchAll(/^#{2,3}\s+(.+)$/gm)].map(m => m[1].replace(/[`*_]/g, '').trim());
+        searchIndex.push({
+            title: page.data.title,
+            slug: hrefOf(slug),
+            type: 'WIKI',
+            body: page.data.description ?? (page.body ? stripMd(page.body) : ''),
+            tags: headings
+        });
+    });
+
     // Process Tags natively as standalone search entries
     Array.from(uniqueTags).forEach(tag => {
         searchIndex.push({

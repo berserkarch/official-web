@@ -5,7 +5,7 @@ const { pathname } = Astro.url;
 
 const links = [
   { label: "Home", href: "/", active: pathname === "/" },
-  { label: "Wiki", href: "https://wiki.berserkarch.org", external: true },
+  { label: "Wiki", href: "/wiki", active: pathname.startsWith("/wiki") },
   { label: "Gallery", href: "/gallery", active: pathname.startsWith("/gallery") },
   { label: "Blog", href: "/blog", active: pathname.startsWith("/blog") },
   { label: "Source", href: "https://github.com/berserkarch", external: true },

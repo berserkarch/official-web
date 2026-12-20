@@ -1,4 +1,6 @@
 ---
+// Old docs URLs: the wiki now lives at /wiki, with the same page paths
 export const prerender = false;
-return Astro.redirect('https://wiki.berserkarch.org', 301);
+const { slug } = Astro.params;
+return Astro.redirect(slug ? `/wiki/${slug}` : '/wiki', 301);
 ---

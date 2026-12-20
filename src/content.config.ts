@@ -13,6 +13,23 @@ const blogCollection = defineCollection({
     }),
 });
 
+// The wiki (formerly wiki.berserkarch.org). Page order and grouping live in src/lib/wiki.ts.
+const wikiCollection = defineCollection({
+    loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/wiki" }),
+    schema: z.object({
+        title: z.string(),
+        description: z.string().optional(),
+        sidebar: z
+            .object({
+                label: z.string().optional(),
+                order: z.number().optional(),
+            })
+            .optional(),
+        draft: z.boolean().default(false),
+    }),
+});
+
 export const collections = {
     'blog': blogCollection,
+    'wiki': wikiCollection,
 };

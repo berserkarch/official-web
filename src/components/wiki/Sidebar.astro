@@ -1,0 +1,25 @@
+---
+/** The full wiki sidebar: one titled block per top-level group. */
+import SidebarItems from "./SidebarItems.astro";
+import type { NavGroup } from "../../lib/wiki";
+
+interface Props {
+  groups: NavGroup[];
+  current: string;
+}
+const { groups, current } = Astro.props;
+---
+
+<nav aria-label="Wiki" class="flex flex-col gap-7">
+  <a href="/wiki" class:list={["wiki-link -mb-3 font-medium", { "wiki-link-active": current === "" }]} aria-current={current === "" ? "page" : undefined}>
+    Overview
+  </a>
+  {
+    groups.map((group) => (
+      <div>
+        <p class="mb-2 px-3 text-[13px] font-semibold tracking-[-0.01em] text-on-surface">{group.label}</p>
+        <SidebarItems items={group.items} current={current} />
+      </div>
+    ))
+  }
+</nav>
