@@ -1,101 +1,134 @@
 ---
+import { ArrowUpRight, Menu, Search, X } from "lucide-react";
+
 const { pathname } = Astro.url;
-const isBlog = pathname.startsWith("/blog");
-const isGallery = pathname.startsWith("/gallery");
+
+const links = [
+  { label: "SYSTEM_CORE", href: "/", active: pathname === "/" },
+  { label: "WIKI", href: "https://wiki.berserkarch.org", external: true },
+  { label: "GALLERY", href: "/gallery", active: pathname.startsWith("/gallery") },
+  { label: "BLOG", href: "/blog", active: pathname.startsWith("/blog") },
+  { label: "SOURCE", href: "https://github.com/berserkarch", external: true },
+];
 ---
 
+<header class="sticky top-0 z-50 px-3 pt-3 md:px-5">
 <nav
-  class="bg-background flex justify-between items-center w-full px-6 py-4 max-w-none sticky top-0 z-50 border-b border-primary/10"
+  id="site-nav"
+  class="relative mx-auto max-w-7xl rounded-2xl border border-hairline-strong bg-background/70 shadow-[0_12px_40px_-16px_rgba(0,0,0,0.8)] backdrop-blur-xl"
 >
-  <div class="flex items-center">
+  <div class="flex items-center justify-between gap-6 py-2.5 pl-5 pr-2.5">
     <a
       href="/"
-      class="text-2xl font-black tracking-[-0.05em] text-primary border-l-4 border-primary pl-3"
-      >BERSERK ARCH</a
+      class="group flex items-center gap-2.5 rounded-full text-xl font-black tracking-[-0.05em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
     >
+      <span
+        class="size-2.5 rounded-full bg-primary shadow-[0_0_12px_3px_rgba(139,233,253,0.55)] transition-transform duration-300 group-hover:scale-125"
+        aria-hidden="true"></span>
+      <span>BERSERK <span class="text-primary">ARCH</span></span>
+    </a>
+
+    <!-- Desktop links -->
+    <ul class="hidden items-center gap-8 lg:flex">
+      {
+        links.map((l) => (
+          <li>
+            <a
+              href={l.href}
+              class:list={["nav-link", { "nav-link-active": l.active }]}
+              aria-current={l.active ? "page" : undefined}
+              {...(l.external && { target: "_blank", rel: "noopener noreferrer" })}
+            >
+              {l.label}
+              {l.external && <ArrowUpRight className="size-3.5 opacity-50" aria-hidden="true" />}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="flex items-center gap-2">
+      <!-- Search -->
+      <button
+        type="button"
+        onclick="window.toggleGlobalSearch()"
+        class="nav-btn gap-3 lg:pl-3.5 lg:pr-2"
+        aria-label="Search (Ctrl+K)"
+      >
+        <Search className="size-[18px]" aria-hidden="true" />
+        <span class="hidden font-mono text-[11px] font-bold tracking-widest text-primary/60 lg:inline">SEARCH</span>
+        <kbd class="kbd hidden lg:inline">CTRL K</kbd>
+      </button>
+
+      <!-- Mobile menu toggle -->
+      <button
+        type="button"
+        id="nav-toggle"
+        class="nav-btn lg:hidden"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <Menu className="size-[18px] nav-icon-open" aria-hidden="true" />
+        <X className="size-[18px] nav-icon-close hidden" aria-hidden="true" />
+      </button>
+    </div>
   </div>
+
+  <!-- Mobile menu -->
   <div
-    class="hidden lg:flex items-center gap-8 font-mono text-[11px] font-bold uppercase tracking-widest"
+    id="mobile-menu"
+    class="mobile-menu absolute inset-x-0 top-full mt-2 origin-top rounded-2xl border border-hairline-strong bg-surface-container-low/95 p-1.5 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9)] backdrop-blur-xl lg:hidden"
+    data-open="false"
   >
-    <a
-      class={`transition-none ${pathname === "/" ? "nav-link-active" : "nav-link"}`}
-      href="/">SYSTEM_CORE</a
-    >
-    <a
-      class="nav-link transition-none"
-      target="_blank"
-      rel="noopener noreferrer"
-      href="https://wiki.berserkarch.org">WIKI</a
-    >
-    <a
-      class={`transition-none ${isGallery ? "nav-link-active" : "nav-link"}`}
-      href="/gallery">GALLERY</a
-    >
-    <a
-      class={`transition-none ${isBlog ? "nav-link-active" : "nav-link"}`}
-      href="/blog">BLOG</a
-    >
-    <a
-      class="nav-link transition-none"
-      target="_blank"
-      rel="noopener noreferrer"
-      href="https://github.com/berserkarch">SOURCE</a
-    >
-  </div>
-
-  <!-- Action Terminal Headers (Global Right) -->
-  <div class="flex items-center gap-2">
-    <!-- Global Search Execution -->
-    <button
-      onclick="window.toggleGlobalSearch()"
-      class="flex items-center justify-center p-2 border border-primary/20 hover:border-primary/50 hover:bg-primary/20 text-primary transition-none outline-none cursor-pointer"
-      title="Execute Search [Ctrl+K]"
-    >
-      <span class="material-symbols-outlined text-[18px]">search</span>
-    </button>
-
-    <!-- Mobile Terminal Action Menu -->
-    <div class="relative group inline-block lg:hidden">
-      <div
-        class="flex items-center text-primary hover:bg-primary/20 p-2 transition-none cursor-pointer border border-primary/20 outline-none"
-        tabindex="0"
-      >
-        <span class="material-symbols-outlined text-[18px]" data-icon="terminal"
-          >terminal</span
-        >
-      </div>
-      <div
-        id="mobile-menu"
-        class="hidden flex-col bg-surface-container-low border-b-2 border-primary w-screen absolute top-[54px] -right-6 shadow-[0_4px_15px_rgba(0,0,0,0.8)] z-40 group-focus-within:flex pt-2"
-      >
-        <a
-          class={`block px-6 py-4 font-mono text-[11px] font-bold uppercase tracking-widest ${pathname === "/" ? "bg-primary text-background" : "text-primary hover:bg-primary hover:text-background"} transition-none border-b border-primary/30`}
-          href="/">SYSTEM_CORE</a
-        >
-        <a
-          class="block px-6 py-4 font-mono text-[11px] font-bold uppercase tracking-widest text-primary hover:bg-primary hover:text-background transition-none border-b border-primary/30"
-          target="_blank"
-          rel="noopener noreferrer"
-          href="https://wiki.berserkarch.org">WIKI</a
-        >
-        <a
-          class={`block px-6 py-4 font-mono text-[11px] font-bold uppercase tracking-widest ${isGallery ? "bg-primary text-background" : "text-primary hover:bg-primary hover:text-background"} transition-none border-b border-primary/30`}
-          href="/gallery">GALLERY</a
-        >
-        <a
-          class={`block px-6 py-4 font-mono text-[11px] font-bold uppercase tracking-widest ${isBlog ? "bg-primary text-background" : "text-primary hover:bg-primary hover:text-background"} transition-none`}
-          href="/blog">BLOG</a
-        >
-      </div>
-    </div>
-
-    <!-- Desktop Static Terminal Header test-->
-    <div
-      class="hidden lg:flex items-center text-primary hover:bg-primary/20 p-2 transition-none cursor-pointer border border-primary/20"
-    >
-      <span class="material-symbols-outlined text-[18px]" data-icon="terminal"
-        >terminal</span
-      >
-    </div>
+    <ul class="flex flex-col gap-0.5">
+      {
+        links.map((l) => (
+          <li>
+            <a
+              href={l.href}
+              class:list={["mobile-link", { "mobile-link-active": l.active }]}
+              aria-current={l.active ? "page" : undefined}
+              {...(l.external && { target: "_blank", rel: "noopener noreferrer" })}
+            >
+              <span>{l.label}</span>
+              {l.external && <ArrowUpRight className="size-4 opacity-60" aria-hidden="true" />}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </nav>
+</header>
+
+<script>
+  const nav = document.getElementById("site-nav")!;
+  const toggle = document.getElementById("nav-toggle")!;
+  const menu = document.getElementById("mobile-menu")!;
+  const iconOpen = toggle.querySelector(".nav-icon-open")!;
+  const iconClose = toggle.querySelector(".nav-icon-close")!;
+
+  const setOpen = (open: boolean) => {
+    menu.dataset.open = String(open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    iconOpen.classList.toggle("hidden", open);
+    iconClose.classList.toggle("hidden", !open);
+  };
+
+  toggle.addEventListener("click", () => setOpen(menu.dataset.open !== "true"));
+
+  // Close on outside click, Escape, link tap, or resize to desktop
+  document.addEventListener("click", (e) => {
+    if (menu.dataset.open === "true" && !nav.contains(e.target as Node)) setOpen(false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu.dataset.open === "true") {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+  matchMedia("(min-width: 64rem)").addEventListener("change", (e) => e.matches && setOpen(false));
+</script>

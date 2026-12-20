@@ -1,7 +1,7 @@
 import { Rss } from "lucide-react";
 
 const iconClass =
-  "text-primary hover:text-white transition-colors p-2 border border-primary/20 hover:border-primary";
+  "inline-flex size-10 items-center justify-center rounded-full border border-hairline-strong text-on-surface-variant transition-all duration-150 hover:border-primary/50 hover:bg-primary/10 hover:text-primary active:scale-95";
 
 function XIcon({ size = 20 }: { size?: number }) {
   return (
@@ -35,7 +35,7 @@ function GithubIcon({ size = 20 }: { size?: number }) {
 
 export default function FooterIcons() {
   return (
-    <div className="flex gap-4">
+    <div className="flex gap-2">
       <a
         className={iconClass}
         href="/rss.xml"
@@ -43,13 +43,13 @@ export default function FooterIcons() {
         rel="noopener noreferrer"
         title="Terminal Log RSS Feed"
       >
-        <Rss size={20} aria-label="RSS" />
+        <Rss size={18} aria-label="RSS" />
       </a>
       <a className={iconClass} href="https://x.com/thehackersbrain" target="_blank" rel="noopener noreferrer" title="X (Twitter)">
-        <XIcon size={20} />
+        <XIcon size={16} />
       </a>
       <a className={iconClass} href="https://github.com/thehackersbrain" target="_blank" rel="noopener noreferrer" title="GitHub">
-        <GithubIcon size={20} />
+        <GithubIcon size={18} />
       </a>
     </div>
   );

@@ -1,93 +1,117 @@
 ---
 import { Image } from "astro:assets";
+import { ArrowUpRight, ChevronDown, Download, HardDrive, Magnet, Server, Sparkles } from "lucide-react";
 import logo from "../assets/images/logo.svg";
+
+const mirrors = [
+  { label: "Direct ISO", hint: "Fastest · our own mirror", href: "/download", icon: Download },
+  { label: "SourceForge", hint: "Global mirror network", href: "https://sourceforge.net/projects/berserkarch/files/", icon: Server, external: true },
+  { label: "Google Drive", hint: "Alternate mirror", href: "https://drive.google.com/drive/folders/14sOpnU4iMUeivxWvj9rvctVFgGUbXiAq", icon: HardDrive, external: true, track: "gdrive" },
+  { label: "Torrent", hint: "Peer-to-peer", href: "/torrent", icon: Magnet },
+];
 ---
 
 <!-- Hero Section -->
 <section
-  class="min-h-[70vh] md:min-h-[921px] py-16 md:py-0 flex flex-col justify-center px-8 md:px-24 border-b border-primary/20 relative overflow-hidden"
+  class="relative -mt-[76px] flex min-h-[min(85svh,800px)] flex-col justify-center pb-20 pt-36 md:min-h-[min(920px,100svh)] md:pb-24"
 >
-  <div
-    class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10 pointer-events-none"
-  >
+  <!-- Ambient light + texture: clipped in their own layer so the ISO menu can overflow the section -->
+  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <div class="dot-grid"></div>
+    <div class="glow-orb -right-40 top-10 size-[640px] bg-primary/15"></div>
+    <div class="glow-orb -left-60 bottom-0 size-[520px] bg-[#50fa7b]/[0.06]"></div>
+    <div class="absolute inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent to-background"></div>
   </div>
-  <div
-    class="max-w-7xl w-full relative z-10 flex items-center justify-between gap-12"
-  >
-    <div class="max-w-4xl">
-      <div class="flex items-center gap-4 mb-6">
-        <div class="h-12 w-1 bg-primary"></div>
-        <span
-          class="text-primary font-bold tracking-widest uppercase text-xs md:text-sm drop-shadow-[0_0_8px_rgba(139,233,253,0.3)]"
-          >FOR HACKERS BY HACKERS</span
-        >
-      </div>
+
+  <div class="container-site relative z-10 flex items-center justify-between gap-12">
+    <!-- Background mark, kept inside the content column -->
+    <div class="pointer-events-none absolute -right-6 top-1/2 hidden -translate-y-1/2 opacity-[0.09] lg:block" aria-hidden="true">
+      <Image src={logo} alt="" width={520} height={520} />
+    </div>
+    <div class="relative max-w-4xl">
+      <span class="eyebrow reveal mb-8">FOR HACKERS BY HACKERS</span>
       <h1
-        class="reveal text-6xl md:text-9xl font-black tracking-[-0.05em] text-on-background uppercase mb-4 leading-none"
+        class="reveal mb-6 text-6xl font-black uppercase leading-[0.9] tracking-[-0.05em] text-on-background md:text-9xl"
       >
         BERSERK <span
-          class="text-primary drop-shadow-[0_0_15px_rgba(139,233,253,0.4)]"
+          class="bg-linear-to-br from-primary to-[#bcdeff] bg-clip-text text-transparent drop-shadow-[0_0_30px_rgba(139,233,253,0.35)]"
           >ARCH</span
         >
       </h1>
       <p
-        class="reveal reveal-delay-100 text-xl md:text-4xl font-light text-on-surface-variant tracking-tight mb-6 max-w-3xl"
+        class="reveal reveal-delay-100 mb-8 max-w-3xl text-xl font-light tracking-tight text-on-surface-variant md:text-4xl"
       >
         A distro crafted for hackers, developers, and nerds alike.
       </p>
-      <div id="version-badge" class="reveal reveal-delay-150 mb-8 flex flex-wrap items-center gap-x-3 gap-y-1 opacity-0 transition-opacity duration-500">
-        <span class="inline-flex items-center gap-2 px-3 py-1.5 bg-primary/10 border border-primary/30 font-mono text-xs text-primary tracking-widest uppercase shrink-0">
-          <span class="material-symbols-outlined" style="font-size:13px; font-variation-settings: 'FILL' 1;">new_releases</span>
+      <div
+        id="version-badge"
+        class="mb-10 hidden max-w-full flex-wrap items-center gap-x-3 gap-y-1 rounded-full border border-hairline-strong bg-surface-container/60 py-1 pl-1 pr-4 opacity-0 backdrop-blur-sm transition-opacity duration-500"
+      >
+        <span
+          class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary/15 px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-widest text-primary"
+        >
+          <Sparkles className="size-3" aria-hidden="true" />
           LATEST
         </span>
-        <span id="version-string" class="font-mono text-xs md:text-sm text-on-surface-variant/80 tracking-wide break-all"></span>
+        <span
+          id="version-string"
+          class="break-all font-mono text-xs tracking-wide text-on-surface-variant/80 md:text-sm"></span>
       </div>
-      <div class="reveal reveal-delay-200 flex flex-wrap gap-4 z-20">
-        <div class="relative group inline-block">
+      <div class="reveal reveal-delay-200 relative z-20 flex flex-wrap gap-3">
+        <div id="iso-menu" class="menu-root relative" data-open="false">
           <button
-            class="btn-primary flex items-center justify-center gap-2 outline-none cursor-pointer"
+            id="iso-trigger"
+            type="button"
+            class="btn-primary group"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="iso-menu-panel"
           >
             GET THE ISO
-            <span
-              class="material-symbols-outlined text-sm leading-none"
-              style="font-variation-settings: 'FILL' 1;">arrow_drop_down</span
-            >
+            <ChevronDown
+              className="size-4 transition-transform duration-200 group-aria-expanded:rotate-180"
+              aria-hidden="true"
+            />
           </button>
-          <div
-            class="absolute left-0 mt-0 w-full bg-background border-2 border-primary z-50 shadow-[0_0_20px_rgba(139,233,253,0.15)] opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:translate-y-0 group-focus-within:pointer-events-auto transition-all duration-300 ease-out"
-          >
-            <a
-              class="block px-6 py-4 text-primary font-mono text-[11px] font-bold uppercase tracking-widest hover:bg-primary hover:text-background transition-colors duration-200 border-b border-primary/30 outline-none"
-              href="/download">DIRECT_ISO</a
-            >
-            <a
-              class="block px-6 py-4 text-primary font-mono text-[11px] font-bold uppercase tracking-widest hover:bg-primary hover:text-background transition-colors duration-200 border-b border-primary/30 outline-none"
-              href="https://sourceforge.net/projects/berserkarch/files/"
-              >SOURCE_FORGE</a
-            >
-            <a
-              class="block px-6 py-4 text-primary font-mono text-[11px] font-bold uppercase tracking-widest hover:bg-primary hover:text-background transition-colors duration-200 border-b border-primary/30 outline-none"
-              href="https://drive.google.com/drive/folders/14sOpnU4iMUeivxWvj9rvctVFgGUbXiAq"
-              data-track="gdrive"
-              >GOOGLE_DRIVE</a
-            >
-            <a
-              class="block px-6 py-4 text-primary font-mono text-[11px] font-bold uppercase tracking-widest hover:bg-primary hover:text-background transition-colors duration-200 outline-none"
-              href="/torrent">TORRENT</a
-            >
+          <div id="iso-menu-panel" class="menu-panel">
+            {
+              mirrors.map(({ icon: Icon, ...m }) => (
+                <a
+                  class="menu-item group/item"
+                  href={m.href}
+                  data-track={m.track}
+                  {...(m.external && { target: "_blank", rel: "noopener noreferrer" })}
+                >
+                  <span class="icon-badge size-9 shadow-none">
+                    <Icon className="size-4" aria-hidden="true" />
+                  </span>
+                  <span class="flex-1">
+                    <span class="block text-sm font-bold text-on-surface transition-colors group-hover/item:text-primary">
+                      {m.label}
+                    </span>
+                    <span class="block font-mono text-[11px] text-on-surface-variant/70">{m.hint}</span>
+                  </span>
+                  {m.external && (
+                    <ArrowUpRight className="size-3.5 text-on-surface-variant/50" aria-hidden="true" />
+                  )}
+                </a>
+              ))
+            }
           </div>
         </div>
         <a
           href="https://wiki.berserkarch.org"
           target="_blank"
           rel="noopener noreferrer"
-          class="btn-outline flex items-center justify-center"
+          class="btn-outline"
         >
           READ THE MAN
         </a>
       </div>
-      <p class="reveal reveal-delay-300 mt-4 text-xs font-mono text-on-surface-variant/50 tracking-widest uppercase flex items-center gap-2 pointer-events-none select-none">
-        <span class="material-symbols-outlined text-xs leading-none" style="font-size:14px;">download</span>
+      <p
+        class="reveal reveal-delay-300 pointer-events-none mt-6 flex select-none items-center gap-2 font-mono text-xs uppercase tracking-widest text-on-surface-variant/50"
+      >
+        <Download className="size-3.5" aria-hidden="true" />
         <span id="dl-count" class="inline-block min-w-[5ch] transition-opacity duration-500">—</span>
         <span>total downloads</span>
       </p>
@@ -99,13 +123,21 @@ import logo from "../assets/images/logo.svg";
           const vspan = document.getElementById("version-string");
           if (!badge || !vspan) return;
           try {
-            const res = await fetch("https://iso.berserkarch.org/latest.txt");
-            if (!res.ok) return;
-            const raw = (await res.text()).trim();
+            // iso.berserkarch.org only allows the production origin (CORS),
+            // so `npm run dev` shows a placeholder in the same format instead.
+            let raw: string;
+            if (import.meta.env.DEV) {
+              raw = "https://iso.berserkarch.org/berserkarch-2026.01.01-x86_64.iso";
+            } else {
+              const res = await fetch("https://iso.berserkarch.org/latest.txt");
+              if (!res.ok) return;
+              raw = (await res.text()).trim();
+            }
             const text = raw.split("/").pop()?.replace(/\.iso$/i, "") ?? "";
             if (text) {
               vspan.textContent = text;
-              badge.style.opacity = "1";
+              badge.classList.replace("hidden", "inline-flex");
+              requestAnimationFrame(() => (badge.style.opacity = "1"));
             }
           } catch {
             // leave hidden
@@ -142,10 +174,39 @@ import logo from "../assets/images/logo.svg";
             );
           });
         });
+
+        // --- "Get the ISO" dropdown: click/tap toggles; mouse hover is CSS ---
+        const menu = document.getElementById("iso-menu");
+        const trigger = document.getElementById("iso-trigger");
+        if (menu && trigger) {
+          const setOpen = (open: boolean) => {
+            menu.dataset.open = String(open);
+            trigger.setAttribute("aria-expanded", String(open));
+          };
+          // Open upward when the panel wouldn't fit below the button
+          const panel = document.getElementById("iso-menu-panel")!;
+          const place = () => {
+            const r = trigger.getBoundingClientRect();
+            const need = panel.offsetHeight + 16;
+            const flip = window.innerHeight - r.bottom < need && r.top > need;
+            menu.dataset.side = flip ? "top" : "bottom";
+          };
+          menu.addEventListener("pointerenter", place);
+          trigger.addEventListener("click", () => {
+            place();
+            setOpen(menu.dataset.open !== "true");
+          });
+          document.addEventListener("click", (e) => {
+            if (!menu.contains(e.target as Node)) setOpen(false);
+          });
+          document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && menu.dataset.open === "true") {
+              setOpen(false);
+              trigger.focus();
+            }
+          });
+        }
       </script>
     </div>
-  </div>
-  <div class="hidden lg:block absolute -bottom-5 right-12 opacity-9">
-    <Image src={logo} alt="Berserk Arch Logo" width={560} height={560} />
   </div>
 </section>

@@ -1,4 +1,6 @@
 ---
+import { Maximize2, MonitorSmartphone, Send, X } from "lucide-react";
+
 const screenshots = [
   { src: "/images/xfce4.png", alt: "BerserkArch XFCE4 Desktop", label: "01_XFCE", title: "DESKTOP / XFCE", desc: "Lightweight, fast, and highly configurable. The default BerserkArch experience." },
   { src: "/images/kde.png", alt: "BerserkArch KDE Plasma Desktop", label: "02_KDE", title: "DESKTOP / KDE", desc: "Full-featured desktop with deep customization and modern Wayland support." },
@@ -10,118 +12,85 @@ const screenshots = [
 ---
 
 <!-- Gallery Grid -->
-<section class="px-6 md:px-12 py-16 max-w-7xl mx-auto">
+<section class="pb-24">
+<div class="container-site">
   <!-- DE Counter -->
-  <div class="reveal flex items-center gap-6 mb-12 border-b border-primary/20 pb-6">
-    <div class="flex items-center gap-2">
-      <span
-        class="material-symbols-outlined text-primary text-2xl"
-        style="font-variation-settings: 'FILL' 1;">memory</span
-      >
-      <span class="font-mono text-xs text-primary uppercase tracking-[0.3em] font-black">
-        AVAILABLE_ENVIRONMENTS
-      </span>
-    </div>
-    <span class="font-mono text-3xl font-black text-primary">{String(screenshots.length).padStart(2, '0')}</span>
+  <div class="reveal mb-10 inline-flex items-center gap-3 rounded-full border border-hairline-strong bg-surface-container/60 py-1.5 pl-1.5 pr-5">
+    <span class="icon-badge size-9 shadow-none">
+      <MonitorSmartphone className="size-4" aria-hidden="true" />
+    </span>
+    <span class="font-mono text-[11px] font-bold uppercase tracking-[0.25em] text-on-surface-variant">
+      Available environments
+    </span>
+    <span class="font-mono text-xl font-black text-primary">{String(screenshots.length).padStart(2, "0")}</span>
   </div>
 
   <!-- Screenshot Grid -->
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-    {screenshots.map((shot, i) => (
-      <div
-        class={`reveal ${i > 0 ? `reveal-delay-${Math.min(i, 3) * 100}` : ''} group relative bg-surface-container overflow-hidden border border-primary/20 hover:border-primary transition-colors`}
-      >
-        <div class="relative overflow-hidden h-[280px]">
-          <img
-            alt={shot.alt}
-            class="w-full h-full object-cover transition-all duration-300 opacity-70 group-hover:opacity-100 group-hover:scale-105"
-            style="filter: brightness(0.4) saturate(0.6);"
-            onmouseenter="this.style.filter='none'"
-            onmouseleave="this.style.filter='brightness(0.4) saturate(0.6)'"
-            src={shot.src}
-            loading={i < 3 ? "eager" : "lazy"}
-          />
-          <!-- Index Tag -->
-          <div class="absolute top-0 right-0 p-3 bg-primary text-on-primary font-bold">
-            <span class="text-[10px] font-mono">{shot.label}</span>
+  <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+    {
+      screenshots.map((shot, i) => (
+        <div
+          class={`reveal ${i > 0 ? `reveal-delay-${Math.min(i, 3) * 100}` : ""} card group overflow-hidden rounded-3xl p-2 transition-all duration-300 hover:border-primary/30 hover:shadow-[0_24px_60px_-28px_rgba(139,233,253,0.4)]`}
+        >
+          <div class="shot h-[260px] border-0">
+            <img alt={shot.alt} src={shot.src} loading={i < 3 ? "eager" : "lazy"} />
+            <span class="glass-pill absolute left-3 top-3">{shot.label}</span>
+            <!-- Expand -->
+            <button
+              type="button"
+              class="gallery-expand absolute inset-0 flex cursor-pointer items-center justify-center border-none opacity-0 outline-none transition-opacity duration-300 group-hover:opacity-100 focus-visible:opacity-100"
+              data-src={shot.src}
+              data-alt={shot.alt}
+              data-title={shot.title}
+              aria-label={`Expand ${shot.title}`}
+            >
+              <span class="icon-btn size-12">
+                <Maximize2 className="size-5" aria-hidden="true" />
+              </span>
+            </button>
           </div>
-          <!-- Expand Overlay -->
-          <button
-            class="gallery-expand absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-background/40 backdrop-blur-[2px] cursor-pointer border-none outline-none"
-            data-src={shot.src}
-            data-alt={shot.alt}
-            data-title={shot.title}
-          >
-            <span class="material-symbols-outlined text-primary text-4xl drop-shadow-[0_0_10px_rgba(139,233,253,0.5)]">fullscreen</span>
-          </button>
+          <!-- Info -->
+          <div class="px-4 pb-4 pt-5">
+            <p class="mb-1.5 font-mono text-xs font-bold uppercase tracking-widest text-primary">{shot.title}</p>
+            <p class="text-xs leading-relaxed text-on-surface-variant">{shot.desc}</p>
+          </div>
         </div>
-        <!-- Info Bar -->
-        <div class="p-5 bg-surface-container border-t border-primary/20">
-          <p class="font-mono text-xs uppercase tracking-widest text-primary font-bold mb-2">{shot.title}</p>
-          <p class="text-on-surface-variant text-xs leading-relaxed">{shot.desc}</p>
-        </div>
-      </div>
-    ))}
+      ))
+    }
   </div>
 
   <!-- Bottom Banner -->
   <div
-    class="reveal mt-12 grid grid-cols-1 md:grid-cols-2 gap-6 items-center bg-surface-container-low p-8 border border-primary/30"
+    class="reveal relative mt-12 grid grid-cols-1 items-center gap-8 overflow-hidden rounded-[2rem] border border-hairline-strong bg-surface-container-low p-6 md:grid-cols-2 md:p-10"
   >
-    <div>
-      <div class="flex items-center gap-2 mb-4">
-        <span
-          class="material-symbols-outlined text-primary"
-          style="font-variation-settings: 'FILL' 1;">terminal</span
-        >
-        <span
-          class="font-mono text-xs text-primary uppercase tracking-[0.3em] font-black"
-          >SHELL_ACCESS</span
-        >
-      </div>
-      <h2 class="text-4xl font-black uppercase mb-4 tracking-tighter">
-        SHOW YOUR SETUP.
-      </h2>
-      <p
-        class="text-on-surface-variant mb-6 text-sm leading-relaxed max-w-lg"
-      >
-        Running Berserk Arch? Share your desktop configuration with the
-        community. Post your rice on the subreddit and it may be featured
-        here.
+    <div class="glow-orb -left-20 -top-20 size-[360px] bg-primary/15" aria-hidden="true"></div>
+    <div class="relative">
+      <span class="eyebrow mb-5">SHELL_ACCESS</span>
+      <h2 class="mb-4 text-4xl font-black uppercase tracking-tighter">Show your setup.</h2>
+      <p class="mb-7 max-w-lg text-sm leading-relaxed text-on-surface-variant">
+        Running Berserk Arch? Share your desktop configuration with the community. Post your rice on the subreddit and it may be featured here.
       </p>
-      <div class="flex gap-4">
-        <a
-          href="https://reddit.com/r/berserkarch"
-          target="_blank"
-          class="border-2 border-primary px-6 py-2 hover:bg-primary hover:text-on-primary transition-none font-mono text-xs uppercase font-bold text-primary"
-          >SUBMIT_SETUP</a
-        >
-      </div>
+      <a href="https://reddit.com/r/berserkarch" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">
+        <Send className="size-3.5" aria-hidden="true" />
+        SUBMIT_SETUP
+      </a>
     </div>
-    <div>
-      <div
-        class="aspect-video bg-surface-container-highest overflow-hidden relative border border-primary"
-      >
-        <img
-          alt="BerserkArch Hyprland Desktop"
-          class="w-full h-full object-cover opacity-100"
-          src="/images/berserkarch.png"
-          loading="lazy"
-        />
-      </div>
+    <div class="relative aspect-video overflow-hidden rounded-2xl border border-hairline-strong shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)]">
+      <img alt="BerserkArch Hyprland Desktop" class="h-full w-full object-cover" src="/images/berserkarch.png" loading="lazy" />
     </div>
   </div>
+</div>
 </section>
 
 <!-- Lightbox -->
-<div id="gallery-lightbox" class="fixed inset-0 z-[100] bg-background/95 backdrop-blur-sm hidden items-center justify-center p-4 md:p-12">
-  <button id="lightbox-close" class="absolute top-6 right-6 text-primary/50 hover:text-primary transition-colors cursor-pointer bg-transparent border-none outline-none z-10">
-    <span class="material-symbols-outlined text-3xl">close</span>
+<div id="gallery-lightbox" class="fixed inset-0 z-[100] hidden items-center justify-center bg-background/90 p-4 backdrop-blur-md md:p-12">
+  <button id="lightbox-close" type="button" class="icon-btn absolute right-6 top-6 z-10" aria-label="Close">
+    <X className="size-5" aria-hidden="true" />
   </button>
-  <div class="relative max-w-6xl w-full max-h-[85vh] flex flex-col items-center">
-    <img id="lightbox-img" alt="" class="max-w-full max-h-[75vh] object-contain border-2 border-primary/30" />
-    <div class="mt-4 bg-surface-container border border-primary/20 px-6 py-3">
-      <p id="lightbox-title" class="font-mono text-xs uppercase tracking-widest text-primary font-bold"></p>
+  <div class="relative flex max-h-[85vh] w-full max-w-6xl flex-col items-center">
+    <img id="lightbox-img" alt="" class="max-h-[75vh] max-w-full rounded-2xl border border-hairline-strong object-contain shadow-[0_40px_100px_-30px_rgba(0,0,0,0.95)]" />
+    <div class="glass-pill mt-5 px-5 py-2">
+      <p id="lightbox-title" class="font-mono text-xs font-bold uppercase tracking-widest text-primary"></p>
     </div>
   </div>
 </div>

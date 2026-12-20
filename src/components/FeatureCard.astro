@@ -1,13 +1,24 @@
 ---
-const { icon, modNumber, title, description } = Astro.props;
+import type { ComponentType } from "react";
+
+interface Props {
+  icon: ComponentType<{ className?: string; "aria-hidden"?: boolean | "true" }>;
+  modNumber: string;
+  title: string;
+  description: string;
+}
+const { icon: Icon, modNumber, title, description } = Astro.props;
 ---
+
 <div class="feature-card group">
-    <div class="mb-6 flex justify-between items-start">
-        <span class="material-symbols-outlined text-primary text-4xl drop-shadow-[0_0_8px_rgba(139,233,253,0.4)]" data-icon={icon}>{icon}</span>
-        <span class="text-primary font-mono text-xs font-bold">{modNumber}</span>
-    </div>
-    <h3 class="text-2xl font-bold uppercase mb-4 text-on-background">{title}</h3>
-    <p class="text-on-surface-variant font-body leading-relaxed">
-        {description}
-    </p>
+  <div class="mb-8 flex items-start justify-between">
+    <span class="icon-badge size-14 transition-transform duration-300 group-hover:scale-110">
+      <Icon className="size-6" aria-hidden="true" />
+    </span>
+    <span class="chip font-bold text-primary/80">{modNumber}</span>
+  </div>
+  <h3 class="mb-3 text-2xl font-bold uppercase tracking-tight text-on-background">{title}</h3>
+  <p class="font-body leading-relaxed text-on-surface-variant">
+    {description}
+  </p>
 </div>

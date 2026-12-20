@@ -1,7 +1,31 @@
 ---
-const { number, title, active = false } = Astro.props;
+interface Props {
+  number: string;
+  title: string;
+  active?: boolean;
+  last?: boolean;
+}
+const { number, title, active = false, last = false } = Astro.props;
 ---
-<div class={`flex items-center gap-4 ${active ? 'text-primary' : 'text-primary opacity-40'}`}>
-    <span class={`font-mono ${active ? 'font-bold' : ''}`}>{number}.</span>
-    <span class="uppercase font-bold tracking-widest text-xs">{title}</span>
-</div>
+
+<li class="relative flex items-center gap-4 pb-6 last:pb-0">
+  {
+    !last && (
+      <span
+        class="absolute left-[19px] top-10 h-[calc(100%-2.5rem)] w-px bg-linear-to-b from-primary/40 to-primary/5"
+        aria-hidden="true"
+      />
+    )
+  }
+  <span
+    class:list={[
+      "relative flex size-10 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold",
+      active
+        ? "bg-primary text-on-primary-fixed shadow-[0_0_20px_-2px_rgba(139,233,253,0.6)]"
+        : "border border-primary/25 bg-surface-container text-primary/70",
+    ]}>{number}</span
+  >
+  <span class:list={["text-xs font-bold uppercase tracking-widest", active ? "text-primary" : "text-on-surface-variant"]}>
+    {title}
+  </span>
+</li>

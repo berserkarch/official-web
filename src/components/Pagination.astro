@@ -1,0 +1,41 @@
+---
+import { ChevronLeft, ChevronRight } from "lucide-react";
+
+interface Props {
+  currentPage: number;
+  lastPage: number;
+  prev?: string;
+  next?: string;
+}
+const { currentPage, lastPage, prev, next } = Astro.props;
+---
+
+<nav class="reveal reveal-delay-200 mt-16 flex items-center justify-center" aria-label="Pagination">
+  <div class="flex items-center gap-2 rounded-full border border-hairline-strong bg-surface-container/60 p-1.5">
+    {
+      prev ? (
+        <a href={prev} class="icon-btn border-transparent" aria-label="Previous page">
+          <ChevronLeft className="size-4" aria-hidden="true" />
+        </a>
+      ) : (
+        <button type="button" class="icon-btn border-transparent" disabled aria-label="Previous page">
+          <ChevronLeft className="size-4" aria-hidden="true" />
+        </button>
+      )
+    }
+    <span class="px-3 font-mono text-xs text-on-surface-variant" aria-current="page">
+      <span class="font-bold text-primary">{currentPage}</span> / {lastPage}
+    </span>
+    {
+      next ? (
+        <a href={next} class="icon-btn border-transparent" aria-label="Next page">
+          <ChevronRight className="size-4" aria-hidden="true" />
+        </a>
+      ) : (
+        <button type="button" class="icon-btn border-transparent" disabled aria-label="Next page">
+          <ChevronRight className="size-4" aria-hidden="true" />
+        </button>
+      )
+    }
+  </div>
+</nav>

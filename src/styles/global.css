@@ -73,6 +73,10 @@
     --font-body: "Space Grotesk", sans-serif;
     --font-label: "Space Grotesk", sans-serif;
     --font-mono: "JetBrains Mono", monospace;
+
+    /* Soft UI: faint neutral hairlines; cyan is reserved for hover/focus/active */
+    --color-hairline: rgb(255 255 255 / 0.07);
+    --color-hairline-strong: rgb(255 255 255 / 0.12);
 }
 
 :root, .dark {
@@ -94,7 +98,7 @@
     --border: #3c5054;
     --input: #111318;
     --ring: #8be9fd;
-    --radius: 0px;
+    --radius: 0.75rem;
 }
 
 @layer base {
@@ -106,11 +110,6 @@
   }
 }
 
-.material-symbols-outlined {
-    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-    display: inline-block;
-    vertical-align: middle;
-}
 .scanline {
     width: 100%;
     height: 100px;
@@ -122,43 +121,179 @@
 }
 
 @layer components {
+    /* ── Layout ──────────────────────────────────────────────── */
+    /* Content column whose edges line up with the navbar's contents:
+       navbar = header gutter (12/20px) + max-w-7xl box + 20px inner padding. */
+    .container-site {
+        @apply mx-auto w-full max-w-[82.5rem] px-8 md:px-10;
+    }
+    /* Full-width box matching the navbar's outer edges (for panels like the CTA) */
+    .container-box {
+        @apply mx-auto w-full max-w-7xl;
+    }
+    .gutter-site {
+        @apply px-3 md:px-5;
+    }
+
+    /* ── Buttons ─────────────────────────────────────────────── */
     .btn-primary {
-        @apply inline-block bg-primary text-on-primary-fixed px-8 py-4 font-bold uppercase tracking-widest text-sm hover:bg-white transition-all duration-300 ease-out shadow-[0_0_20px_rgba(139,233,253,0.2)] hover:shadow-[0_0_30px_rgba(139,233,253,0.4)];
+        @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-bold uppercase tracking-widest text-on-primary-fixed shadow-[0_0_28px_-6px_rgba(139,233,253,0.55)] transition-all duration-200 ease-out hover:bg-white hover:shadow-[0_0_40px_-6px_rgba(139,233,253,0.7)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary;
     }
     .btn-outline {
-        @apply inline-block border-2 border-primary text-primary px-8 py-4 font-bold uppercase tracking-widest text-sm hover:bg-primary hover:text-on-primary-fixed transition-all duration-300 ease-out;
+        @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-primary/35 bg-primary/5 px-7 py-3.5 text-sm font-bold uppercase tracking-widest text-primary transition-all duration-200 ease-out hover:border-primary/70 hover:bg-primary/15 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary;
     }
+    .btn-sm {
+        @apply px-4 py-2 text-[11px];
+    }
+    /* Round icon-only button */
+    .icon-btn {
+        @apply inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-hairline-strong bg-surface-container/60 text-primary backdrop-blur-sm transition-all duration-150 hover:border-primary/50 hover:bg-primary/15 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:pointer-events-none disabled:opacity-35;
+    }
+
+    /* ── Surfaces ────────────────────────────────────────────── */
+    .card {
+        @apply rounded-2xl border border-hairline bg-surface-container/70;
+    }
+    .card-interactive {
+        @apply transition-all duration-300 ease-out hover:-translate-y-1 hover:border-primary/30 hover:bg-surface-container-high hover:shadow-[0_24px_48px_-24px_rgba(139,233,253,0.3)];
+    }
+    /* Round tinted badge holding an icon */
+    .icon-badge {
+        @apply inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary ring-1 ring-primary/20 shadow-[0_0_20px_-4px_rgba(139,233,253,0.35)];
+    }
+
+    /* ── Labels ──────────────────────────────────────────────── */
+    /* Small pill label with a glowing dot, used above headings */
+    .eyebrow {
+        @apply inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-primary;
+    }
+    .eyebrow::before {
+        content: "";
+        @apply size-1.5 rounded-full bg-primary shadow-[0_0_8px_2px_rgba(139,233,253,0.6)];
+    }
+    .chip {
+        @apply inline-flex items-center rounded-full border border-hairline-strong bg-surface-container-high/60 px-2.5 py-0.5 font-mono text-[11px] text-on-surface-variant transition-colors duration-150 hover:border-primary/40 hover:text-primary;
+    }
+    .chip-active {
+        @apply border-primary bg-primary font-bold text-on-primary-fixed hover:text-on-primary-fixed;
+    }
+    .kbd {
+        @apply rounded-md border border-hairline-strong bg-surface-container-high px-1.5 py-0.5 font-mono text-[10px] text-primary/70;
+    }
+    .section-title {
+        @apply text-4xl font-black uppercase tracking-tight md:text-5xl;
+    }
+
+    /* ── Decoration (all pointer-events: none) ───────────────── */
+    /* Blurred light source; position + size it per use */
+    .glow-orb {
+        @apply pointer-events-none absolute rounded-full bg-primary/20 blur-[120px];
+    }
+    /* Dot grid that fades out toward the edges */
+    .dot-grid {
+        @apply pointer-events-none absolute inset-0;
+        background-image: radial-gradient(rgb(139 233 253 / 0.18) 1px, transparent 1px);
+        background-size: 22px 22px;
+        mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+    }
+
+    /* Terminal window chrome */
+    .terminal {
+        @apply overflow-hidden rounded-2xl border border-hairline-strong bg-surface-container-lowest shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9),0_0_60px_-30px_rgba(139,233,253,0.35)];
+    }
+    .terminal-bar {
+        @apply flex items-center justify-between gap-4 border-b border-hairline bg-surface-container-high/70 px-4 py-3;
+    }
+    .terminal-dots {
+        @apply flex gap-2;
+    }
+    .terminal-dots > span {
+        @apply size-3 rounded-full;
+    }
+    .terminal-dots > span:nth-child(1) { @apply bg-[#ff5f57]/80; }
+    .terminal-dots > span:nth-child(2) { @apply bg-[#febc2e]/80; }
+    .terminal-dots > span:nth-child(3) { @apply bg-[#28c840]/80; }
+
     .feature-card {
-        @apply p-8 bg-surface-container border-l-4 border-primary hover:bg-surface-container-high hover:-translate-y-2 hover:shadow-[0_10px_30px_-15px_rgba(139,233,253,0.3)] transition-all duration-300;
+        @apply flex h-full flex-col rounded-3xl border border-hairline bg-surface-container/70 p-8 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-primary/30 hover:bg-surface-container-high hover:shadow-[0_24px_48px_-24px_rgba(139,233,253,0.3)];
     }
-    .image-card-container {
-        @apply relative bg-surface-container overflow-hidden border border-primary/10 hover:border-primary transition-colors;
+
+    /* Screenshot tile: dimmed until hovered */
+    .shot {
+        @apply relative overflow-hidden rounded-2xl border border-hairline bg-surface-container transition-all duration-300 hover:border-primary/40 hover:shadow-[0_24px_60px_-28px_rgba(139,233,253,0.45)];
     }
-    .image-card-container::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(180deg, rgba(11,12,14,0.4) 0%, rgba(11,12,14,0.6) 100%);
-        pointer-events: none;
-        transition: opacity 0.3s;
-        z-index: 1;
+    .shot img {
+        @apply h-full w-full object-cover brightness-[0.45] saturate-[0.6] transition-all duration-500 ease-out;
     }
-    .image-card-container:hover::after,
-    .group:hover .image-card-container::after {
-        opacity: 0;
+    .shot:hover img,
+    .shot:focus-within img,
+    .group:hover > .shot img {
+        @apply scale-[1.03] brightness-100 saturate-100;
     }
-    .image-card-img {
-        @apply w-full object-cover transition-all duration-300;
-        filter: brightness(0.45) saturate(0.6);
+    /* Frosted pill laid over an image */
+    .glass-pill {
+        @apply inline-flex items-center gap-2 rounded-full border border-hairline-strong bg-background/70 px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-widest text-primary backdrop-blur-md;
     }
-    .image-card-img:hover, .group:hover .image-card-img {
-        filter: none;
-    }
+
+    /* ── Navbar ──────────────────────────────────────────────── */
+    /* Desktop links: underline wipes in from the left on hover */
     .nav-link {
-        @apply font-['Space_Grotesk'] tracking-tighter uppercase font-bold text-sm text-foreground hover:text-primary;
+        @apply relative inline-flex items-center gap-1 py-1 text-sm font-bold uppercase tracking-tighter text-foreground transition-colors duration-150 hover:text-primary focus-visible:text-primary focus-visible:outline-none;
+    }
+    .nav-link::after {
+        content: "";
+        @apply absolute inset-x-0 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-primary transition-transform duration-200 ease-out;
+    }
+    .nav-link:hover::after,
+    .nav-link:focus-visible::after,
+    .nav-link-active::after {
+        @apply scale-x-100;
     }
     .nav-link-active {
-        @apply font-['Space_Grotesk'] tracking-tighter uppercase font-bold text-sm text-primary border-b-2 border-primary pb-1;
+        @apply text-primary;
+    }
+    .nav-btn {
+        @apply flex h-10 min-w-10 cursor-pointer items-center justify-center rounded-full border border-hairline-strong px-2.5 text-primary outline-none transition-colors duration-150 hover:border-primary/50 hover:bg-primary/15 focus-visible:border-primary focus-visible:bg-primary/15;
+    }
+    .mobile-menu {
+        @apply invisible -translate-y-2 scale-[0.98] opacity-0 transition-[opacity,translate,scale,visibility] duration-150 ease-out;
+    }
+    .mobile-menu[data-open="true"] {
+        @apply visible translate-y-0 scale-100 opacity-100;
+    }
+    .mobile-link {
+        @apply flex items-center justify-between rounded-xl px-4 py-3.5 font-mono text-xs font-bold uppercase tracking-widest text-on-surface transition-colors duration-150 hover:bg-primary/10 hover:text-primary focus-visible:bg-primary/10 focus-visible:text-primary focus-visible:outline-none;
+    }
+    .mobile-link-active {
+        @apply bg-primary/10 text-primary;
+    }
+
+    /* ── Dropdown menu (hero "Get the ISO") ──────────────────── */
+    .menu-panel {
+        @apply invisible absolute left-0 top-full z-50 mt-2 w-72 origin-top-left translate-y-1 scale-[0.98] rounded-2xl border border-hairline-strong bg-surface-container-low/95 p-1.5 opacity-0 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9),0_0_40px_-20px_rgba(139,233,253,0.4)] backdrop-blur-xl transition-[opacity,translate,scale,visibility] duration-150 ease-out;
+    }
+    /* Invisible bridge over the gap so hover survives the trip from button to panel */
+    .menu-panel::before {
+        content: "";
+        @apply absolute inset-x-0 -top-2 h-2;
+    }
+    /* Flipped upward when there's no room below (set by script) */
+    [data-side="top"] > .menu-panel {
+        @apply bottom-full top-auto mb-2 mt-0 origin-bottom-left -translate-y-1;
+    }
+    [data-side="top"] > .menu-panel::before {
+        @apply -bottom-2 top-auto;
+    }
+    [data-open="true"] > .menu-panel {
+        @apply visible translate-y-0 scale-100 opacity-100;
+    }
+    @media (hover: hover) {
+        .menu-root:hover > .menu-panel {
+            @apply visible translate-y-0 scale-100 opacity-100;
+        }
+    }
+    .menu-item {
+        @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors duration-150 hover:bg-primary/10 focus-visible:bg-primary/10 focus-visible:outline-none;
     }
 }
 
@@ -245,7 +380,7 @@
 
     /* Nested lists */
     .mdx-content li > ul, .mdx-content li > ol {
-        @apply mt-2 mb-0 ml-2 border-l-2 border-primary/20 pl-4 pt-1 pb-0;
+        @apply mt-2 mb-0 ml-2 border-l border-primary/20 pl-4 pt-1 pb-0;
     }
 
     /* Horizontal rule */
@@ -255,22 +390,22 @@
 
     /* Code blocks */
     .mdx-content pre {
-        @apply bg-surface-container-lowest border border-primary/30 p-6 overflow-x-auto my-8 relative;
+        @apply bg-surface-container-lowest border border-hairline-strong rounded-2xl p-6 overflow-x-auto my-8 relative shadow-[0_20px_50px_-30px_rgba(0,0,0,0.9)];
     }
     .mdx-content pre::before {
         content: "terminal";
-        @apply block font-mono text-[10px] text-primary/50 uppercase tracking-[0.3em] mb-4 border-b border-outline-variant/30 pb-2;
+        @apply block font-mono text-[10px] text-primary/50 uppercase tracking-[0.3em] mb-4 border-b border-hairline pb-3;
     }
     .mdx-content code {
         @apply font-mono text-sm leading-relaxed text-primary-fixed;
     }
     .mdx-content p > code, .mdx-content li > code, .mdx-content td > code {
-        @apply bg-surface-container-high px-2 py-0.5 border border-primary/20 text-primary text-xs font-medium;
+        @apply bg-primary/10 px-1.5 py-0.5 rounded-md text-primary text-[0.85em] font-medium;
     }
 
     /* Blockquotes */
     .mdx-content blockquote {
-        @apply bg-surface-container-low border-l-4 border-primary px-6 py-4 italic text-base text-on-surface-variant my-8;
+        @apply bg-surface-container-low border border-hairline rounded-2xl px-6 py-5 italic text-base text-on-surface-variant my-8 relative overflow-hidden before:absolute before:inset-y-4 before:left-0 before:w-1 before:rounded-full before:bg-primary;
     }
     .mdx-content blockquote p {
         @apply m-0 text-base;
@@ -281,7 +416,7 @@
         @apply w-full text-left border-collapse font-mono text-sm my-8 overflow-hidden;
     }
     .mdx-content thead tr {
-        @apply border-y-2 border-on-surface;
+        @apply border-b border-primary/30;
     }
     .mdx-content th {
         @apply py-3 pr-4 uppercase text-primary tracking-widest;
@@ -295,6 +430,6 @@
 
     /* Images */
     .mdx-content img {
-        @apply w-full border border-primary/30 p-1 bg-surface-container-lowest my-8 transition-all duration-500 shadow-xl;
+        @apply w-full rounded-2xl border border-hairline-strong my-8 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.9)];
     }
 }

@@ -3,27 +3,22 @@ import FooterIcons from "./FooterIcons.tsx";
 ---
 
 <!-- Footer -->
-<footer
-  class="bg-surface-container-lowest flex flex-col md:flex-row justify-between items-center w-full px-8 py-12 gap-4 border-t-2 border-primary/40"
->
-  <div class="flex flex-col items-center md:items-start gap-2">
-    <div
-      class="text-primary font-black uppercase tracking-widest font-['Space_Grotesk'] text-[0.75rem]"
-    >
-      © 2026 BERSERK ARCH
-    </div>
-  </div>
+<footer class="w-full border-t border-hairline bg-surface-container-lowest/60">
   <div
-    class="flex gap-2 font-['Space_Grotesk'] text-[0.75rem] uppercase tracking-widest font-bold"
+    class="container-site flex flex-col items-center justify-between gap-6 py-10 md:flex-row"
   >
+    <div class="flex items-center gap-2.5 text-xs font-black uppercase tracking-widest text-on-surface-variant">
+      <span class="size-2 rounded-full bg-primary shadow-[0_0_10px_2px_rgba(139,233,253,0.5)]" aria-hidden="true"></span>
+      © 2026 BERSERK <span class="text-primary">ARCH</span>
+    </div>
     <a
-      class="text-primary underline decoration-transparent hover:decoration-primary decoration-2 underline-offset-4 transition-colors duration-200"
+      class="text-xs font-bold uppercase tracking-widest text-on-surface-variant underline decoration-transparent decoration-2 underline-offset-4 transition-colors duration-200 hover:text-primary hover:decoration-primary/60"
       href="https://thehackersbrain.dev"
       target="_blank"
       rel="noopener noreferrer">Gaurav Raj (@thehackersbrain)</a
     >
+    <FooterIcons />
   </div>
-  <FooterIcons />
 </footer>
 
 <!-- <div

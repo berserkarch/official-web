@@ -1,0 +1,55 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { ArrowRight } from "lucide-react";
+
+interface Props {
+  post: CollectionEntry<"blog">;
+  /** Highlights this tag (on /blog/tags/<tag> pages) */
+  activeTag?: string;
+}
+const { post, activeTag } = Astro.props;
+const href = `/blog/${post.id}`;
+---
+
+<article class="card card-interactive group relative rounded-3xl p-6 md:p-8 reveal">
+  <div class="mb-5 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[11px] tracking-widest">
+    <time
+      datetime={post.data.pubDate.toISOString()}
+      class="rounded-full bg-primary/15 px-2.5 py-0.5 font-bold text-primary"
+      >{post.data.pubDate.toISOString().split("T")[0]}</time
+    >
+    <span class="text-on-surface-variant">AUTHOR: <span class="text-on-surface">{post.data.author}</span></span>
+    {
+      !activeTag && (
+        <span class="text-on-surface-variant">
+          CAT: <span class="text-on-surface">{post.data.tags ? post.data.tags[0] : "SYS_LOG"}</span>
+        </span>
+      )
+    }
+  </div>
+
+  <h2 class="mb-3 text-2xl font-bold uppercase tracking-tight transition-colors duration-150 group-hover:text-primary md:text-3xl">
+    <!-- Stretched link: the whole card is clickable; tag chips sit above it -->
+    <a href={href} class="after:absolute after:inset-0 after:rounded-3xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-primary">
+      {post.data.title}
+    </a>
+  </h2>
+
+  <p class="mb-6 max-w-3xl leading-relaxed text-on-surface-variant">{post.data.description}</p>
+
+  <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+    <div class="relative z-10 flex flex-wrap gap-2">
+      {
+        post.data.tags?.map((tag) => (
+          <a href={`/blog/tags/${tag}`} class:list={["chip", { "chip-active": tag === activeTag }]}>
+            #{tag}
+          </a>
+        ))
+      }
+    </div>
+    <span class="flex shrink-0 items-center gap-2 font-mono text-sm font-bold text-primary" aria-hidden="true">
+      VIEW_FULL_REPORT
+      <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
+    </span>
+  </div>
+</article>
