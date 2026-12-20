@@ -190,6 +190,8 @@ const screenshots = [
     
     // Lightbox elements
     const lightbox = document.getElementById('carousel-lightbox') as HTMLElement;
+    // A transformed ancestor (e.g. the article's .reveal) would trap position:fixed, so lift it to <body>
+    if (lightbox && lightbox.parentElement !== document.body) document.body.appendChild(lightbox);
     const lightboxImg = lightbox?.querySelector('.lightbox-img') as HTMLImageElement;
     const lightboxTitle = lightbox?.querySelector('.lightbox-title') as HTMLElement;
     const lightboxDesc = lightbox?.querySelector('.lightbox-desc') as HTMLElement;

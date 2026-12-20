@@ -102,6 +102,8 @@ const screenshots = [
 <script is:inline>
   // Lightbox logic
   const lightbox = document.getElementById('gallery-lightbox');
+  // Keep position:fixed relative to the viewport even if an ancestor gets a transform
+  if (lightbox && lightbox.parentElement !== document.body) document.body.appendChild(lightbox);
   const lightboxImg = document.getElementById('lightbox-img');
   const lightboxTitle = document.getElementById('lightbox-title');
   const lightboxClose = document.getElementById('lightbox-close');
