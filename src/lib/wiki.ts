@@ -30,11 +30,19 @@ const SIDEBAR: SidebarConfig[] = [
       ["installation/install", "Installing the system"],
     ],
   },
+  {
+    label: "Desktop",
+    items: [
+      ["desktop/berserker", "Berserker"],
+      ["desktop/berserker-settings", "Customising Berserker"],
+    ],
+  },
   { label: "Containers", items: [["containers/docker", "Docker"]] },
   { label: "Tools and profiles", items: [["tools-and-profiles/berserk", "berserk"]] },
   {
     label: "Keyboard shortcuts",
     items: [
+      ["keyboard-shortcuts/berserker-keybinds", "Berserker"],
       ["keyboard-shortcuts/hyprland-keybinds", "Hyprland"],
       ["keyboard-shortcuts/i3wm-keybinds", "i3wm"],
       ["keyboard-shortcuts/dwm-keybinds", "DWM"],

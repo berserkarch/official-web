@@ -59,11 +59,29 @@ description: Complete keyboard shortcut reference for i3wm on BerserkArch.
 
 | Shortcut | Action |
 |----------|--------|
-| `Super + B` | Toggle polybar |
 | `Super + Shift + C` | Reload i3 config |
 | `Super + Shift + R` | Restart i3 in-place |
 | `Super + Shift + E` | Exit i3 (prompts confirmation) |
 | `Super + R` | Enter resize mode |
+
+## Berserker Shell
+
+The i3 edition runs [Berserker](/wiki/desktop/berserker) as its desktop shell: the bar, dock, launcher, notifications, clipboard history and lock screen. Its keys come from `~/.config/berserker/i3-binds.conf`, and you can change them in Berserker's **Settings > Binds**.
+
+| Shortcut | Action |
+|----------|--------|
+| `Super` (tap) | Launcher |
+| `Super + D` | Dashboard |
+| `Super + S` | Tools (screenshots, Lens, recording, OCR, …) |
+| `Super + Shift + S` | Region screenshot |
+| `Super + Shift + V` | Clipboard history |
+| `Super + Shift + X` | Lock screen |
+| `Super + Backspace` | Power menu |
+| `Super + Shift + B` | Show or hide the bar |
+
+<Aside type="note">
+  Berserker skips any key i3 already binds, so the i3 keys on this page win. That leaves the workspace overview (`Super + Tab`), the `Super + L` lock key and Settings (`Super + Shift + C`) to i3. Open them from the bar or dashboard, or give them free keys in **Settings > Binds**. The full list is on [Berserker keybindings](/wiki/keyboard-shortcuts/berserker-keybinds).
+</Aside>
 
 ## Resize Mode
 
