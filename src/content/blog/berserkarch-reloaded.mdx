@@ -1,0 +1,316 @@
+---
+title: "BerserkArch Reloaded"
+description: "A new desktop shell, a new kernel, a leaner distro, a Discord, and a few things thrown overboard. Everything that changed since BerserkArch went stable, and what comes next."
+pubDate: 2026-12-20
+author: "Gaurav Raj (@thehackersbrain)"
+tags: ["berserkarch", "berserker", "quickshell", "kernel", "falconia", "berserk", "linux", "archlinux"]
+draft: false
+---
+
+So, remember the last post?
+
+"Maintenance mode." "No major rewrites on the horizon." "Seven profiles is enough."
+
+Yeah. About that.
+
+It's been about seven months since BerserkArch went stable, and a lot has happened. Some things were added, some got rewritten, and some got thrown out entirely. Enough that it stopped feeling like an update and started feeling like a new version of the distro.
+
+So this is BerserkArch Reloaded.
+
+---
+
+## TL;DR
+
+- **Berserker**: BerserkArch now has its own desktop shell, the default on i3 and Hyprland, with XFCE next
+- **The Berserk Kernel**: a CachyOS-based kernel tuned by us, installed on every new system
+- **Openbox and Calamares are gone**. Falconia is the only installer now
+- **Falconia** can resume interrupted installs and leave out packages you don't want
+- **berserk** got new installers, a bigger catalog, new profiles and v0.2.6
+- **The website** was redesigned, and the wiki now lives inside it
+- **BerserkArch has a Discord**, finally a place where we can actually talk
+- **Next up**: OTA updates, so installed systems keep moving forward with the distro, not just its packages
+
+---
+
+## Built for VMs
+
+Before getting into what's new, one thing that shapes almost every decision in this post.
+
+BerserkArch is a security and development distro. And more often than not, that work doesn't happen on bare metal. It happens in VMs. A fresh one for every engagement, every lab, every sketchy binary, every project that needs its own setup. In security and dev work, you create and throw away VMs like crazy.
+
+That's literally how BerserkArch started: as my pile of scripts for spinning up Arch VMs (the whole story is in the [last post](/blog/dwm-berserk-and-why-berserkarch-exists)). And it's still the lens for everything:
+
+- **Installing has to be fast and painless**, because you'll do it again next week
+- **The desktop has to work properly inside a VM**, not just on a gaming rig
+- **Getting your tools back on a fresh system has to take one command**, not an afternoon
+
+Keep that in mind, and the rest of this post makes a lot more sense.
+
+---
+
+## Berserker
+
+![Berserker launcher](/images/berserker-launcher.png)
+
+This is the big one.
+
+Berserker is the bar, dock, launcher, dashboard, notifications, clipboard history, OSD, lock screen and idle handling of BerserkArch. Basically everything you see and touch around your windows.
+
+It started back in September as a Quickshell config for the i3 edition. Then it kept growing, and growing, until it was obviously its own thing. So now it's its own project, its own package (`berserker`), and the default shell of the i3 and Hyprland editions:
+
+- **i3** (X11), through `berserk-config-i3wm`
+- **Hyprland** (Wayland), through `berserk-config-hyprland` 0.3.0 or newer
+
+Pick either one in falconia, and Berserker is your desktop from the first login. Nothing to set up. And the two look and behave the same: same presets, same shortcuts, same settings.
+
+### Why build a shell?
+
+Because I was tired of gluing five different things together.
+
+The old setups were polybar + dunst + rofi + some scripts on i3, and waybar + dunst + cliphist + some other scripts on Hyprland. Two different stacks, two different configs, two different sets of bugs. Every time I changed something on one side, I had to go and redo it on the other.
+
+Now there's one shell, and it runs on both.
+
+And one thing I was firm about: X11 doesn't get left behind.
+
+Wayland is great, and Hyprland looks gorgeous. But for security work, X11 is still where things just work. A lot of the tooling leans on it, directly or through things like `xclip`, `xdotool` and `xinput`. Those clunky Java GUIs that are somehow still everywhere in 2026 depend on X11 for input and clipboard, and they can get really buggy on Wayland. Anything that captures the screen or simulates input runs into Wayland's restrictions. And Wayland compositors can behave pretty weird in VMs, which, as I said, is where most of this work happens. (I went into this in more detail in the [Hyprland post](/blog/berserkarch-hyprland-and-berserk-support).)
+
+So Berserker treats **X11 and Wayland as equals**. Everything it does on Hyprland, it does on i3 too.
+
+That doesn't mean Wayland gets ignored, though. I'm working through those quirks one by one, VMs included, to make Wayland as solid for this kind of work as it can be. Some of that has already landed: in VirtualBox and VMware, Hyprland used to reject Berserker's GPU-rendered surfaces, so the shell died right at login. Now Berserker falls back to software rendering there and starts like it should, with no change on real hardware.
+
+### What it does
+
+On both i3 and Hyprland:
+
+- **Bar**: workspaces, windows, tray, CPU/RAM/storage gauges, battery, network addresses (ethernet, Wi-Fi, VPN, Docker; click to copy, and trust me, you'll use that more than you think), package updates, and a clock with weather
+- **Launcher** with tabs for apps, clipboard history (with pins and aliases), emoji, tmux sessions and notes
+- **Dashboard**: quick controls, Wi-Fi and Bluetooth panels, audio (with EasyEffects presets), system monitor, wallpapers, notes and settings
+- **Tools menu**: region screenshots, Google Lens search, screen recording, OCR, QR codes, colour picker and a webcam mirror
+- **Wallpapers** per monitor, with the colour scheme pulled from the wallpaper (`matugen`) or from a preset. GIF wallpapers too.
+- **Notifications** with history, **lock screen**, idle handling, **night light**, caffeine and power profiles
+- **Workspace overview** with window previews
+
+And a little bonus: click the clock, and next to the calendar and the weather forecast there's a **Pomodoro timer**. 25 minutes of work, 5 of rest, adjustable a minute at a time. Turn on **Auto** and it rolls straight into the next session on its own. Turn on **Sync Spotify** and your music plays while you work and pauses on the break. Small thing, but handy when you need to get your head down and focus.
+
+![Berserker presets](/images/berserker-presets.png)
+
+### How it's built
+
+A few rules I set for myself, and kept:
+
+- **No daemon.** The `berserker` binary only starts Quickshell and passes commands to it. There was a Go daemon at one point. It's gone now, and nobody misses it.
+- **No reinventing the wheel.** Every feature wraps a standard tool: `feh` or `awww` for wallpapers, `maim` or `grim` for screenshots, `xclip` or `wl-clipboard` for the clipboard, and so on.
+- **No AUR dependencies.** Everything Berserker needs comes from the official Arch repos.
+
+### Already on BerserkArch?
+
+Just install (or update) the edition you use:
+
+```bash
+sudo pacman -S berserk-config-i3wm       # i3
+sudo pacman -S berserk-config-hyprland   # Hyprland
+```
+
+If you're on Hyprland, upgrading `berserk-config-hyprland` from before 0.3.0 switches you from waybar, dunst and cliphist to Berserker at your next login. Your old configs stay in your home, they just aren't started anymore. (That switch can happen on its own because your Hyprland config loads BerserkArch's shared defaults instead of keeping a copy of them. Most of the distro doesn't work like that yet. More on that under OTA below.)
+
+### Coming next: XFCE
+
+Berserker is coming to the **XFCE** edition too. It's X11 already, so it fits right in, and XFCE gets the same shell, presets and shortcuts as i3 and Hyprland.
+
+That leaves three editions that won't get Berserker, on purpose:
+
+- **KDE Plasma and GNOME** already have very mature shells of their own. They work, they're polished, and I'm not going to touch them.
+- **dwm**, because its whole philosophy is the opposite of this. A Quickshell shell with a dashboard, animations and a settings app on top of suckless? Yeah, no. 🤣 dwm stays dwm.
+
+Full docs are on the [wiki](/wiki/desktop/berserker).
+
+---
+
+## The Berserk Kernel
+
+BerserkArch now ships its own kernel: `berserk-kernel`.
+
+It's built on top of CachyOS's kernel and patches (BORE scheduler + sched-ext), with our own tuning on top: 1000 Hz tick rate and full preemption by default. Basically, a kernel that stays responsive when you're running a dozen tools, three VMs and a browser with way too many tabs. Which is, let's be honest, every engagement ever.
+
+Every new install gets it alongside whichever kernel you pick in falconia (`linux`, `linux-lts`, `linux-zen` or `linux-hardened`), so you can always fall back if something goes sideways. It's served from its own repo at `kernels.berserkarch.org`.
+
+And it boots behind a new GRUB theme, too.
+
+---
+
+## Cutting the Dead Weight
+
+### Openbox is gone
+
+Openbox was the first edition BerserkArch ever had. But honestly, it hadn't really been maintained in a while, and with Berserker taking over i3, there was no reason left to keep it around.
+
+So it's out: the config package, the ISO profile, the website screenshots and the wiki pages. If you already have it installed, it stays, it just won't get updates anymore.
+
+That leaves **six** editions:
+
+1. i3 (with Berserker)
+2. Hyprland (with Berserker)
+3. XFCE (Berserker coming soon)
+4. KDE Plasma
+5. GNOME
+6. dwm
+
+Six is enough. (I know. I said that about seven.)
+
+### Calamares is gone
+
+In the last post I explained why falconia exists: Calamares kept breaking on every library update, and it needed a whole desktop just to run.
+
+Well, falconia was already the default. Now it's the only installer. Calamares, its configs, the old installer scripts and `berserk-welcome` (whose install button only launched Calamares anyway) are all gone from the repos.
+
+### Some housekeeping
+
+- `berserk-dev-tools` and `updrive` were dropped from `berserkarch-extra`. They were my own build helpers, and never really belonged in a user repo.
+- `nitrogen`, `obmenu-generator` and friends left with Openbox.
+
+Less stuff. Less stuff to break.
+
+---
+
+## Falconia
+
+If you're installing BerserkArch every other week, the installer matters a lot. So it got some love too:
+
+- **Resume interrupted installs** with `--resume`. Power cut, VM crash, accidentally closed the terminal? Re-run it, and it picks up where it left off.
+- **Leave out packages** with `--exclude`. Don't want something from the default set? Don't install it. But it's also your way out when Arch gets quirky, and it does: every now and then a package gets dropped from the repos, or out of the blue starts conflicting with something else, and the install fails. Exclude the offending package, finish the install, and carry on until we release a fix.
+- **i3 and Hyprland are set up for Berserker** out of the box. On i3 that means polybar, i3blocks, dunst and a bunch of other things are no longer installed, because Berserker does their job.
+- Typing `q` in a text field no longer quits the installer. Yeah, that was a fun one.
+
+On my side, falconia releases are now fully scripted: tag, build, sign, publish and verify, in one command. Which means fixes reach you faster, and I mess up fewer releases.
+
+---
+
+## berserk
+
+The tool manager kept growing quietly in the background.
+
+### New installers
+
+- A **git installer**: tools that are best used straight from their repo get cloned into `/opt/berserk` and managed from there
+- **Standalone Python scripts**, for all those single-file tools that never got a proper package
+- Tools with **multiple entry scripts**
+- `sudo` is now asked **upfront**, so an install doesn't silently hang halfway on a password prompt you can't see
+
+### A bigger catalog
+
+The [catalog](https://github.com/berserkarch/berserk-repo) now has around **120 tools** and **37 containers**. Some of the newer ones: RustHound, SharpCollection, gMSADumper, krbrelayx, Adaptix C2, Caido CLI, peekr and opencode.
+
+There are also two new profiles: **`llm`** and **`iot`**. And every tool in the catalog now belongs to at least one profile, so `berserk install --profile` actually covers everything. Which is exactly what you want on a fresh VM: install BerserkArch, pick a profile, and get to work.
+
+### v0.2.6
+
+Mostly fixes, but good ones:
+
+- `install --category` matches names case-insensitively, so `-c "Web, recon"` installs both. Unknown categories are an error now instead of being silently skipped
+- `berserk run chrome` picks Chrome, instead of complaining that it's ambiguous with Chromium
+- `berserk list -c` shows containers next to tools, so container-only categories no longer look empty
+- A broken YAML file in the catalog no longer hides every container
+
+Run `berserk sync` to get the new catalog.
+
+### Heads-up: berserkarch.xyz is not us anymore
+
+The old `berserkarch.xyz` domain is now registered by someone else. The browser containers used to open on it, and they now start on `berserkarch.org` instead.
+
+**BerserkArch only lives at `berserkarch.org`.** If you have any old bookmarks or links pointing to `.xyz`, update them, and don't trust anything served from there.
+
+---
+
+## The Website
+
+You might have noticed: the site looks different.
+
+- A full **redesign**: calmer colours, proper typography, and a bit more Berserk-inspired flavour
+- The **wiki** moved from `wiki.berserkarch.org` into the main site at [/wiki](/wiki)
+- One **merged changelog** at [/wiki/changelog](/wiki/changelog) that covers every repo, so you can see what changed across the whole distro in one place
+- The **gallery** now has Berserker shots
+
+---
+
+## BerserkArch Has a Discord
+
+This one I'm genuinely happy about.
+
+Until now, there was no good way for me to reach you, or for you to reach me. If something broke, you'd have to open an issue somewhere, or find me on some random platform. If I shipped something big (like, say, a whole new desktop shell), the only way you'd find out was if you happened to check the website. And honestly, I had no idea who was even using BerserkArch, what was working for you, or what was driving you crazy.
+
+That's been a real problem for a while. I hope this changes it.
+
+So, the **BerserkArch Discord** is live. I've finished building and setting up the community, and it's open now.
+
+Come by for:
+
+- **Help** when something breaks, or when you just can't figure something out
+- **Announcements**, so you hear about releases (and the occasional breaking change) as they happen
+- **Feedback and ideas**: what's missing, what's annoying, what you'd like to see next. I'm actually going to read it.
+- **Showing off** your setup, or just hanging out with other people who use their machines for real work
+
+**[Join the BerserkArch Discord](https://discord.gg/EmY4x2WHf8)**
+
+See you there.
+
+---
+
+## What's Next
+
+I'm not going to say "maintenance mode" again. Clearly I can't be trusted with that phrase.
+
+What I will say is that the foundation is a lot cleaner now. One installer, one shell across i3, Hyprland and soon XFCE, a kernel we control, and a tool manager that's finally getting the catalog it deserves. Everything from here builds on that. Here's what's coming:
+
+### OTA updates
+
+I'm in the middle of some major architecture changes to enable **OTA (over-the-air) updates**.
+
+And this one is a beast. Honestly, it's the hardest thing I've taken on for BerserkArch so far.
+
+Packages are the easy part. `pacman -Syu` already keeps every package on your system current, and BerserkArch has always been rolling. But a distro is more than its packages. It's the configs, the defaults, the way each edition is wired together. And that part is a whole different story.
+
+Here's why it's so hard:
+
+- **pacman doesn't touch your home, and it shouldn't.** The edition configs reach you through `/etc/skel`, which gets copied into your home exactly once, when your user is created. After that, pacman can update the copy in `/etc/skel` all it wants. Yours never sees it. And that's by design: your home directory is yours. A package manager, or a distro, reaching in and rewriting your configs behind your back is a line nobody should cross. I'm not going to be the one who does it.
+- **Those files are yours now.** You've tweaked them, broken them, made them your own. So the improvements have to reach you without me ever touching them. Not overwriting them, not "merging" into them, not quietly patching them. That rules out every easy answer.
+- **Every system has drifted differently.** A rolling distro has no "version 2 to version 3" to step through. Someone who installed in May and someone who installed last week are on different starting points, with different edits on top. An update has to land cleanly on all of them.
+- **Some changes aren't files at all.** Moving Hyprland from waybar, dunst and cliphist to Berserker meant swapping out whole components: different packages, different autostarts, different services. pacman can add a dependency. It can't decide that something you had should quietly stop running. Hyprland only pulled that off because its config was already set up to follow the shared defaults. Doing it safely for every edition is another matter.
+- **Six editions, all wired differently.** i3, Hyprland, XFCE, KDE, GNOME and dwm each keep their configs their own way. Whatever OTA does has to work for every one of them.
+- **And it can't break anything.** On BerserkArch, pushing to the repos *is* the release. A bad update doesn't hit one machine, it hits everyone at the same time.
+
+That's why almost every distro leaves this to you: read the release notes, diff your configs by hand, or just reinstall.
+
+I don't want BerserkArch to be one of them. With OTA, an installed BerserkArch system keeps moving forward with the distro itself, not only its packages, without you having to reinstall or redo your setup by hand.
+
+And yes, I know what I said up top about throwing VMs away. But not everything is disposable. Your host machine isn't. Your main dev VM, the one with months of setup in it, isn't. Those are exactly the systems you don't want to rebuild just to get what's new.
+
+Getting there means reworking how the editions are put together from the ground up. I've been hunting for an approach that actually holds up against all of the above, and I'm close. It's the thing I'm most excited about.
+
+### Berserker and berserk are just getting started
+
+As much as Berserker already does, this is just its starting point. There's a whole lot of improvement coming on top of it.
+
+Same goes for the `berserk` CLI. There's a lot more coming to the installers, the catalog and the profiles.
+
+---
+
+## Final Thoughts
+
+BerserkArch went stable in May. Now it's leaner, faster, and looks a lot more like what I had in my head when I started this whole thing.
+
+Same as always: try it, break it, make it yours.
+
+And if you don't like it, throw it out. It's your machine.
+
+---
+
+## Links
+
+- [Download BerserkArch](/download)
+- [Berserker](https://github.com/berserkarch/berserker)
+- [berserk CLI](https://github.com/thehackersbrain/berserk)
+- [berserk catalog](https://github.com/berserkarch/berserk-repo)
+- [Falconia](https://github.com/berserkarch/falconia)
+- [Wiki](/wiki)
+- [Discord](https://discord.gg/EmY4x2WHf8)
