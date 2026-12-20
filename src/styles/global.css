@@ -564,3 +564,24 @@ body::after {
         .wiki-prose .copy-btn { @apply opacity-100; }
     }
 }
+
+/* Changelog kind labels */
+@layer components {
+    .kind {
+        @apply inline-flex w-[4.75rem] items-center gap-1.5 pt-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-subtle;
+    }
+    .kind::before {
+        content: "";
+        @apply size-1.5 shrink-0 rounded-full bg-subtle;
+    }
+    .kind-breaking { @apply text-danger; }
+    .kind-breaking::before { @apply bg-danger; }
+    .kind-major { @apply text-primary; }
+    .kind-major::before { @apply bg-primary; }
+    .kind-feature { @apply text-bone; }
+    .kind-feature::before { @apply bg-bone; }
+    .kind-fix { @apply text-warning; }
+    .kind-fix::before { @apply bg-warning; }
+    .kind-update { @apply text-on-surface-variant; }
+    .kind-update::before { @apply bg-on-surface-variant; }
+}

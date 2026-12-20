@@ -7,6 +7,24 @@ import type { MarkdownHeading } from "astro";
 import { ArrowLeft, ArrowRight, ChevronDown, PencilLine } from "lucide-react";
 import Layout from "./Layout.astro";
 import Sidebar from "../components/wiki/Sidebar.astro";
+import BgArt from "../components/BgArt.astro";
+// Header art per sidebar section. All public domain / CC0, via Wikimedia Commons:
+// Doré, Paradise Lost (1866): Pandemonium raised; Satan's descent.
+// Doré, The Rime of the Ancient Mariner (1876): the ship in the ice.
+// Dürer, Saint Jerome in His Study (1514) and The Seven Angels with the Trumpets (c. 1498), CC0, NGA.
+import pandemonium from "../assets/art/pandemonium-duo.webp";
+import marinerIce from "../assets/art/mariner-ice-duo.webp";
+import jerome from "../assets/art/st-jerome-study-duo.webp";
+import descending from "../assets/art/satan-descending-duo.webp";
+import trumpets from "../assets/art/seven-trumpets-duo.webp";
+
+const SECTION_ART = {
+  Installation: pandemonium,
+  Containers: marinerIce,
+  "Tools and profiles": jerome,
+  "Keyboard shortcuts": descending,
+  Updates: trumpets,
+};
 import { flatten, getSidebar, trail } from "../lib/wiki";
 
 interface Props {
@@ -19,8 +37,10 @@ interface Props {
   filePath?: string;
   /** Hide the page header (the overview draws its own) */
   bare?: boolean;
+  /** Wrap the content in article prose styles (off for custom-built pages) */
+  prose?: boolean;
 }
-const { title, description, slug, headings = [], filePath, bare = false } = Astro.props;
+const { title, description, slug, headings = [], filePath, bare = false, prose = !bare } = Astro.props;
 
 const sidebar = await getSidebar();
 const order = [{ type: "link" as const, label: "Overview", href: "/wiki", slug: "" }, ...flatten(sidebar)];
@@ -28,6 +48,7 @@ const at = order.findIndex((l) => l.slug === slug);
 const prev = at > 0 ? order[at - 1] : undefined;
 const next = at >= 0 && at < order.length - 1 ? order[at + 1] : undefined;
 const crumbs = trail(sidebar, slug) ?? [];
+const art = SECTION_ART[crumbs[0] as keyof typeof SECTION_ART];
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const showToc = !bare && toc.length > 1;
 const editUrl = filePath && `https://github.com/berserkarch/official-web/edit/main/${encodeURI(filePath)}`;
@@ -65,8 +86,13 @@ const editUrl = filePath && `https://github.com/berserkarch/official-web/edit/ma
       <article>
         {
           !bare && (
-            <header class="mb-10 border-b border-hairline pb-8">
-              <p class="mb-4 flex flex-wrap items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-subtle">
+            <header class="relative mb-10 border-b border-hairline pb-8">
+              {art && (
+                <div class="pointer-events-none absolute -top-10 bottom-0 right-0 hidden w-[340px] overflow-hidden md:block" aria-hidden="true">
+                  <BgArt src={art} class="right-0 top-0 h-[440px]" opacity={0.7} widths={[400, 700]} sizes="340px" />
+                </div>
+              )}
+              <p class="relative mb-4 flex flex-wrap items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-subtle">
                 <a href="/wiki" class="transition-colors hover:text-on-surface">Wiki</a>
                 {crumbs.map((c) => (
                   <>
@@ -75,13 +101,13 @@ const editUrl = filePath && `https://github.com/berserkarch/official-web/edit/ma
                   </>
                 ))}
               </p>
-              <h1 class="font-display text-4xl font-bold leading-[1.1] tracking-[0.01em] text-bone md:text-5xl">{title}</h1>
-              {description && <p class="mt-4 max-w-2xl text-lg leading-relaxed text-on-surface-variant">{description}</p>}
+              <h1 class="relative font-display text-4xl font-bold leading-[1.1] tracking-[0.01em] text-bone md:text-5xl">{title}</h1>
+              {description && <p class="relative mt-4 max-w-2xl text-lg leading-relaxed text-on-surface-variant">{description}</p>}
             </header>
           )
         }
 
-        <div class:list={[!bare && "wiki-prose mdx-content"]}>
+        <div class:list={[prose && "wiki-prose mdx-content"]}>
           <slot />
         </div>
 

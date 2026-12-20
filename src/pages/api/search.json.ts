@@ -26,13 +26,10 @@ export const GET = async () => {
     });
     
     // Wiki pages: section headings go in `tags` so they're searchable too
-    // (changelog headings are just dates, so those are left out)
     const wiki = await getWikiEntries();
     wiki.forEach(page => {
         const slug = slugOf(page);
-        const headings = slug.startsWith('changelogs')
-            ? []
-            : [...(page.body ?? '').matchAll(/^#{2,3}\s+(.+)$/gm)].map(m => m[1].replace(/[`*_]/g, '').trim());
+        const headings = [...(page.body ?? '').matchAll(/^#{2,3}\s+(.+)$/gm)].map(m => m[1].replace(/[`*_]/g, '').trim());
         searchIndex.push({
             title: page.data.title,
             slug: hrefOf(slug),
@@ -40,6 +37,14 @@ export const GET = async () => {
             body: page.data.description ?? (page.body ? stripMd(page.body) : ''),
             tags: headings
         });
+    });
+
+    searchIndex.push({
+        title: 'Changelog',
+        slug: '/wiki/changelog',
+        type: 'WIKI',
+        body: 'Every change to the packages, the ISOs and the docs, newest first.',
+        tags: ['changes', 'release notes', 'updates', 'history']
     });
 
     // Process Tags natively as standalone search entries

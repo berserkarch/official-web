@@ -19,6 +19,16 @@ export default defineConfig({
     plugins: [tailwindcss()]
   },
 
+  // The changelog used to be one page per repository
+  redirects: {
+    '/wiki/changelogs': '/wiki/changelog',
+    '/wiki/changelogs/isos/vms': '/wiki/changelog',
+    '/wiki/changelogs/isos/vms/main': '/wiki/changelog',
+    '/wiki/changelogs/package-mirrors/berserkarch-core': '/wiki/changelog',
+    '/wiki/changelogs/package-mirrors/berserkarch-extra': '/wiki/changelog',
+    '/wiki/changelogs/package-mirrors/berserkarch-aur': '/wiki/changelog',
+  },
+
   markdown: {
     // `:::note|tip|caution|danger` callouts in Markdown (used by the wiki)
     remarkPlugins: [remarkDirective, remarkAsides],
