@@ -1,5 +1,7 @@
 ---
 import { MessagesSquare } from "lucide-react";
+import DiscordIcon from "./DiscordIcon.tsx";
+import { DISCORD_URL, REDDIT_URL } from "../lib/links";
 import BgArt from "./BgArt.astro";
 // Albrecht Dürer, "Knight, Death and the Devil" (1513). CC0, National Gallery of Art via Wikimedia Commons.
 import knight from "../assets/art/knight-death-devil-duo.webp";
@@ -20,17 +22,18 @@ import knight from "../assets/art/knight-death-devil-duo.webp";
         System anomaly detected?
       </h2>
       <p class="mx-auto mb-10 max-w-xl text-base leading-relaxed text-on-surface-variant md:text-lg">
-        Whether you have queries, encounter severe system instability, or desire to contribute to the core architecture—the collective terminal awaits your input.
+        Whether you have questions, hit a nasty bug, or want to contribute—come talk to us. Discord for live help, the subreddit for longer threads.
       </p>
-      <a
-        href="https://reddit.com/r/berserkarch"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn-primary group"
-      >
-        <MessagesSquare className="size-5 transition-transform duration-200 group-hover:scale-110" aria-hidden="true" />
-        Join the forum
-      </a>
+      <div class="flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer" class="btn-primary group">
+          <DiscordIcon className="size-5 transition-transform duration-200 group-hover:scale-110" />
+          Join the Discord
+        </a>
+        <a href={REDDIT_URL} target="_blank" rel="noopener noreferrer" class="btn-outline group">
+          <MessagesSquare className="size-5 transition-transform duration-200 group-hover:scale-110" aria-hidden="true" />
+          Visit the subreddit
+        </a>
+      </div>
     </div>
   </div>
 </section>

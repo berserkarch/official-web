@@ -1,4 +1,6 @@
 ---
+import DiscordIcon from '../components/DiscordIcon.tsx';
+import { DISCORD_URL, REDDIT_URL } from '../lib/links';
 import { MessageSquareWarning, SquareTerminal } from "lucide-react";
 import Layout from '../layouts/Layout.astro';
 import BgArt from '../components/BgArt.astro';
@@ -52,7 +54,11 @@ import charon from '../assets/art/dore-charon-duo.webp';
                             <SquareTerminal className="size-4" aria-hidden="true" />
                             Back to home
                         </a>
-                        <a href="https://reddit.com/r/berserkarch" target="_blank" rel="noopener noreferrer" class="btn-outline">
+                        <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer" class="btn-outline">
+                            <DiscordIcon className="size-4" />
+                            Get help on Discord
+                        </a>
+                        <a href={REDDIT_URL} target="_blank" rel="noopener noreferrer" class="btn-outline">
                             <MessageSquareWarning className="size-4" aria-hidden="true" />
                             Report a problem
                         </a>

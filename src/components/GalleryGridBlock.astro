@@ -1,5 +1,7 @@
 ---
 import { Maximize2, MonitorSmartphone, Send, X } from "lucide-react";
+import DiscordIcon from "./DiscordIcon.tsx";
+import { DISCORD_URL, REDDIT_URL } from "../lib/links";
 import BgArt from "./BgArt.astro";
 // Gustave Doré, Paradise Lost illustration (1866). Public domain, via Wikimedia Commons.
 import serpents from "../assets/art/serpents-duo.webp";
@@ -72,12 +74,18 @@ const screenshots = [
       <span class="eyebrow mb-5">Shell access</span>
       <h2 class="mb-4 font-display text-3xl font-bold text-bone md:text-4xl">Show your setup.</h2>
       <p class="mb-7 max-w-lg text-sm leading-relaxed text-on-surface-variant">
-        Running Berserk Arch? Share your desktop configuration with the community. Post your rice on the subreddit and it may be featured here.
+        Running Berserk Arch? Share your desktop configuration with the community. Post your rice on the subreddit or in the Discord and it may be featured here.
       </p>
-      <a href="https://reddit.com/r/berserkarch" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">
-        <Send className="size-3.5" aria-hidden="true" />
-        Submit your setup
-      </a>
+      <div class="flex flex-wrap gap-3">
+        <a href={REDDIT_URL} target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">
+          <Send className="size-3.5" aria-hidden="true" />
+          Submit your setup
+        </a>
+        <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer" class="btn-outline btn-sm">
+          <DiscordIcon className="size-3.5" />
+          Share on Discord
+        </a>
+      </div>
     </div>
     <div class="relative aspect-video overflow-hidden rounded-2xl border border-hairline-strong shadow-[0_30px_60px_-30px_rgba(6,6,10,0.6)]">
       <img alt="BerserkArch Hyprland Desktop" class="h-full w-full object-cover" src="/images/berserkarch.png" loading="lazy" />

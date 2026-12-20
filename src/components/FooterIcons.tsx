@@ -1,4 +1,6 @@
 import { Rss } from "lucide-react";
+import DiscordIcon from "./DiscordIcon";
+import { DISCORD_URL } from "../lib/links";
 
 const iconClass =
   "inline-flex size-10 items-center justify-center rounded-full border border-hairline-strong text-on-surface-variant transition-all duration-150 hover:border-white/20 hover:bg-surface-container-high hover:text-on-surface active:scale-95";
@@ -44,6 +46,9 @@ export default function FooterIcons() {
         title="Terminal Log RSS Feed"
       >
         <Rss size={18} aria-label="RSS" />
+      </a>
+      <a className={iconClass} href={DISCORD_URL} target="_blank" rel="noopener noreferrer" title="Discord">
+        <DiscordIcon className="size-[18px]" label="Discord" />
       </a>
       <a className={iconClass} href="https://x.com/thehackersbrain" target="_blank" rel="noopener noreferrer" title="X (Twitter)">
         <XIcon size={16} />

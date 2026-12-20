@@ -1,6 +1,8 @@
 ---
 import { ArrowRight, BookOpen, Boxes, Download, History, Keyboard, Wrench } from "lucide-react";
 import WikiLayout from "../../layouts/WikiLayout.astro";
+import DiscordIcon from "../../components/DiscordIcon.tsx";
+import { DISCORD_URL, REDDIT_URL } from "../../lib/links";
 import BgArt from "../../components/BgArt.astro";
 // Albrecht Dürer, "Melencolia I" (1514). CC0, National Gallery of Art via Wikimedia Commons.
 import melencolia from "../../assets/art/melencolia-duo.webp";
@@ -13,14 +15,14 @@ const ICONS: Record<string, typeof BookOpen> = {
   Containers: Boxes,
   "Tools and profiles": Wrench,
   "Keyboard shortcuts": Keyboard,
-  Changelogs: History,
+  Updates: History,
 };
 const BLURBS: Record<string, string> = {
   Installation: "Requirements, virtual machines, and the falconia installer, step by step.",
   Containers: "Run Berserk Arch in Docker for throwaway labs and CI.",
   "Tools and profiles": "The berserk tool manager: install toolkits from their original sources.",
   "Keyboard shortcuts": "Every binding for the Hyprland, i3wm and DWM editions, plus tmux.",
-  Changelogs: "What changed in the package repos, the ISOs and this site.",
+  Updates: "Every change to the package repos, the ISOs and the docs, in one timeline.",
 };
 
 const sections = sidebar.map((g) => ({ ...g, links: flatten(g.items) }));
@@ -90,5 +92,20 @@ const start = [
         })
       }
     </div>
+
+    <!-- Help -->
+    <section class="relative mt-14 flex flex-col items-start justify-between gap-5 rounded-3xl border border-hairline-strong bg-surface-container-lowest p-6 md:flex-row md:items-center md:p-8">
+      <div>
+        <h2 class="mb-1.5 text-lg font-semibold tracking-[-0.01em] text-on-surface">Can't find it here?</h2>
+        <p class="text-sm leading-relaxed text-on-surface-variant">Ask in the Discord, or start a thread on the subreddit.</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">
+          <DiscordIcon className="size-3.5" />
+          Join the Discord
+        </a>
+        <a href={REDDIT_URL} target="_blank" rel="noopener noreferrer" class="btn-outline btn-sm">r/berserkarch</a>
+      </div>
+    </section>
   </div>
 </WikiLayout>
