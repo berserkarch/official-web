@@ -62,7 +62,7 @@ Choose **i3**, **Hyprland** or **XFCE** on the installer's desktop step. Each of
 
 ### Existing installs
 
-Install the edition you want. It depends on Berserker, so that comes along:
+Install the edition you want. It depends on Berserker, so that comes along, with only the tools of its session (`berserker-x11` for i3 and XFCE, `berserker-wayland` for Hyprland):
 
 ```sh
 sudo pacman -S berserk-config-i3wm       # i3

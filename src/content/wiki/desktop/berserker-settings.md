@@ -94,7 +94,7 @@ Everything is per user, in the standard XDG folders:
 
 ## Running it on your own config
 
-On a stock Berserk Arch i3 or Hyprland edition there's nothing to do. If you use your own window manager config, or run the `berserker` package on another Arch-based system, add Berserker yourself.
+On a stock Berserk Arch i3 or Hyprland edition there's nothing to do. If you use your own window manager config, or run the `berserker` package on another Arch-based system, add Berserker yourself. Install it with the tools for your session: `sudo pacman -S berserker-x11` (i3, XFCE and other X11 window managers) or `sudo pacman -S berserker-wayland` (Hyprland); each pulls in `berserker` itself.
 
 ### i3
 
