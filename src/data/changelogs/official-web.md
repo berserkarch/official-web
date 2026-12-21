@@ -7,7 +7,7 @@ description: Changes to the official website and wiki.
 
 **Repository:** [official-web](https://github.com/berserkarch/official-web)
 
-**Generated:** 2026-12-21 12:47:00
+**Generated:** 2026-12-21 14:26:30
 
 ## December 2026
 
@@ -24,6 +24,10 @@ description: Changes to the official website and wiki.
 - **White box behind the Ko-fi button** ([d391e08](https://github.com/berserkarch/official-web/commit/d391e084e1695b9a17a6ff598e5fcdbb5d8133af)) - *Gaurav Raj* `2026-12-20 15:20` *(2 files, +13/-1)*
 - **Gallery header clipped under navbar; carousel lightbox off-screen** ([406a488](https://github.com/berserkarch/official-web/commit/406a4888f4a229d1475331d036b451b71920e524)) - *Gaurav Raj* `2026-12-20 14:43` *(3 files, +5/-1)*
 
+### 📖 Documentation
+
+- **Changelog: core and ISO regenerated (berserk-hooks 0.1.6, docs sweep)** ([3606413](https://github.com/berserkarch/official-web/commit/360641335ac92eb1565ab0ca9f35037b8a131a6c)) - *Gaurav Raj* `2026-12-21 13:52` *(2 files, +14/-2)*
+
 ### 👷 CI/CD
 
 - **Changelog: regenerate every source, add the website's own** ([757872a](https://github.com/berserkarch/official-web/commit/757872a5f8b1eda1a49a9ffb0a5b693e892b1f3c)) - *Gaurav Raj* `2026-12-20 19:26` *(6 files, +237/-10)*
@@ -35,6 +39,9 @@ description: Changes to the official website and wiki.
 
 ### 🔧 Other Changes
 
+- **Wiki: Berserker is split by session (berserker-x11, berserker-wayland)** ([58e52e7](https://github.com/berserkarch/official-web/commit/58e52e7ace150973257d41294828db8074e57cd6)) - *Gaurav Raj* `2026-12-21 14:25` *(2 files, +2/-2)*
+- **Changelog: core regenerated (berserk-mirrorlist 0.2.0)** ([ee62812](https://github.com/berserkarch/official-web/commit/ee628124782a9b15eac97f04f060810107743b01)) - *Gaurav Raj* `2026-12-21 13:32` *(1 files, +3/-1)*
+- **Changelog: core and website regenerated (dwm edition 0.2.0)** ([c7d1bf6](https://github.com/berserkarch/official-web/commit/c7d1bf6d7c6243b5cb14bb6911471e7d3ed386d2)) - *Gaurav Raj* `2026-12-21 12:47` *(3 files, +10/-3)*
 - **Wiki: The DWM edition page** ([073f092](https://github.com/berserkarch/official-web/commit/073f09200c26b70af6325f389d639a0849959f6d)) - *Gaurav Raj* `2026-12-21 12:46` *(3 files, +72/-2)*
 - **Changelog: all pages regenerated with chglgen --site** ([2b84ced](https://github.com/berserkarch/official-web/commit/2b84ced29b5e8ac00db5db7fc985143a5dde829f)) - *Gaurav Raj* `2026-12-21 12:29` *(7 files, +124/-11)*
 - **Changelog: website and wiki regenerated** ([3a281d4](https://github.com/berserkarch/official-web/commit/3a281d4401d5dcd79fde0d14ed41e5ec7aa0774c)) - *Gaurav Raj* `2026-12-21 11:15` *(2 files, +18/-2)*
