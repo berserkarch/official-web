@@ -7,7 +7,7 @@ description: Changes to the official website and wiki.
 
 **Repository:** [official-web](https://github.com/berserkarch/official-web)
 
-**Generated:** 2026-12-20 19:24:43
+**Generated:** 2026-12-21 11:14:48
 
 ## December 2026
 
@@ -24,8 +24,21 @@ description: Changes to the official website and wiki.
 - **White box behind the Ko-fi button** ([d391e08](https://github.com/berserkarch/official-web/commit/d391e084e1695b9a17a6ff598e5fcdbb5d8133af)) - *Gaurav Raj* `2026-12-20 15:20` *(2 files, +13/-1)*
 - **Gallery header clipped under navbar; carousel lightbox off-screen** ([406a488](https://github.com/berserkarch/official-web/commit/406a4888f4a229d1475331d036b451b71920e524)) - *Gaurav Raj* `2026-12-20 14:43` *(3 files, +5/-1)*
 
+### 👷 CI/CD
+
+- **Changelog: regenerate every source, add the website's own** ([757872a](https://github.com/berserkarch/official-web/commit/757872a5f8b1eda1a49a9ffb0a5b693e892b1f3c)) - *Gaurav Raj* `2026-12-20 19:26` *(6 files, +237/-10)*
+
+### 📦 Dependencies
+
+- **Gallery: four more Berserker shots** ([672ca22](https://github.com/berserkarch/official-web/commit/672ca22e1584f6b1c6d96859cb93c2008f73bc85)) - *Gaurav Raj* `2026-12-20 19:30` *(1 files, +4/-0)*
+- **Updated hyprland.png and i3wm.png, and four Berserker screenshots (dashboard, network panel, wallpaper picker, system monitor) in their own section under the desktop grid, linking to the wiki page.** ([ffc6388](https://github.com/berserkarch/official-web/commit/ffc6388a34d0b896238e34e86716b56759fdc1c5)) - *Gaurav Raj* `2026-12-20 19:26` *(1 files, +53/-1)*
+
 ### 🔧 Other Changes
 
+- **Changelog: core regenerated (falconia 0.2.3)** ([5bf45ad](https://github.com/berserkarch/official-web/commit/5bf45ad6bb877ef13933a9d79d4f3a6903dcdc7c)) - *Gaurav Raj* `2026-12-21 11:10` *(1 files, +4/-1)*
+- **Wiki: Berserker on the XFCE edition** ([3dc0cbe](https://github.com/berserkarch/official-web/commit/3dc0cbee34ea4716628300b465982cac5e26c53e)) - *Gaurav Raj* `2026-12-21 11:02` *(4 files, +34/-25)*
+- **Changelog: core regenerated (berserk-config-xfce 0.6.0)** ([bb76c44](https://github.com/berserkarch/official-web/commit/bb76c44b6923a396bcd32cb3524f6668002c84f5)) - *Gaurav Raj* `2026-12-21 11:02` *(1 files, +2/-1)*
+- **Blog: BerserkArch Reloaded** ([f73bdc9](https://github.com/berserkarch/official-web/commit/f73bdc9e1dba93dbadd692ce0f9b99ca181d24b4)) - *Gaurav Raj* `2026-12-20 21:19` *(1 files, +316/-0)*
 - **Wiki: bring the berserk tool manager page up to date (v0.2.6)** ([0e40a15](https://github.com/berserkarch/official-web/commit/0e40a15a254a0c6935afb389a2997876d8f40419)) - *Gaurav Raj* `2026-12-20 15:28` *(1 files, +179/-157)*
 - **Wiki: document the Berserker desktop shell** ([83616ab](https://github.com/berserkarch/official-web/commit/83616ab895fc3936e486c813bd78542b9a54c526)) - *Gaurav Raj* `2026-12-20 15:28` *(9 files, +349/-5)*
 - **Seo: real titles and descriptions, share image, structured data** ([61610bc](https://github.com/berserkarch/official-web/commit/61610bcf41615b6e1395a3c81382b07ec2ecebf4)) - *Gaurav Raj* `2026-12-20 15:14` *(21 files, +200/-54)*
