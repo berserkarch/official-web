@@ -7,7 +7,7 @@ description: Changes to the official website and wiki.
 
 **Repository:** [official-web](https://github.com/berserkarch/official-web)
 
-**Generated:** 2026-12-21 12:25:19
+**Generated:** 2026-12-21 12:47:00
 
 ## December 2026
 
@@ -35,6 +35,8 @@ description: Changes to the official website and wiki.
 
 ### 🔧 Other Changes
 
+- **Wiki: The DWM edition page** ([073f092](https://github.com/berserkarch/official-web/commit/073f09200c26b70af6325f389d639a0849959f6d)) - *Gaurav Raj* `2026-12-21 12:46` *(3 files, +72/-2)*
+- **Changelog: all pages regenerated with chglgen --site** ([2b84ced](https://github.com/berserkarch/official-web/commit/2b84ced29b5e8ac00db5db7fc985143a5dde829f)) - *Gaurav Raj* `2026-12-21 12:29` *(7 files, +124/-11)*
 - **Changelog: website and wiki regenerated** ([3a281d4](https://github.com/berserkarch/official-web/commit/3a281d4401d5dcd79fde0d14ed41e5ec7aa0774c)) - *Gaurav Raj* `2026-12-21 11:15` *(2 files, +18/-2)*
 - **Changelog: core regenerated (falconia 0.2.3)** ([5bf45ad](https://github.com/berserkarch/official-web/commit/5bf45ad6bb877ef13933a9d79d4f3a6903dcdc7c)) - *Gaurav Raj* `2026-12-21 11:10` *(1 files, +4/-1)*
 - **Wiki: Berserker on the XFCE edition** ([3dc0cbe](https://github.com/berserkarch/official-web/commit/3dc0cbee34ea4716628300b465982cac5e26c53e)) - *Gaurav Raj* `2026-12-21 11:02` *(4 files, +34/-25)*
