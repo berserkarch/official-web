@@ -1,6 +1,6 @@
 ---
 title: Customising Berserker
-description: "Berserker's settings, presets, wallpapers, files and commands, running it on your own i3 or Hyprland config, and how the i3 and Hyprland versions differ."
+description: "Berserker's settings, presets, wallpapers, files and commands, running it on your own i3 or Hyprland config, and how the i3, Hyprland and XFCE versions differ."
 ---
 
 Everything in Berserker is set from its **Settings** window, per user. You never need to edit files by hand.
@@ -87,7 +87,7 @@ Everything is per user, in the standard XDG folders:
 | `berserker brightness 40` / `+5` / `-5` | Set or change the brightness, with the popup |
 | `berserker wallpaper <file>` | Set the wallpaper (see above) |
 | `berserker preset [-l \| "Name"]` | List or apply a preset |
-| `berserker install [i3 \| hyprland]` | Add Berserker's binds file to your window manager's config (`remove` takes it out) |
+| `berserker install [i3 \| hyprland \| xfce]` | Add Berserker's binds file to your window manager's config; on XFCE, take the XFCE panel out of your session (`remove` undoes it) |
 | `berserker suspend` | Suspend |
 
 `berserker --help` has the full list. `berserker run` is also how you bind Berserker actions to keys in another window manager.
@@ -131,20 +131,21 @@ Don't also start another bar, notification daemon (dunst, mako), clipboard manag
 
 On other X11 window managers, start `berserker` from their autostart and bind `berserker run <part>` with their own key syntax or `sxhkd`. Hyprland is the only supported Wayland compositor.
 
-## i3 and Hyprland, side by side
+## i3, Hyprland and XFCE, side by side
 
-The features are the same on both; the tools behind them differ:
+The features are the same everywhere; the tools behind them differ. XFCE works like i3 except where XFCE has a tool of its own:
 
-| Feature | i3 (X11) | Hyprland (Wayland) |
-|---------|----------|--------------------|
-| Screenshots, Lens, OCR, QR | `maim` | `grim` |
-| Clipboard history | `xclip`, `clipnotify` | `wl-clipboard` |
-| Typing emoji | `xdotool` | `wtype` |
-| Wallpaper | `feh` | `awww` (plays GIFs too) |
-| Night light | `gammastep` | `hyprsunset` |
-| Colour picker | `xcolor` | `hyprpicker` |
-| Lock screen | `i3lock-color` | Berserker's own |
-| Window look (gaps, borders, rounding, blur) | the i3 edition's config | **Settings > Compositor** |
+| Feature | i3 (X11) | Hyprland (Wayland) | XFCE (X11) |
+|---------|----------|--------------------|------------|
+| Screenshots, Lens, OCR, QR | `maim` | `grim` | `maim` |
+| Clipboard history | `xclip`, `clipnotify` | `wl-clipboard` | `xclip`, `clipnotify` |
+| Typing emoji | `xdotool` | `wtype` | `xdotool` |
+| Wallpaper | `feh` | `awww` (plays GIFs too) | XFCE's desktop (`xfdesktop`) |
+| Night light | `gammastep` | `hyprsunset` | `gammastep` |
+| Colour picker | `xcolor` | `hyprpicker` | `xcolor` |
+| Lock screen | `i3lock-color` | Berserker's own | XFCE's (`xflock4`) |
+| Idle, screen off, sleep | Berserker | Berserker | XFCE's power manager and screensaver |
+| Window look (gaps, borders, rounding, blur) | the i3 edition's config | **Settings > Compositor** | XFCE's window manager settings |
 
 On i3, the workspace overview shows a snapshot of each window from the last time it was on screen; windows you haven't looked at yet show their app icon.
 

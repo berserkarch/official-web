@@ -1,19 +1,20 @@
 ---
 title: Berserker
-description: "Berserker, the default desktop shell of Berserk Arch's i3 and Hyprland editions: bar, dock, launcher, dashboard, notifications, lock screen and more."
+description: "Berserker, the default desktop shell of Berserk Arch's i3, Hyprland and XFCE editions: bar, dock, launcher, dashboard, notifications, lock screen and more."
 ---
 
 Berserker is the desktop shell of Berserk Arch. It's the bar, the dock, the app launcher, the dashboard, notifications, clipboard history, the volume and brightness popups, the lock screen and idle handling, all in one.
 
-It ships by default with both tiling editions:
+It ships by default with three editions:
 
 - **i3** (X11), through `berserk-config-i3wm`
 - **Hyprland** (Wayland), through `berserk-config-hyprland` 0.3.0 or newer
+- **XFCE** (X11), through `berserk-config-xfce` 0.6.0 or newer, where it replaces the XFCE panel
 
-Pick either one in the installer and Berserker is your desktop from the first login, with nothing to set up. The two look and behave the same: same presets, same shortcuts, same settings.
+Pick any of them in the installer and Berserker is your desktop from the first login, with nothing to set up. They look and behave the same: same presets, same shortcuts, same settings.
 
 :::note
-The other desktop editions (XFCE, KDE Plasma, GNOME and DWM) keep their own panels and don't use Berserker.
+The other desktop editions (KDE Plasma, GNOME and DWM) keep their own panels and don't use Berserker.
 :::
 
 ## What it gives you
@@ -57,7 +58,7 @@ Source code: [github.com/berserkarch/berserker](https://github.com/berserkarch/b
 
 ### New installs
 
-Choose **i3** or **Hyprland** on the installer's desktop step. Both editions pull in Berserker and start it at login. See [Installing the system](/wiki/installation/install).
+Choose **i3**, **Hyprland** or **XFCE** on the installer's desktop step. Each of them pulls in Berserker and starts it at login. See [Installing the system](/wiki/installation/install).
 
 ### Existing installs
 
@@ -66,13 +67,19 @@ Install the edition you want. It depends on Berserker, so that comes along:
 ```sh
 sudo pacman -S berserk-config-i3wm       # i3
 sudo pacman -S berserk-config-hyprland   # Hyprland
+sudo pacman -S berserk-config-xfce       # XFCE
 ```
 
 - **i3**: your `~/.config/i3/config` is a single `include` of the shared defaults, with room for your own settings below it. Keep that include line, so package upgrades keep reaching you.
 - **Hyprland**: your own settings go in `~/.config/hypr/hyprland.lua`, below its `require` line, and win over the defaults.
+- **XFCE**: the edition's settings come from the package, and anything you change in XFCE's own settings is yours and wins over them. Berserker starts from the session's autostart; to go back to the XFCE panel, run `berserker remove xfce` and turn Berserker off in **Session and Startup**.
 
 :::tip[Coming from waybar and dunst]
 Upgrading `berserk-config-hyprland` from a version before 0.3.0 switches the Hyprland edition from waybar, dunst and cliphist to Berserker at your next login. Your old waybar and dunst configs stay in your home folder, but they're no longer started.
+:::
+
+:::tip[Coming from polybar on XFCE]
+Upgrading `berserk-config-xfce` from a version before 0.6.0 switches the XFCE edition from polybar and the XFCE panel to Berserker at your next login, and pacman offers to remove `berserk-polybar`. At that login, every XFCE setting you never changed moves over to the package's defaults, so later updates reach you; settings you changed stay as they are. This also hands `Super + D`, `Super + T` and `Super + Tab` to Berserker.
 :::
 
 To run Berserker on a config of your own instead, see [Customising Berserker](/wiki/desktop/berserker-settings#running-it-on-your-own-config).

@@ -1,9 +1,9 @@
 ---
 title: Berserker Keybindings
-description: "Keyboard shortcuts for the Berserker desktop shell on Berserk Arch's i3 and Hyprland editions, and which keys each edition keeps."
+description: "Keyboard shortcuts for the Berserker desktop shell on Berserk Arch's i3, Hyprland and XFCE editions, and which keys each edition keeps."
 ---
 
-These are the keys of [Berserker](/wiki/desktop/berserker), the desktop shell of the i3 and Hyprland editions. Window and workspace keys belong to the window manager: see the [i3wm](/wiki/keyboard-shortcuts/i3wm-keybinds) and [Hyprland](/wiki/keyboard-shortcuts/hyprland-keybinds) pages.
+These are the keys of [Berserker](/wiki/desktop/berserker), the desktop shell of the i3, Hyprland and XFCE editions. Window and workspace keys belong to the window manager: see the [i3wm](/wiki/keyboard-shortcuts/i3wm-keybinds) and [Hyprland](/wiki/keyboard-shortcuts/hyprland-keybinds) pages, and XFCE's **Settings > Window Manager > Keyboard**.
 
 :::note
 Change any of these in Berserker's **Settings > Binds**.
@@ -44,5 +44,6 @@ A key your window manager's config already binds always wins, and Berserker leav
 |---------|------------------------|-----------------------------------------------|
 | i3 | `Super + Tab`, `Super + L`, `Super + Shift + C` | Overview, lock screen, settings |
 | Hyprland | `Super + Tab`, `Super + L`, `Super + S`, `Super + Shift + S`, media keys | Overview, lock screen, tools, region screenshot |
+| XFCE | brightness keys | Nothing: Berserker gets every key in the table above |
 
-On i3, `Super + Shift + X` locks the screen through Berserker. On Hyprland, the edition binds the volume, brightness and media keys itself, and volume changes still show Berserker's popup.
+On XFCE, the brightness keys stay with XFCE's power manager, Berserker locks the screen through `xflock4`, and its shortcuts appear in XFCE's own **Application Shortcuts** list. On i3, `Super + Shift + X` locks the screen through Berserker. On Hyprland, the edition binds the volume, brightness and media keys itself, and volume changes still show Berserker's popup.

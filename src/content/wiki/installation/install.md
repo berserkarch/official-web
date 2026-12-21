@@ -174,7 +174,7 @@ Set and confirm the root account password. You must set a non-empty root passwor
 | i3wm           | SDDM            | ~120 MB      |
 | dwm            | SDDM            | ~100 MB      |
 
-The i3wm and Hyprland editions run the [Berserker](/wiki/desktop/berserker) desktop shell (bar, dock, notifications, clipboard history and lock screen). See [Hyprland Keybindings](/wiki/keyboard-shortcuts/hyprland-keybinds/) for its keys on Hyprland.
+The i3wm, Hyprland and XFCE editions run the [Berserker](/wiki/desktop/berserker) desktop shell (bar, dock, notifications, clipboard history and lock screen). See [Hyprland Keybindings](/wiki/keyboard-shortcuts/hyprland-keybinds/) for its keys on Hyprland.
 
 Choosing _None_ installs a TTY-only system. You can add a desktop later from the installed system.
 
