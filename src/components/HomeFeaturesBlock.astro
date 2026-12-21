@@ -1,5 +1,5 @@
 ---
-import { Feather, SquareTerminal, TriangleAlert, Zap } from "lucide-react";
+import { Boxes, Feather, SquareTerminal, TriangleAlert, Zap } from "lucide-react";
 import FeatureCard from "./FeatureCard.astro";
 import BrushStroke from "./BrushStroke.astro";
 import BgArt from "./BgArt.astro";
@@ -17,7 +17,7 @@ import rebelAngels from "../assets/art/rebel-angels-fall-duo.webp";
       <BrushStroke />
     </div>
 
-    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
       <div class="reveal">
         <FeatureCard
           icon={Feather}
@@ -34,12 +34,20 @@ import rebelAngels from "../assets/art/rebel-angels-fall-duo.webp";
           description="Pre-tuned for security researchers and developers with red-team tooling, programming stacks, and a fast, customizable environment."
         />
       </div>
-      <div class="reveal reveal-delay-200 md:col-span-2 lg:col-span-1">
+      <div class="reveal reveal-delay-200">
         <FeatureCard
           icon={Zap}
           modNumber="MOD_03"
           title="Powered by Arch Linux"
           description="Rolling release, bleeding-edge packages, Pacman speed, and full Arch ecosystem — with Berserk Arch optimizations on top."
+        />
+      </div>
+      <div class="reveal reveal-delay-300">
+        <FeatureCard
+          icon={Boxes}
+          modNumber="MOD_04"
+          title="BlackArch & Chaotic‑AUR"
+          description="Both repos come enabled out of the box: BlackArch's security tooling and Chaotic‑AUR's prebuilt AUR packages install straight from pacman, with nothing to build or set up."
         />
       </div>
     </div>
