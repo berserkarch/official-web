@@ -5,9 +5,9 @@ description: Changes made through-out the project life-cycle related everything.
 
 # Changelog
 
-**Repository:** [berserkarch](https://gitlab.com/berserkarch/iso-profiles/berserkarch.git)
+**Repository:** [berserkarch](https://gitlab.com/berserkarch/iso-profiles/berserkarch)
 
-**Generated:** 2026-12-20 19:24:42
+**Generated:** 2026-12-21 12:25:18
 
 ## September 2026
 

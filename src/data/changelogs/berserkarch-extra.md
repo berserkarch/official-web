@@ -5,11 +5,15 @@ description: Changes made through-out the project life-cycle related everything.
 
 # Changelog
 
-**Repository:** [berserk-extra-src](https://gitlab.com/berserkarch/berserk-packages/berserk-extra-src.git)
+**Repository:** [berserk-extra-src](https://gitlab.com/berserkarch/berserk-packages/berserk-extra-src)
 
-**Generated:** 2026-12-20 19:24:40
+**Generated:** 2026-12-21 12:25:16
 
 ## December 2026
+
+### 📖 Documentation
+
+- **README: fetch the package signing key, not the commit key** ([738410e](https://gitlab.com/berserkarch/berserk-packages/berserk-extra-src/-/commit/738410e3b89716a3e8b10b85d61df45776eee401)) - *Gaurav Raj* `2026-12-21 11:25` *(1 files, +2/-2)*
 
 ### 📦 Dependencies
 

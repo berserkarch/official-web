@@ -5,9 +5,9 @@ description: Changes made through-out the project life-cycle related everything.
 
 # Changelog
 
-**Repository:** [berserkarch-wiki](https://github.com/berserkarch/berserkarch-wiki.git)
+**Repository:** [berserkarch-wiki](https://github.com/berserkarch/berserkarch-wiki)
 
-**Generated:** 2026-12-21 11:14:47
+**Generated:** 2026-12-21 12:25:18
 
 ## December 2026
 

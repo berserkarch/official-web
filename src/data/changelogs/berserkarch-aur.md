@@ -5,9 +5,9 @@ description: Changes made through-out the project life-cycle related everything.
 
 # Changelog
 
-**Repository:** [berserk-aur-src](https://gitlab.com/berserkarch/berserk-packages/berserk-aur-src.git)
+**Repository:** [berserk-aur-src](https://gitlab.com/berserkarch/berserk-packages/berserk-aur-src)
 
-**Generated:** 2026-12-20 19:24:41
+**Generated:** 2026-12-21 12:25:18
 
 ## December 2026
 

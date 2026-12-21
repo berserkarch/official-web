@@ -5,9 +5,9 @@ description: Changes made through-out the project life-cycle related everything.
 
 # Changelog
 
-**Repository:** [berserk-core-src](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src.git)
+**Repository:** [berserk-core-src](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src)
 
-**Generated:** 2026-12-21 11:10:42
+**Generated:** 2026-12-21 12:25:10
 
 ## December 2026
 
@@ -23,6 +23,10 @@ description: Changes made through-out the project life-cycle related everything.
 ### 🐛 Bug Fixes
 
 - **Fixed stale info and add profiles** ([7ebb915](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/7ebb91543cd0d446c53363609a7d5e43780a763f)) - *Gaurav Raj* `2026-12-20 15:42` *(1 files, +3/-3)*
+
+### 📖 Documentation
+
+- **README: fetch the package signing key, not the commit key** ([c9af1a4](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/c9af1a493c4ad2a42de9b3a13a8c671c3a9b4959)) - *Gaurav Raj* `2026-12-21 11:25` *(1 files, +2/-2)*
 
 ### 📦 Dependencies
 
