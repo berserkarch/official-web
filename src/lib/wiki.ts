@@ -35,6 +35,7 @@ const SIDEBAR: SidebarConfig[] = [
     items: [
       ["desktop/berserker", "Berserker"],
       ["desktop/berserker-settings", "Customising Berserker"],
+      ["desktop/dwm", "The DWM edition"],
     ],
   },
   { label: "Containers", items: [["containers/docker", "Docker"]] },
