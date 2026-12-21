@@ -2,7 +2,7 @@
 
 **Repository:** [official-web](https://github.com/berserkarch/official-web)
 
-**Generated:** 2026-12-21 14:26:30
+**Generated:** 2026-12-21 15:02:49
 
 ## December 2026
 
@@ -34,6 +34,10 @@
 
 ### 🔧 Other Changes
 
+- **Changelog: core regenerated (falconia 0.2.5)** ([c6a068a](https://github.com/berserkarch/official-web/commit/c6a068af7300bc242f9c2066d85c22a004aecc29)) - *Gaurav Raj* `2026-12-21 15:02` *(1 files, +4/-1)*
+- **Wiki: i3 and Hyprland keybinds no longer list rofi menus** ([614f324](https://github.com/berserkarch/official-web/commit/614f32409cb90cba205777d0118fcbbe1ca5ed92)) - *Gaurav Raj* `2026-12-21 14:59` *(2 files, +1/-5)*
+- **Changelog: core regenerated (falconia 0.2.4)** ([a326e25](https://github.com/berserkarch/official-web/commit/a326e25587ca9cdbaf424b2c599e887d804fd0b9)) - *Gaurav Raj* `2026-12-21 14:43` *(1 files, +6/-1)*
+- **Changelog: core and website regenerated (berserker split)** ([bf8afe8](https://github.com/berserkarch/official-web/commit/bf8afe85203fcbca208e05033181b0fb1ddb196f)) - *Gaurav Raj* `2026-12-21 14:26` *(3 files, +19/-3)*
 - **Wiki: Berserker is split by session (berserker-x11, berserker-wayland)** ([58e52e7](https://github.com/berserkarch/official-web/commit/58e52e7ace150973257d41294828db8074e57cd6)) - *Gaurav Raj* `2026-12-21 14:25` *(2 files, +2/-2)*
 - **Changelog: core regenerated (berserk-mirrorlist 0.2.0)** ([ee62812](https://github.com/berserkarch/official-web/commit/ee628124782a9b15eac97f04f060810107743b01)) - *Gaurav Raj* `2026-12-21 13:32` *(1 files, +3/-1)*
 - **Changelog: core and website regenerated (dwm edition 0.2.0)** ([c7d1bf6](https://github.com/berserkarch/official-web/commit/c7d1bf6d7c6243b5cb14bb6911471e7d3ed386d2)) - *Gaurav Raj* `2026-12-21 12:47` *(3 files, +10/-3)*
