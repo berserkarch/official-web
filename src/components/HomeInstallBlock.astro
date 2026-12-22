@@ -7,7 +7,7 @@ import BgArt from "./BgArt.astro";
 import forestRiders from "../assets/art/orlando-forest-riders-duo.webp";
 
 const cliFeatures = [
-  { icon: SquareTerminal, title: "Multi-backend", desc: "Installs via Go, Cargo, pip, npm, gem, pacman, and GitHub releases." },
+  { icon: SquareTerminal, title: "Multi-backend", desc: "Installs via pacman, the AUR, Go, Cargo, pip, npm, gem and GitHub releases." },
   { icon: Shapes, title: "Profiles & Categories", desc: "Install entire toolkits by profile — AD attacks, web hacking, recon, and more." },
   { icon: Container, title: "Docker Containers", desc: "Run pre-configured containers like Kali CLI and Tor Browser directly from the catalog." },
 ];
@@ -36,7 +36,7 @@ const cliFeatures = [
           Berserk CLI
         </h3>
         <p class="mb-6 text-sm leading-relaxed text-on-surface-variant">
-          A curated package manager for offensive security tools. Install, update, and manage your entire toolkit from a single command — always from source, always latest.
+          The default package manager for Berserk Arch. Install, update and manage system packages, the AUR and your whole security toolkit from a single command.
         </p>
         <ul class="mb-7 space-y-4">
           {
@@ -73,7 +73,7 @@ const cliFeatures = [
           <span class="w-[52px]" aria-hidden="true"></span>
         </div>
 <pre class="m-0 overflow-x-auto p-6 font-mono text-[13px] leading-relaxed text-on-surface-variant md:p-8"><code><span class="text-primary">guts@berserkarch</span> ~ $ <span class="text-on-surface">berserk</span>
-Package Manager for Security Tools, always from original sources, always latest.
+The default package manager for Berserk Arch: system packages, the AUR and security tools.
 
 <span class="text-on-surface">Usage:</span>
   berserk [flags]

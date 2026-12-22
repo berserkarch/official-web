@@ -1,9 +1,9 @@
 ---
-title: berserk — Tool Manager
-description: "berserk, Berserk Arch's offensive security tool manager: install, update and organise your toolkit from original sources."
+title: berserk — Package Manager
+description: "berserk, the default package manager for Berserk Arch: install and update system packages, the AUR and your security tools."
 ---
 
-`berserk` is the tool manager that ships pre-installed on every Berserk Arch system. It installs, updates and removes offensive security tools from their original sources, so you always get the latest version: PyPI (through `pipx`), Go modules, crates.io, RubyGems, npm, GitHub releases, git repositories and the system package manager. It also runs a catalog of Docker containers for GUI tools and isolated environments.
+`berserk` is the default package manager for Berserk Arch, pre-installed on every system. Its catalog installs, updates and removes offensive security tools from their original sources, so you always get the latest version: PyPI (through `pipx`), Go modules, crates.io, RubyGems, npm, GitHub releases, git repositories and the system package manager. It also runs a catalog of Docker containers for GUI tools and isolated environments.
 
 It works on top of `pacman` rather than replacing it. Security tools that are better installed straight from upstream come from berserk's catalog, anything else comes from pacman's repos or the AUR, and `berserk update` updates all of it.
 

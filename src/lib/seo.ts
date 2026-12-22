@@ -29,7 +29,7 @@ export const distro = {
   applicationCategory: "OperatingSystem",
   operatingSystem: "Linux",
   description:
-    "A rolling, security-focused Arch Linux distribution for hackers and developers, with red-team tooling, the berserk tool manager and ready-made desktop editions.",
+    "A rolling, security-focused Arch Linux distribution for hackers and developers, with red-team tooling, the berserk package manager and ready-made desktop editions.",
   url: SITE,
   downloadUrl: abs("/download"),
   screenshot: abs("/images/xfce4.png"),
