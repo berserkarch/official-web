@@ -88,11 +88,13 @@ berserk remove nuclei
 berserk remove nuclei httpx --dry-run
 ```
 
-Update berserk itself to the latest release:
+Update berserk itself:
 
 ```bash
 berserk self-update
 ```
+
+On Berserk Arch, berserk is a pacman package, so this offers to run a full system update (`sudo pacman -Syu`) and asks first. If you installed it with `make install` or `go install`, it downloads the latest release instead.
 
 ## Searching and browsing
 
@@ -206,7 +208,7 @@ Every tool needs a `name` and an `installer`.
 | `npm` | npm | `package` (defaults to `name`) |
 | `binary` | GitHub releases | `repo: owner/repo` and `asset_pattern`, e.g. `linux-amd64` |
 | `git` | A git repository, cloned to `/opt/berserk/<name>` | `repo: owner/repo` |
-| `system` | pacman, or apt on Debian-based systems | `arch_package` and/or `debian_package` (default to `name`) |
+| `system` | pacman | `arch_package` (defaults to `name`) |
 | `custom` | Your own shell commands | `steps: [cmd1, cmd2, ...]` |
 
 #### Optional fields
@@ -217,7 +219,7 @@ Every tool needs a `name` and an `installer`.
 | `category` | Categories the tool belongs to (must be declared) |
 | `profiles` | Profiles the tool belongs to (must be declared) |
 | `aliases` | Other names it can be installed by |
-| `depends` | Packages to install first, per distro: `depends: {arch: [openssl], debian: [libssl-dev]}` |
+| `depends` | pacman packages to install first: `depends: {arch: [openssl]}` |
 | `python_version` | `pipx` only: the Python version to use |
 | `branch` | `git` only: the branch to clone (defaults to the repo's default) |
 | `entry_scripts` | `git` only: scripts to turn into commands (see below) |
@@ -269,10 +271,9 @@ tools:
     installer: git
     repo: flangvik/SharpCollection
 
-  - name: systool             # system: pacman or apt
+  - name: systool             # system: pacman
     installer: system
     arch_package: systool
-    debian_package: systool
 
   - name: my-internal-tool    # custom: your own shell steps
     installer: custom
@@ -313,7 +314,7 @@ docker_data_dir: ~/berserk  # default: ~/berserk
 |---|---|
 | `github_token` | A GitHub personal access token for the `binary` installer, which raises GitHub's download rate limit from 60 to 5,000 requests an hour. The `GITHUB_TOKEN` environment variable overrides it. |
 | `install_dir` | Where downloaded binaries go. berserk uses `sudo` when you can't write there yourself. |
-| `parallel` | Install and update several tools at once. Calls to pacman or apt still run one at a time, so they never fight over the package lock. |
+| `parallel` | Install and update several tools at once. Calls to pacman still run one at a time, so they never fight over the package lock. |
 | `verbose` | Show the raw output of `pipx`, `cargo`, `go` and the rest instead of capturing it. Useful when an install fails. |
 | `docker_data_dir` | Where container data lives. `~/` means your home folder. `--docker-clean` deletes its `docker` and `containers` sub-folders. |
 
@@ -321,7 +322,7 @@ docker_data_dir: ~/berserk  # default: ~/berserk
 
 ```bash
 berserk --config ~/my-catalog install netexec   # use another catalog folder
-berserk -y install --profile recon              # don't stop at pacman/apt confirmation prompts
+berserk -y install --profile recon              # don't stop at pacman confirmation prompts
 NO_COLOR=1 berserk list                         # no colours
 berserk --version                               # which berserk you're running
 ```
@@ -334,18 +335,10 @@ For tools you installed before berserk knew about them, it falls back to looking
 
 ## Installing berserk on another system
 
-berserk comes pre-installed on Berserk Arch. On Kali, Parrot or another Arch-based system, install its backends first.
-
-**Arch-based:**
+berserk comes pre-installed on Berserk Arch. It also runs on Arch Linux and other Arch-based distros, but nowhere else: v0.2.7 was the last release for Kali, Parrot and Debian. Install its backends first:
 
 ```bash
 sudo pacman -Syy rust cargo nodejs npm ruby git python-pipx go pkgconf openssl base-devel cmake make --noconfirm
-```
-
-**Kali and Debian-based:**
-
-```bash
-sudo apt install golang-go cargo pipx gem ruby-dev make openssl libssl-dev -y
 ```
 
 **Then install berserk**, from source:
