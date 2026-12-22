@@ -1,10 +1,50 @@
 ---
-import { Boxes, Feather, SquareTerminal, TriangleAlert, Zap } from "lucide-react";
+import { AppWindow, Crosshair, MonitorCog, PackageCheck, RefreshCw, SquareTerminal, TriangleAlert } from "lucide-react";
 import FeatureCard from "./FeatureCard.astro";
 import BrushStroke from "./BrushStroke.astro";
 import BgArt from "./BgArt.astro";
 // Gustave Doré, Paradise Lost illustration (1866). Public domain, via Wikimedia Commons.
 import rebelAngels from "../assets/art/rebel-angels-fall-duo.webp";
+
+const features = [
+  {
+    icon: Crosshair,
+    title: "Your tools come first",
+    description:
+      "Anything that gets in the way of a scanner, listener, debugger or container is opt-in. That's why no firewall runs by default: it would block your reverse shells.",
+  },
+  {
+    icon: MonitorCog,
+    title: "Made with VMs in mind",
+    description:
+      "The installer detects VirtualBox, VMware, KVM/QEMU and Hyper-V, adds the right guest tools and recommends a desktop your machine can handle.",
+  },
+  {
+    icon: SquareTerminal,
+    title: "One command for your toolkit",
+    description:
+      "berserk installs from our security catalog, pacman's repos and the AUR. Set up a fresh system for a whole job at once, like berserk install --profile ad-attacks.",
+  },
+  {
+    icon: RefreshCw,
+    title: "Defaults that stay up to date",
+    description:
+      "Improvements to our configs and desktops arrive with normal system updates, so you don't have to reinstall to get them. Your own settings always win over ours.",
+  },
+  {
+    icon: AppWindow,
+    title: "Six desktops, already set up",
+    description:
+      "Pick i3, Hyprland, XFCE, KDE, GNOME or dwm. i3, XFCE and Hyprland share Berserker, our own desktop shell, so they look and work the same on X11 and Wayland.",
+  },
+  {
+    icon: PackageCheck,
+    title: "Still Arch underneath",
+    description:
+      "Rolling packages, pacman and the AUR all work as you'd expect. BlackArch and Chaotic-AUR are enabled from the start, which adds more security tools and prebuilt AUR packages.",
+  },
+];
+const delays = ["", "reveal-delay-100", "reveal-delay-200"];
 ---
 
 <!-- Features Section -->
@@ -12,44 +52,19 @@ import rebelAngels from "../assets/art/rebel-angels-fall-duo.webp";
   <BgArt src={rebelAngels} class="-right-16 -top-4 h-[115%]" opacity={0.8} widths={[500, 800]} sizes="560px" />
   <div class="container-site">
     <div class="reveal mb-14 max-w-2xl">
-      <span class="eyebrow mb-5">Core modules</span>
+      <span class="eyebrow mb-5">What's different</span>
       <h2 class="section-title">Built different.</h2>
       <BrushStroke />
     </div>
 
-    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
-      <div class="reveal">
-        <FeatureCard
-          icon={Feather}
-          modNumber="MOD_01"
-          title="Minimal by Design"
-          description="A clean, lightweight foundation with only essential packages. No bloat, easy to audit, and flexible enough to build into any workflow."
-        />
-      </div>
-      <div class="reveal reveal-delay-100">
-        <FeatureCard
-          icon={SquareTerminal}
-          modNumber="MOD_02"
-          title="Hacking & Development Ready"
-          description="Pre-tuned for security researchers and developers with red-team tooling, programming stacks, and a fast, customizable environment."
-        />
-      </div>
-      <div class="reveal reveal-delay-200">
-        <FeatureCard
-          icon={Zap}
-          modNumber="MOD_03"
-          title="Powered by Arch Linux"
-          description="Rolling release, bleeding-edge packages, Pacman speed, and full Arch ecosystem — with Berserk Arch optimizations on top."
-        />
-      </div>
-      <div class="reveal reveal-delay-300">
-        <FeatureCard
-          icon={Boxes}
-          modNumber="MOD_04"
-          title="BlackArch & Chaotic‑AUR"
-          description="Both repos come enabled out of the box: BlackArch's security tooling and Chaotic‑AUR's prebuilt AUR packages install straight from pacman, with nothing to build or set up."
-        />
-      </div>
+    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+      {
+        features.map((f, i) => (
+          <div class:list={["reveal", delays[i % 3]]}>
+            <FeatureCard {...f} modNumber={`MOD_0${i + 1}`} />
+          </div>
+        ))
+      }
     </div>
 
     <!-- Disclaimer -->
@@ -62,7 +77,7 @@ import rebelAngels from "../assets/art/rebel-angels-fall-duo.webp";
         <TriangleAlert className="size-5" aria-hidden="true" />
       </span>
       <p class="text-sm leading-relaxed text-on-surface-variant md:text-[15px]">
-        <span class="font-medium text-warning">Heads up:</span> by no means is this a beginner friendly distro. You'll have to know your way around Linux to use it properly.
+        <span class="font-medium text-warning">Who it's not for:</span> Berserk Arch isn't a daily driver, a hardened OS or a beginner's distro. It's for security and dev work, and you'll need to know your way around Linux.
       </p>
     </div>
   </div>

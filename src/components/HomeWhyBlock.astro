@@ -1,0 +1,70 @@
+---
+import { ArrowRight } from "lucide-react";
+import BrushStroke from "./BrushStroke.astro";
+
+const alternatives = [
+  {
+    name: "Debian-based security distros",
+    good: "The tools are there from the first boot,",
+    gap: "but the packages underneath trail upstream, and mixing in other repos to catch up gets messy.",
+  },
+  {
+    name: "Plain Arch",
+    good: "Everything is current,",
+    gap: "but every new VM starts from zero: install, configure, add your tools, repeat.",
+  },
+  {
+    name: "General-purpose Arch distros",
+    good: "Quick to install, with a working desktop,",
+    gap: "but they're made for everyday use, so setting up for security work is still your job.",
+  },
+];
+---
+
+<!-- Why Section -->
+<section id="why" class="relative scroll-mt-20 py-24">
+  <div class="container-site grid gap-14 lg:grid-cols-2 lg:gap-20">
+    <div class="reveal">
+      <span class="eyebrow mb-5">Why it exists</span>
+      <h2 class="section-title">It started as a pile of scripts.</h2>
+      <BrushStroke class="brush mb-8" />
+      <div class="space-y-5 leading-relaxed text-on-surface-variant md:text-lg">
+        <p>
+          Security work goes through VMs fast: a new one for an engagement, a lab or a sketchy binary, then you delete it and start over. Arch had the up-to-date packages for that, but every fresh install meant setting it all up again.
+        </p>
+        <p>
+          So there was a script to install it, another to configure it and more to add the tools. They passed a thousand lines, and at that point it made more sense to turn them into a distro.
+        </p>
+        <p class="text-on-surface">
+          Berserk Arch is Arch with that setup already done, so you can get to the actual work.
+        </p>
+      </div>
+      <a href="/blog/dwm-berserk-and-why-berserkarch-exists#the-why" class="btn-outline btn-sm mt-8">
+        Read the full story
+        <ArrowRight className="size-3.5" aria-hidden="true" />
+      </a>
+    </div>
+
+    <div class="reveal reveal-delay-200 self-center">
+      <h3 class="mb-5 text-lg font-semibold tracking-[-0.02em] text-on-surface">What about the other options?</h3>
+      <ul class="card divide-y divide-hairline rounded-3xl">
+        {
+          alternatives.map(({ name, good, gap }) => (
+            <li class="p-6 md:px-7">
+              <h4 class="mb-1.5 font-medium text-on-surface">{name}</h4>
+              <p class="text-[15px] leading-relaxed text-on-surface-variant">
+                {good} {gap}
+              </p>
+            </li>
+          ))
+        }
+        <li class="rounded-b-3xl bg-primary/[0.06] p-6 md:px-7">
+          <h4 class="mb-1.5 font-medium text-primary">Berserk Arch</h4>
+          <p class="text-[15px] leading-relaxed text-on-surface">
+            Current Arch packages, a desktop that's already configured, and your security tools one command away.
+          </p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>

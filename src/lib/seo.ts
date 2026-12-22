@@ -29,7 +29,7 @@ export const distro = {
   applicationCategory: "OperatingSystem",
   operatingSystem: "Linux",
   description:
-    "A rolling, security-focused Arch Linux distribution for hackers and developers, with red-team tooling, the berserk package manager and ready-made desktop editions.",
+    "Berserk Arch is a rolling, Arch-based Linux distro for pentesting and development: current packages, preconfigured desktops, and security tools one command away, in a VM or on hardware.",
   url: SITE,
   downloadUrl: abs("/download"),
   screenshot: abs("/images/xfce4.png"),
