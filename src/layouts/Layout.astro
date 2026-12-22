@@ -1,4 +1,5 @@
 ---
+import Analytics from "@vercel/analytics/astro";
 import "@fontsource-variable/geist";
 import "@fontsource-variable/geist-mono";
 import "@fontsource-variable/cinzel";
@@ -93,17 +94,8 @@ const structured = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 
     {structured.map((node) => <script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", ...node })} />)}
 
-    <!-- Global Telemetry (Google Analytics 4) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-62QFJDR687"
-    ></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-      gtag("config", "G-62QFJDR687");
-    </script>
+    <!-- Vercel Web Analytics: cookie-free; enabled in the Vercel dashboard -->
+    <Analytics />
   </head>
   <body
     class="bg-background font-sans text-foreground antialiased selection:bg-primary/25 selection:text-white"
