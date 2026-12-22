@@ -7,7 +7,7 @@ description: Changes made through-out the project life-cycle related everything.
 
 **Repository:** [berserk-core-src](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src)
 
-**Generated:** 2026-12-22 01:08:48
+**Generated:** 2026-12-22 15:07:00
 
 ## December 2026
 
@@ -39,6 +39,7 @@ description: Changes made through-out the project life-cycle related everything.
 
 ### 🧪 Tests
 
+- **Berserk-config-dwm 0.2.0-3, berserk-user-config 0.2.2-2: dwm test fixes** ([c5aea2d](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/c5aea2dc5c697728bfedf02bb014f0a68620d6cc)) - *Gaurav Raj* `2026-12-22 15:06` *(5 files, +22/-23)*
 - **Berserk-user-config 0.2.2-1, berserk-config-wm-common 0.1.2-1: i3 test fixes** ([98d8bf4](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/98d8bf4aa81f25f75607782f45152f871981a1fe)) - *Gaurav Raj* `2026-12-22 01:07` *(5 files, +14/-5)*
 
 ### 📦 Dependencies
