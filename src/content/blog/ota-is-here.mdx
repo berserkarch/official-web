@@ -1,0 +1,263 @@
+---
+title: "Two Days Later: OTA Is Here"
+description: "OTA updates are done, XFCE runs Berserker, berserk is now the default package manager, falconia and the kernel got serious fixes, and packages have a proper mirror. Everything that changed since Reloaded, why you need to reinstall once, and what comes next."
+pubDate: 2026-12-22
+author: "Gaurav Raj (@thehackersbrain)"
+tags:
+  [
+    "berserkarch",
+    "ota",
+    "berserk",
+    "berserker",
+    "falconia",
+    "kernel",
+    "linux",
+    "archlinux",
+  ]
+draft: false
+---
+
+Two days ago, I ended [the last post](/blog/berserkarch-reloaded) with a list of what was coming. OTA (Over The Air) updates. Berserker on XFCE. A lot more for the `berserk` CLI.
+
+Ideally I would have liked to take my time with this, but the holiday season's here, and I really need to have a life of my own outside of the screens for a bit atleast (I really do 😅) and to make it all worse the berserk-kernel broke!
+
+So yeah, OTA is done. XFCE is done. `berserk` turned into the distro's package manager. And while I had everything open on the table, the installer, the kernel, the mirrors and most of the packages got reworked too.
+
+It's all in today's ISO, `berserkarch-2026.12.22`. There's one catch, and you should hear it before anything else: **if you're already on BerserkArch, you need to reinstall once to get it.** Ideally I would have prepped a migration path, but nevertheless, it wasn't going to be easy and wouldn't have been clean anyway. So I decided to just ask for a reinstall, and make sure that from here on, updates reach you properly. yeah I took a shortcut and I apologize for that, regardless, I feel like this was the right decision.
+
+---
+
+## TL;DR
+
+- **OTA updates are live**: configs, defaults and desktop changes now arrive through a normal `sudo pacman -Syu`
+- **Existing installs need one fresh install** to get on board ([why, and what to back up](#the-one-time-reinstall))
+- **XFCE runs Berserker**, and the **dwm** edition was rebuilt properly
+- **berserk is the default package manager** (rather a wrapper around package managers, but yeah, all the same): our catalog, pacman and the AUR behind one command. It's also **Arch only** now
+- **Falconia** lets you pick the Berserk Kernel, recommends a desktop for your machine, and no longer breaks on KDE (KDE dropped some X11 packages, the usual rolling release shenanigans), older NVIDIA cards and Broadcom Wi-Fi
+- **The Berserk Kernel** moved to 7.4, and a build that didn't boot on many CPUs is fixed
+- **Packages have a new main mirror** on Cloudflare
+- **Next up**: a testing channel, performance work backed by benchmarks, a hack mode for Berserker, and proper bug reports
+
+---
+
+## Tools First, Then Speed, Then Looks
+
+Before the list, the rule behind a lot of it. I finally wrote down what BerserkArch is for, and every default now gets judged by it, in this order:
+
+1. **The tools work.** If something gets in the way of a scanner, a listener, a debugger or a container, it's opt-in.
+2. **Performance.** Under heavy load, in a VM as much as on real hardware (atleast I'm trying).
+3. **Looks.** Some eye candy is welcome. But that's not a goal (maybe a little, I just don't want it to look ugly).
+
+BerserkArch is for security and dev work. It's not trying to be your daily driver, and it's not a hardened OS. You'll see that in what got removed below.
+
+---
+
+## OTA Updates
+
+Your packages were always current, because BerserkArch is rolling. Everything around them wasn't. If I improved the zsh setup, fixed an i3 keybind or changed an XFCE default, only new installs got it. Yours stayed the way it was on the day you installed.
+
+The hard part was that those configs live in your home, and your home is yours. And I don't want to mutate anything directly there.
+
+So the answer was to stop putting our configs there.
+
+Our defaults now live in the system, where pacman owns them and can update them. Your home gets a tiny file (stub) that loads them. This is the entire `~/.zshrc` on a new install (as does others):
+
+```bash
+# Berserk Arch's zsh defaults (oh-my-zsh, theme, plugins, aliases) are
+# updated with the berserk-user-config package: keep this line.
+source /usr/share/berserkarch/zsh/zshrc
+
+# Your own settings go below; they win over the defaults.
+```
+
+The usual vendor/user split.
+
+We update our file, you edit yours, and neither gets in the way of the other. Every edition now follows that idea, in whatever way its programs allow:
+
+- **zsh, tmux, vim, i3, Hyprland**: your file loads our defaults, and your own settings go below them
+- **XFCE, KDE Plasma, GNOME**: ours are the system defaults. Whatever you change in the settings wins, and the rest keeps following updates
+- **kitty and Neovim**: ours apply until you write your own config, which then replaces them
+- **dwm**: it's a regular package now, and your own build wins if you have one
+- **Qt theming**: it can only be read from your home, so `berserk` refreshes your copy at login, but only if you allow and never edited it
+
+Even the repo list comes from a package now, so if we add a new repo in BerserkArch or move it, you'll get that through an update too.
+
+There's no OTA service running in the background and no separate updater. It's just this:
+
+```bash
+sudo pacman -Syu
+```
+
+or ideally, just:
+
+```bash
+berserk update # but if you prefer, the usual or your muscle memory takes over, pacman is fine.
+```
+
+---
+
+## The Desktops
+
+### XFCE runs Berserker
+
+XFCE now has the same shell, presets and shortcuts as i3 and Hyprland. polybar, the XFCE panel plugins and LightDM are gone from the edition, and it logs in through SDDM like the others.
+
+That makes three editions on one shell. KDE and GNOME keep their own, and dwm stays dwm.
+
+Berserker is also split by session now. `berserker-x11` is for i3 and XFCE, `berserker-wayland` is for Hyprland, and each edition only installs the tools it can actually use.
+
+### dwm, done properly
+
+The old dwm package compiled dwm on your machine, as root, during the install. It worked, but it also meant that changes to its config never reached anyone who already had it.
+
+Now it's built once and shipped like any other package. If you want your own build, and with dwm you probably do, put it in `~/.local/bin/bdwm` and it takes over. The source comes with the package, and there's a new [wiki page](/wiki/desktop/dwm) that walks you through it.
+
+---
+
+## berserk Is the Package Manager Now
+
+This is the change you'll notice most. `berserk` started as a tool manager. Now it's the default package manager of BerserkArch, working on top of pacman:
+
+```bash
+berserk install <anything>
+```
+
+It looks in our catalog first, then in pacman's repos, then in the AUR. AUR packages are never built as root. You see who maintains the package, and it always asks first, even with `--yes`.
+
+And one command for updates:
+
+```bash
+berserk update
+```
+
+That shows you the Arch and BerserkArch news you haven't seen yet, runs the full system update, asks about AUR packages, then updates your tools. If you only want the tools, like before, use `berserk update --tools`.
+
+There's also a repair kit. `berserk fix` clears a stale pacman lock and repairs a broken keyring (nothing fancy, but sometimes handy for quickly getting things out of the way, and it does help in automating some stuffs in the background on our CI/CDs), and `berserk doctor` tells you when either one needs it. That replaces **btweak**, which is now retired.
+
+### Kali, Parrot and Debian support is gone
+
+`berserk` only runs on Arch and Arch-based distros from now on. Supporting two package worlds meant doing neither of them well, and you can't be a distro's package manager while pretending that distro might be Debian. `v0.2.7` is the last release that runs on the others.
+
+---
+
+## Falconia
+
+Version 0.3.0 is the biggest installer update in a while.
+
+**New:**
+
+- **Pick your kernel.** The Berserk Kernel is the recommended choice and comes with stock `linux` as a fallback. Pick any other, and that's the only one you get
+- **It recommends a desktop** for your machine, going by RAM, CPU, graphics and whether it's a VM. It's a suggestion, never a restriction
+- **Hyper-V** guests are detected and set up
+
+**Fixed:**
+
+- **systemd-boot never got kernel updates.** You'd update the kernel and keep booting the old one. GRUB wasn't affected
+- With two kernels installed, the fallback could end up with a boot image made for the wrong one
+- **KDE, older NVIDIA cards and Broadcom Wi-Fi** made the installer ask for packages that no longer exist, so the install failed
+
+**Removed from the defaults:** `firewalld`, `pamac`, VS Code and ModemManager.
+
+Read that first one again: **there's no firewall running by default.** It gets in the way of listeners and reverse shells, which is half of what this distro is for. If you want one, `firewalld` is an optional extra in the installer.
+
+---
+
+## The Berserk Kernel
+
+Now the story of the kernel.
+
+The kernel is on **7.4** now, and it comes with an apology.
+
+The first 7.4 build was accidentally tuned for the machine that compiled it. On any CPU without AVX-512, it died half a second into boot and just sat there at "Loading initial ramdisk". **7.4.0.1-2 fixes it.**
+
+It also shouldn't happen again (shouldn't and yeah I've learned my lesson so): every kernel now has to boot in a VM before it gets signed and published.
+
+One more change to know about: **AppArmor is now enabled in the kernel**. If a tool gets blocked by a profile, tell me. By rule number one, that's a bug. Yeah I know, security for a security distro, but some tools go berserk sometimes.
+
+---
+
+## Under the Hood
+
+- **A new main mirror.** Packages now come from `packages.berserkarch.org`, on Cloudflare, with GitLab and GitHub as fallbacks. Old package versions stay up for a couple of days after a release, so an update landing in the middle of your install doesn't break it
+- **Fewer packages.** The zsh, tmux, Neovim and Firefox defaults were spread over separate packages, some of them shipping the same files. They're now one, `berserk-user-config`, and the theming shared by i3, Hyprland and dwm has its own. polybar is gone, and rofi is only there for dwm
+- **The wiki** has updated install, requirements and VM guides, and old `wiki.berserkarch.org` links now take you to the right page
+
+If you want every last detail, it's all in the [changelog](/wiki/changelog).
+
+---
+
+## The One-Time Reinstall
+
+Yeah, I know. The whole point of OTA is _not_ reinstalling, and here I am asking you to reinstall.
+
+Older installs were built the old way: full copies of our configs in your home, files moved into place by install scripts, dwm compiled on the spot. Converting that would mean guessing what every system looks like today, with every edit anyone ever made, and then changing files in your home. That's the line I said I wouldn't cross, and I wanted my holidays.
+
+So there's one clean starting point instead, and everything from here on builds on it.
+
+**If you don't reinstall**, nothing stops working today, and you'll keep getting packages from the same repos. But config and desktop changes won't reach you properly, and older installs aren't supported anymore. If it's a throwaway VM, just use the new ISO for the next one. If it's a machine you care about, pick a quiet afternoon.
+
+### Before you wipe anything
+
+1. **Back up your data** to another disk or machine: projects, notes, engagement files, browser profiles, `~/.ssh`, `~/.gnupg`, VPN configs, and whatever you keep outside your home, like `/opt`, VMs or Docker volumes.
+
+2. **Save a list of what you installed.** Use it as a reminder, not as something to feed straight back in, because it also holds the old desktop's packages:
+
+   ```bash
+   pacman -Qqen > packages.txt       # from the repos
+   pacman -Qqem > packages-aur.txt   # from the AUR
+   ```
+
+3. **Don't copy your old dotfiles back whole.** This is the one that will bite people. Your old `~/.zshrc` is a full copy of our old defaults. Blindly copy or put it back in your home, and you replace the stub file that loads the default configs, rendering the OTA completely useless. Copy over only **the lines you added or changed**.
+
+4. **Open the backup and check it** before you touch the disk.
+
+Then [grab the ISO](/download) and follow the [install guide](/wiki/installation/install). Your security tools are one `berserk install --profile <name>` away.
+
+---
+
+## What's Next
+
+With OTA in place, "next" means something different. Whatever comes out of this list, you'll get it as an update. No dates, because we've all seen how well I predict those.
+
+### A testing channel
+
+On BerserkArch, pushing to the repos _is_ the release, for everyone at once. The kernel showed what that can cost. So there's going to be a `berserkarch-testing` repo, where changes sit and get tested before they move to the stable repos. It'll be opt-in, for those of you who like living dangerously.
+
+I also want falconia's installs tested automatically and on a schedule, so when Arch drops or renames a package, I find out before you do. So I'm working on that too.
+
+### Performance, with numbers
+
+I want BerserkArch to stay usable when a scan, a fuzzer and a few containers are all fighting over resources in the same VM. That starts with a benchmark, so I can measure idle RAM, boot time and how the desktop holds up under load. Then comes tuning for VMs and for heavy scanning, and only what beats the baseline stays. Until then, I'm not making any speed claims.
+
+There'll also be a check that tells you what's slowing your VM down, like the wrong disk, network or graphics settings.
+
+### Hack mode
+
+Berserker will get a mode you switch on when the work gets heavy, and it drops the eye candy to give those resources back to your tools. KDE and GNOME don't run Berserker, so they'll get their own way of being lighter in VMs.
+
+### Bug reports that don't suck
+
+A `berserk report` command that collects what's needed to debug a problem you're having, strips out usernames, IPs and tokens, and **shows you all of it** before you sent it to us (kind of a way to submit reports right from the terminal). No telemetry, nothing sent in the background. Ever.
+
+---
+
+## Final Thoughts
+
+There goes the two days of my life I promised to myself. I hope it was worth it. Well I can't say I didn't enjoyed that.
+
+So by now, a lot changed at once, so something will break somewhere. The difference is that now, when I fix it, the fix actually reaches you just by an update not a re-install or manual fixing on your part. So come and tell me on [Discord](https://discord.gg/EmY4x2WHf8), whether you're stuck halfway through an install or a default is driving you crazy.
+
+One last reinstall. Then we just keep moving.
+
+And as always: try it, break it, make it yours.
+
+---
+
+## Links
+
+- [Download BerserkArch](/download)
+- [Install guide](/wiki/installation/install)
+- [berserk on the wiki](/wiki/tools-and-profiles/berserk)
+- [Berserker on the wiki](/wiki/desktop/berserker)
+- [Changelog](/wiki/changelog)
+- [Discord](https://discord.gg/EmY4x2WHf8)
