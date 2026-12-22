@@ -5,7 +5,7 @@ description: "berserk, Berserk Arch's offensive security tool manager: install, 
 
 `berserk` is the tool manager that ships pre-installed on every Berserk Arch system. It installs, updates and removes offensive security tools from their original sources, so you always get the latest version: PyPI (through `pipx`), Go modules, crates.io, RubyGems, npm, GitHub releases, git repositories and the system package manager. It also runs a catalog of Docker containers for GUI tools and isolated environments.
 
-It isn't a replacement for `pacman`: system packages stay with pacman, and berserk handles the security tools that are better installed straight from upstream.
+It works on top of `pacman` rather than replacing it. Security tools that are better installed straight from upstream come from berserk's catalog, anything else comes from pacman's repos or the AUR, and `berserk update` updates all of it.
 
 On Berserk Arch, `berserk` is ready to use out of the box.
 
@@ -56,17 +56,29 @@ Not sure what you're getting? Add `--dry-run` to see what would be installed wit
 berserk install --profile ad-attacks --dry-run
 ```
 
+### Tools that aren't in the catalog
+
+`berserk install <name>` looks in the catalog first, then in pacman's repos, then in the AUR. AUR packages are uploaded by users and nobody reviews them, so berserk shows who maintains the package and always asks first, even with `--yes`. `paru` then shows you the build script and builds it as your user, never as root. Use `--no-aur` to leave the AUR out.
+
 ## Updating and removing
 
 ```bash
-berserk update                         # update everything, every backend at once
+berserk update                         # full update: news, pacman, AUR, then your tools
+berserk update --tools                 # only the tools berserk installed
 berserk update nuclei                  # one tool
 berserk update --profile ad-attacks    # a profile
 berserk update --backend cargo         # only one backend: pipx, cargo, gem, npm, go or git
 berserk update --dry-run               # preview
 ```
 
-A plain `berserk update` runs every backend's updater in parallel:
+A plain `berserk update` updates the whole system, in this order:
+
+1. It shows Arch Linux and Berserk Arch news since the last update, and lets you stop there.
+2. It runs `sudo pacman -Syu`. If that fails or you cancel it, the update stops.
+3. It lists AUR updates and asks before building them with `paru`, even with `--yes`. `--no-aur` skips this step.
+4. It updates the tools berserk installed.
+
+`berserk update --tools` runs only the last step, with every backend's updater in parallel:
 
 | Backend | What runs |
 |---|---|
