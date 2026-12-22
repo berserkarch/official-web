@@ -30,7 +30,7 @@ The other desktop editions (KDE Plasma, GNOME and DWM) keep their own panels and
 - **Tools menu**: region screenshots, Google Lens search, screen recording, OCR (copy text out of the screen), QR code reading, a colour picker and a webcam mirror.
 - **Wallpapers** per monitor, with the colour scheme taken from the wallpaper or from a colour preset.
 - **Night light**, power profiles (with `power-profiles-daemon` installed) and game mode.
-- **Package updates** in the bar, for the repos and the AUR (through `yay` or `paru`), with the list in a popup and an **Update in terminal** button.
+- **Package updates** in the bar, for the repos and the AUR (through `paru` or `yay`), with the list in a popup and an **Update in terminal** button.
 
 ### The tray
 

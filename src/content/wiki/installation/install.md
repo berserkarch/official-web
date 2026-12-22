@@ -60,9 +60,10 @@ Choose the target disk and how it should be set up.
 | ------------------ | -------------------------- | ------------------------------------------------ |
 | **Disk**           | all detected block devices | `←` / `→` to cycle                               |
 | **Scheme**         | `guided` / `manual`        | guided auto-partitions; manual launches `cfdisk` |
-| **Filesystem**     | `ext4` / `btrfs`           | applied to the root partition                    |
+| **Filesystem**     | `ext4` / `btrfs` / `xfs`   | applied to the root partition                    |
 | **Encrypt**        | `yes` / `no`               | full-disk LUKS encryption                        |
 | **Pass / Confirm** | (text input)               | only shown when encrypt is `yes`                 |
+| **Swap**           | `none` / `partition` / `file` / `suspend` | `none` is risky in a VM: programs are killed when memory runs out |
 
 :::caution
 The selected disk will be **completely erased**. Double-check the device path and size before continuing.
@@ -70,9 +71,9 @@ The selected disk will be **completely erased**. Double-check the device path an
 
 **Advanced mode** (`Ctrl+A`) reveals an extra field:
 
-| Field        | Default | Notes                                                |
-| ------------ | ------- | ---------------------------------------------------- |
-| **Swap MiB** | `4096`  | size of the swap partition in MiB; `0` disables swap |
+| Field        | Default | Notes                                                                                          |
+| ------------ | ------- | ---------------------------------------------------------------------------------------------- |
+| **Swap MiB** | `auto`  | size of the swap partition or file. By default it matches your RAM, between 2 and 8 GiB, and never takes more than a tenth of the disk |
 
 **Guided vs manual**
 
@@ -89,7 +90,7 @@ When enabled, the root partition is encrypted with LUKS1 (`cryptsetup --type luk
 
 **Partition mapping** _(manual scheme only)_
 
-If you chose the manual scheme you will land here after `cfdisk` exits. Assign each partition (e.g. `/dev/sda1`) to a mount point (e.g. `/boot`, `/`). At minimum you need `/`.
+If you chose the manual scheme you will land here after `cfdisk` exits. Assign each partition (e.g. `/dev/sda1`) to a mount point (e.g. `/boot`, `/`). At minimum you need `/`. With `systemd-boot`, the EFI partition is mounted at `/boot` and has to be at least 400 MiB, because the kernels live on it.
 :::
 
 ![Partitioning](../../../assets/inscli/ins3.png)
@@ -153,7 +154,8 @@ Set and confirm the root account password. You must set a non-empty root passwor
 
 | Option           | Description                                         |
 | ---------------- | --------------------------------------------------- |
-| `linux`          | Latest stable kernel — recommended for most users   |
+| `berserk-kernel` | Tuned for Berserk Arch (recommended). `linux` is installed next to it as a fallback in the boot menu |
+| `linux`          | Latest stable kernel                                |
 | `linux-lts`      | Long-term support — older but very stable           |
 | `linux-zen`      | Desktop/gaming optimisations, better latency        |
 | `linux-hardened` | Extra security patches — more restrictive behaviour |
@@ -176,6 +178,8 @@ Set and confirm the root account password. You must set a non-empty root passwor
 
 The i3wm, Hyprland and XFCE editions run the [Berserker](/wiki/desktop/berserker) desktop shell (bar, dock, notifications, clipboard history and lock screen). See [Hyprland Keybindings](/wiki/keyboard-shortcuts/hyprland-keybinds/) for its keys on Hyprland.
 
+Falconia marks one edition as recommended for your machine, based on its RAM, CPU cores and graphics, and on whether it's a virtual machine. It's only a suggestion: every edition can be installed anywhere.
+
 Choosing _None_ installs a TTY-only system. You can add a desktop later from the installed system.
 
 ![Desktop Environment](../../../assets/inscli/ins9.png)
@@ -189,7 +193,7 @@ A categorised package picker. Navigate categories with the left panel and packag
 - `Space` — toggle a package
 - `Enter` — confirm and advance
 
-Categories include: Browsers & Internet, Development Tools, Multimedia, System Utilities, Gaming, and more. Packages marked `(AUR)` are installed via an AUR helper.
+Categories include: Browsers & Internet, Development Tools, Multimedia, System Utilities, Gaming, and more.
 
 ![Extra packages](../../../assets/inscli/ins10.png)
 
@@ -244,3 +248,19 @@ reboot
 ```
 
 Your configured display manager (or a TTY login if you chose _None_) will greet you on first boot.
+
+A few defaults to know about:
+
+- **No firewall** is enabled, so listeners and reverse shells work right away. Install and enable one, such as `ufw`, if you want it.
+- **Docker** starts the first time something uses it, not at boot.
+- **Bluetooth** is off in virtual machines.
+
+## Keeping it up to date
+
+You install Berserk Arch once. New versions of its desktops, configs and defaults arrive as normal updates:
+
+```sh
+berserk update
+```
+
+This shows the latest news, runs `sudo pacman -Syu`, asks about AUR updates, then updates the tools berserk installed. A plain `sudo pacman -Syu` brings the same system updates. Config files you've edited yourself are never overwritten.

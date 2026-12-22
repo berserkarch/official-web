@@ -80,22 +80,23 @@ Package Manager for Security Tools, always from original sources, always latest.
   berserk [command]
 
 <span class="text-on-surface">Available Commands:</span>
-  <span class="text-on-surface">doctor</span>      Verify all installer backends are available
+  <span class="text-on-surface">doctor</span>      Verify installer backends, pacman's lock and the signing key
+  <span class="text-on-surface">fix</span>         Repair common pacman problems (stale database lock, signing keys)
   <span class="text-on-surface">install</span>     Install one or more tools
-  <span class="text-on-surface">list</span>        List tools, profiles, categories, or Docker container groups
+  <span class="text-on-surface">list</span>        List tools, profiles, categories, or Docker containers
   <span class="text-on-surface">remove</span>      Remove one or more installed tools
   <span class="text-on-surface">run</span>         Run a Docker container from the catalog
   <span class="text-on-surface">search</span>      Search the catalog for tools you can install
-  <span class="text-on-surface">self-update</span> Update berserk itself to the latest release
+  <span class="text-on-surface">self-update</span> Update berserk itself (through pacman when a package owns it)
   <span class="text-on-surface">sync</span>        Sync tools catalog (clone if absent, pull if present)
-  <span class="text-on-surface">update</span>      Update tools to latest versions
+  <span class="text-on-surface">update</span>      Update the whole system and your tools
 
 <span class="text-on-surface">Flags:</span>
       --config string   config directory holding config.yaml and tool catalog yaml files
       --docker-clean    stop all containers, remove all images, prune
   -h, --help            help for berserk
   -v, --version         version for berserk
-  -y, --yes             assume yes to system pkg mgr prompts (pacman --noconfirm / apt -y)
+  -y, --yes             assume yes to pacman prompts (--noconfirm)
 
 Use "berserk [command] --help" for more information about a command.
 <span class="text-primary">guts@berserkarch</span> ~ $ <span class="animate-pulse text-on-surface">_</span></code></pre>

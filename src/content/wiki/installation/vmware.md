@@ -3,7 +3,7 @@ title: Install on VMware as a Guest OS
 description: "Create a VMware virtual machine and install Berserk Arch as a guest OS."
 ---
 
-This guide provides step-by-step instructions for installing Berserk Arch Linux as a guest operating system in VMware Player using the Calamares graphical installer, optimized for penetration testing and security research.
+This guide provides step-by-step instructions for installing Berserk Arch Linux as a guest operating system in VMware Player using falconia, the terminal installer, optimized for penetration testing and security research.
 
 You can use whatever you like or have access to either:
 
@@ -18,7 +18,7 @@ the process of creating the VM is more or less same.
 
 ### Host System Requirements
 
-- **VirtualBox Version**: 7.0+ (latest recommended)
+- **VMware Player or Workstation**: a current version
 - **Host RAM**: 8GB minimum (16GB+ recommended)
 - **Available Storage**: 60GB+ free space
 - **CPU**: Intel VT-x or AMD-V virtualization support
@@ -26,8 +26,7 @@ the process of creating the VM is more or less same.
 
 ### Download Requirements
 
-- Berserk Arch ISO file (with Calamares installer)
-- VirtualBox Extension Pack (for enhanced features)
+- Berserk Arch ISO file
 
 ---
 
@@ -126,28 +125,12 @@ Click on close and the VM will be started, manually start the VM.
 
 ### Step 2: Live Environment
 
-The system will boot into _XFCE DE_, for the password use `liveuser:liveuser`
+The live system boots to a terminal and logs you in as `liveuser`. There's no desktop on the ISO: you pick one in the installer.
 
-#### Pre-Installation Checks
+Start the installer with:
 
-1. **Display Resolution**
-   For setting up the correct display resolution,
-   - Right click on the desktop
-   - choose Settings > Display
+```sh
+sudo falconia
+```
 
-![Display settings](../../../assets/install/resolution.png)
-
-2. **Set the resolution**
-   - Now choose the correct resolution
-   - Click on Apply
-   - Then click `keep the configuration`
-
-![display resolution](../../../assets/install/setres.png)
-
-### Installation
-
-Now everything is out-of-way, we can move straight to installation.
-
-![desktop](../../../assets/install/bootdesc.png)
-
-Here's the [installation guide](/wiki/installation/install/), move on and install the system.
+The [installation guide](/wiki/installation/install/) explains every screen. In a VM, falconia installs the guest tools for you and recommends a desktop that suits the VM's memory and graphics.
