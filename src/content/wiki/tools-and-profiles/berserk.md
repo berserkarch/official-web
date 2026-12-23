@@ -108,6 +108,23 @@ berserk self-update
 
 On Berserk Arch, berserk is a pacman package, so this offers to run a full system update (`sudo pacman -Syu`) and asks first. If you installed it with `make install` or `go install`, it downloads the latest release instead.
 
+## The testing repo
+
+New versions of Berserk Arch's own packages can go through an opt-in repo, `berserkarch-testing`, before they reach the stable repos. It's off by default.
+
+:::caution
+Packages in it can break your system. Turn it on only on a machine or VM you can afford to repair.
+:::
+
+```bash
+berserk testing            # is it on or off?
+berserk testing enable     # turn it on
+sudo pacman -Syu           # then update to get its packages
+berserk testing disable    # turn it off
+```
+
+After you turn it off, packages you got from it stay installed until the stable repos catch up. To go back to the stable versions right away, run `sudo pacman -Syuu`. It downgrades every package that's newer than its repo's version, not only the ones from testing, so read the list before you confirm.
+
 ## Searching and browsing
 
 `berserk search` ranks matches across tool names, aliases, categories and descriptions, and also searches the Docker containers by name.
