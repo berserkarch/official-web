@@ -30,13 +30,27 @@ Two presets ship with the shell:
 - **Berserker Default**: a solid bar and dock at the bottom, a 24-hour clock, square screen corners and the Tokyo Night colours.
 - **Liquid Glass**.
 
-The first time you start Berserker, Berserker Default is copied into your settings, and from then on those settings are yours. That's why a change to a preset's defaults only reaches new users, or you once you apply the preset again in Settings.
+You start on Berserker Default. The shipped presets themselves never change under your hands: the first time you change a setting they hold, Berserker creates a preset of your own, such as "Berserker Default (Custom)", and saves every later change into it. Go back to a shipped preset whenever you like; yours stays in the list.
+
+While you're on a shipped preset and haven't changed anything, you get its updates. Your own presets stay the way you made them.
+
+Wallpaper folders and scaling aren't part of a preset.
 
 Apply or list presets from a terminal too:
 
 ```sh
 berserker preset -l              # list them
 berserker preset "Liquid Glass"  # apply one
+```
+
+## Hack mode
+
+Hack mode makes the shell lighter, so more of the machine is left for your tools. It turns off the shell's shadows and most of its animations, and the bar's gauges update every 5 seconds instead of 2. On Hyprland it also turns off window animations, blur, shadows and transparency; gaps and rounding stay.
+
+It's on by default in virtual machines and off on hardware. Switch it with its button in the dashboard's quick controls, or from a terminal or a key binding; your choice is remembered:
+
+```sh
+berserker run hackmode
 ```
 
 ## Wallpapers and colours

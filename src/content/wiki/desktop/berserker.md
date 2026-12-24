@@ -29,7 +29,7 @@ The other desktop editions (KDE Plasma, GNOME and DWM) keep their own panels and
 - **Workspace overview** with window previews.
 - **Tools menu**: region screenshots, Google Lens search, screen recording, OCR (copy text out of the screen), QR code reading, a colour picker and a webcam mirror.
 - **Wallpapers** per monitor, with the colour scheme taken from the wallpaper or from a colour preset.
-- **Night light**, power profiles (with `power-profiles-daemon` installed) and game mode.
+- **Night light**, power profiles (with `power-profiles-daemon` installed) and [hack mode](/wiki/desktop/berserker-settings#hack-mode), a lighter shell for heavy work.
 - **Package updates** in the bar, for the repos and the AUR (through `paru` or `yay`), with the list in a popup and an **Update in terminal** button.
 
 ### The tray
@@ -92,7 +92,7 @@ Berserker updates with the rest of the system:
 sudo pacman -Syu
 ```
 
-Upgrades change the shell's code and presets, never your settings.
+Upgrades never change settings you've made. If you're on a shipped preset and changed nothing, you also get that preset's updates.
 
 ## Troubleshooting
 
