@@ -3,7 +3,17 @@ title: "BerserkArch Reloaded"
 description: "A new desktop shell, a new kernel, a leaner distro, a Discord, and a few things thrown overboard. Everything that changed since BerserkArch went stable, and what comes next."
 pubDate: 2026-12-20
 author: "Gaurav Raj (@thehackersbrain)"
-tags: ["berserkarch", "berserker", "quickshell", "kernel", "falconia", "berserk", "linux", "archlinux"]
+tags:
+  [
+    "berserkarch",
+    "berserker",
+    "quickshell",
+    "kernel",
+    "falconia",
+    "berserk",
+    "linux",
+    "archlinux",
+  ]
 draft: false
 ---
 
@@ -12,6 +22,8 @@ So, remember the last post?
 "Maintenance mode." "No major rewrites on the horizon." "Seven profiles is enough."
 
 Yeah. About that.
+
+So in our BerserkArch saga, it's like the 2nd eclipse.
 
 It's been about seven months since BerserkArch went stable, and a lot has happened. Some things were added, some got rewritten, and some got thrown out entirely. Enough that it stopped feeling like an update and started feeling like a new version of the distro.
 
@@ -277,7 +289,7 @@ Here's why it's so hard:
 - **Every system has drifted differently.** A rolling distro has no "version 2 to version 3" to step through. Someone who installed in May and someone who installed last week are on different starting points, with different edits on top. An update has to land cleanly on all of them.
 - **Some changes aren't files at all.** Moving Hyprland from waybar, dunst and cliphist to Berserker meant swapping out whole components: different packages, different autostarts, different services. pacman can add a dependency. It can't decide that something you had should quietly stop running. Hyprland only pulled that off because its config was already set up to follow the shared defaults. Doing it safely for every edition is another matter.
 - **Six editions, all wired differently.** i3, Hyprland, XFCE, KDE, GNOME and dwm each keep their configs their own way. Whatever OTA does has to work for every one of them.
-- **And it can't break anything.** On BerserkArch, pushing to the repos *is* the release. A bad update doesn't hit one machine, it hits everyone at the same time.
+- **And it can't break anything.** On BerserkArch, pushing to the repos _is_ the release. A bad update doesn't hit one machine, it hits everyone at the same time.
 
 That's why almost every distro leaves this to you: read the release notes, diff your configs by hand, or just reinstall.
 
