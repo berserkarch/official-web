@@ -1,0 +1,184 @@
+---
+title: "Hack Mode, and Some Actual Numbers"
+description: "Berserker has a hack mode and uses a lot less CPU, there's a testing channel, and BerserkArch finally has benchmarks, including a comparison with Kali that we don't win everywhere."
+pubDate: 2026-12-26
+author: "Gaurav Raj (@thehackersbrain)"
+tags:
+  [
+    "berserkarch",
+    "berserker",
+    "performance",
+    "benchmarks",
+    "falconia",
+    "berserk",
+    "linux",
+    "archlinux",
+  ]
+draft: false
+---
+
+In [the last post](/blog/ota-is-here), I said I wasn't making any speed claims until I had a benchmark. And that cost me my christmas. So life outside of screens is on a bit of a hold.
+
+Well, now I have some parts of the benchmark. So let's make some claims.
+
+Why now? Well, I've had enough, I'm taking a break till new year, so yeah, I had to wrap up (I'm available on Discord though).
+
+That was four days ago, and most of the "What's Next" list from that post is already out: hack mode, the testing channel, automated install tests, and the first round of performance work. And if you're on the new ISO, you don't have to reinstall anything for it. That was the whole point.
+
+```bash
+berserk update
+```
+
+---
+
+## TL;DR
+
+- **Hack mode** is here: a lighter Berserker for when the work gets heavy, on by default in VMs
+- **Berserker uses a lot less CPU**, with hack mode on or off
+- **The workspace overview is gone**, and there's a [privacy reason you should know about](#the-workspace-overview-is-gone)
+- **We have benchmarks now**, including one against Kali. We win some, we lose some
+- **There's a testing channel**, if you like living dangerously
+- **Falconia gets tested every week** by installing all six editions in VMs
+- **Still not done**: `berserk report`, and one disk problem I couldn't fix
+
+---
+
+## Hack Mode
+
+Most VMs don't have 3D acceleration. So every shadow, every blur and every smooth little animation gets drawn by your CPU, the same CPU your scan is trying to use.
+
+Hack mode drops that. It turns off the shell's shadows and most of its animations, and the gauges in the bar update less often. On Hyprland, it also turns off the window animations, blur and transparency. Everything still works the same, it just stops showing off.
+
+How much does it matter? I opened and closed the launcher 40 times in an i3 VM without 3D:
+
+- **Hack mode off:** 53.4 seconds of CPU time
+- **Hack mode on:** 4.6 seconds
+
+Yeah. For a launcher.
+
+It's **on by default in VMs** and off on real hardware. To switch it, use the button in the dashboard, or:
+
+```bash
+berserker run hackmode
+```
+
+Your choice is remembered, and you can bind that command to a key. There's more in the [wiki](/wiki/desktop/berserker-settings#hack-mode).
+
+I've tested it on i3 and XFCE.
+
+---
+
+## A Lighter Berserker
+
+Hack mode shouldn't be an excuse for the normal mode to be heavy, so that got fixed too.
+
+**It was busy doing nothing.** On i3 in a VM without 3D, Berserker used about 83% of a CPU core while idle. Because of the little gauges in the bar, and a cursor blinking in a launcher you couldn't even see. Every tiny step redrew the shadow of the whole panel. That's down to about 7%.
+
+**Then I went after the shadows.** The whole screen was being blurred again on every change. Now each part of the shell has one light shadow of its own. In our shell benchmark, that and a few smaller fixes cut CPU use by about 55% with hack mode off. The buttons in the bar look a bit flatter now. I can live with that.
+
+Why I'm telling all this: because yeah, that's the AI slop, that's the behind the scenes things you miss if you don't check what your LLM shipped. (yeah I use LLM too, it's a tool no-one can escape now, neither can I, I can't handle all things by myself).
+
+### Your changes are safe now
+
+Change something on one of our presets, and Berserker puts it in a preset of your own, like "Berserker Default (Custom)". Switching presets no longer eats your changes, and ours are always there to go back to. And if you never changed anything, you get our updates to them.
+
+### The workspace overview is gone
+
+I removed the overview, the one I was showing off in [Reloaded](/blog/berserkarch-reloaded). The window managers already cover it, and it was expensive.
+
+But there's a part you should know about. On X11 (i3 and XFCE), the overview's previews were screenshots of your workspaces. In the public versions, those went to `/tmp`, which is normally kept in RAM and cleared when you reboot.
+
+Then I asked my LLM to optimize it, and it "optimized" it by moving them to `~/.cache/berserker`, so they'd survive a reboot. **So once you had opened the overview, every workspace switch saved a screenshot of your workspace to your disk.** On a machine used for security work, that's not something that should be lying around.
+
+I caught it within a day, and that build never went public. But screenshots in `/tmp` weren't great either, so the whole feature is gone in Berserker 0.5.1, and it deletes anything left in `~/.cache/berserker` when it starts. So update, then reboot to clear `/tmp`.
+
+I apologize for it, and I'm really sorry (that's what happens when you don't check what your LLM shipped). But I hope you understand why it had to go, and please cut me some slack. I mean, it's a problem if you let your data go somewhere and don't use proper sanitization or encryption on the things you use for an engagement (a bit cheeky of me for that remark 😅). Though yeah, I'm really sorry for that.
+
+---
+
+## BerserkArch vs Kali
+
+Now the fun part.
+
+Same laptop (Ryzen 5 5625U), same VM setup with 4 cores and 8 GB of RAM, no 3D, both on XFCE, three runs each. These are the medians:
+
+|                                    | Kali        | BerserkArch |
+| ---------------------------------- | ----------- | ----------- |
+| Opening a window                   | 52 ms       | **44 ms**   |
+| Opening a window, CPU fully loaded | 121 ms      | **56 ms**   |
+| nmap, 16 hosts, all ports          | 17.0 s      | **16.2 s**  |
+| Idle RAM                           | **939 MiB** | 958 MiB     |
+| Compressing with `xz`, all cores   | **62.9 s**  | 66.9 s      |
+
+Boot time, idle CPU, disk speed and hashing were too close to call.
+
+The one I care about is the second row. When something is eating all your cores, the desktop still responds, in less than half the time. That's what I was after.
+
+And the ones we lost: Kali uses a bit less RAM, runs fewer processes at idle, and it's about 6% faster at `xz`. I don't know why yet. It could be our kernel, so that's what I'm looking at next.
+
+Before anyone brings out the pitchforks: this is one laptop, one VM setup and one desktop. It's not a verdict on Kali, which is a great distro (and the one I've used for more than half a decade, that's why it's also our baseline for comparison). It's there so I know where we stand, and where we don't.
+
+---
+
+## The One I Couldn't Fix
+
+If something writes a lot of data to disk inside a VM, the desktop suffers.
+
+Part of that is better now. There's a new package, `berserk-tuning`, that limits how much unwritten data can pile up in a VM. During heavy writes, a typical window now opens in about half a second instead of four. You already have it if you're up to date.
+
+But every now and then, a window still freezes, and in the worst case it took around **50 seconds**. Kali does the same thing.
+
+I spent the 25th trying to get rid of it. There's a setting that stops the freezes completely, but it makes unpacking a big archive about 20 times slower. That's a terrible trade for a distro where you're always unpacking something. So the defaults stay as they are, and I'm telling you about it instead.
+
+I also looked at cachy os, how it handles these, but unfortunately, cachy is more optimized for hardwares than for VMs (or maybe I'm wrong but that's what I think).
+
+---
+
+## The Testing Channel
+
+On BerserkArch, pushing to the repos _is_ the release. After the kernel that didn't boot, I wanted something in between.
+
+So there's `berserkarch-testing` now. It's off by default, and one command turns it on:
+
+```bash
+berserk testing enable
+sudo pacman -Syu
+```
+
+`berserk testing disable` turns it off again. **Only use it on a machine or a VM you can afford to break**, because that's literally what it's for. The [wiki](/wiki/tools-and-profiles/berserk#the-testing-repo) has the details, including how to go back to the stable versions.
+
+### Falconia tests itself
+
+Every day, a check makes sure that the packages falconia installs still exist and don't conflict. And every Saturday, all six editions get installed in VMs and booted, and I get a message on Discord if one fails.
+
+So when Arch renames something again, I should hear about it before you do.
+
+---
+
+## What's Next
+
+Still no dates.
+
+- **`berserk report`**: I promised this one last time, and it's not done. The plan hasn't changed: it collects what's needed to debug a problem, strips out the private stuff, and shows you all of it before anything gets sent
+- **A VM check** that tells you what's slowing your VM down, like the wrong disk or graphics settings
+- **The kernel**: finding out where that `xz` time goes
+
+---
+
+## Final Thoughts
+
+Four days ago, a post like this would have ended with "now go reinstall". This one ends with `berserk update`.
+
+If something broke, or if hack mode made your VM usable again, come and tell me on [Discord](https://discord.gg/EmY4x2WHf8).
+
+And as always: try it, break it, make it yours.
+
+---
+
+## Links
+
+- [Download BerserkArch](/download)
+- [Hack mode on the wiki](/wiki/desktop/berserker-settings#hack-mode)
+- [The testing repo](/wiki/tools-and-profiles/berserk#the-testing-repo)
+- [Changelog](/wiki/changelog)
+- [Discord](https://discord.gg/EmY4x2WHf8)
