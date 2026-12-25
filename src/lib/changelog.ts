@@ -22,6 +22,7 @@ const SOURCES: Record<string, string> = {
   "berserk-vm-xfce": "VM image",
   "berserkarch-wiki": "Wiki",
   "official-web": "Website",
+  berserker: "Berserker",
 };
 
 /** Section heading (emoji stripped) → kind */

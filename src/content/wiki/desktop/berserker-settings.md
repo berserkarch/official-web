@@ -45,7 +45,7 @@ berserker preset "Liquid Glass"  # apply one
 
 ## Hack mode
 
-Hack mode makes the shell lighter, so more of the machine is left for your tools. It turns off the shell's shadows and most of its animations, and the bar's gauges update every 5 seconds instead of 2. On Hyprland it also turns off window animations, blur, shadows and transparency; gaps and rounding stay.
+Hack mode makes the shell lighter, so more of the machine is left for your tools. It turns off the shell's shadows and most of its animations, and the bar's gauges update every 5 seconds instead of 2. The dashboard is unloaded once it has been closed for 2 minutes, so the next time it takes a moment longer to open. On Hyprland it also turns off window animations, blur, shadows and transparency; gaps and rounding stay.
 
 It's on by default in virtual machines and off on hardware. Switch it with its button in the dashboard's quick controls, or from a terminal or a key binding; your choice is remembered:
 
