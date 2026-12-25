@@ -85,7 +85,7 @@ Everything is per user, in the standard XDG folders:
 | `~/.local/share/berserker/` | Data such as clipboard history |
 | `~/.local/share/berserker-notes/` | Notes |
 | `~/.local/state/berserker/` | Session state, such as the current wallpaper |
-| `~/.cache/berserker/` | Generated colours and window previews |
+| `~/.cache/berserker/` | Generated colours |
 | `~/Pictures/screenshot/` | Screenshots |
 
 ## The `berserker` command
@@ -93,7 +93,7 @@ Everything is per user, in the standard XDG folders:
 | Command | Does |
 |---------|------|
 | `berserker` | Start the shell (once per session) |
-| `berserker run <part>` | Open a part of the shell: `launcher`, `dashboard`, `tools`, `screenshot`, `lens`, `clipboard`, `emoji`, `wallpapers`, `tmux`, `notes`, `overview`, `powermenu`, `config`, … |
+| `berserker run <part>` | Open a part of the shell: `launcher`, `dashboard`, `tools`, `screenshot`, `lens`, `clipboard`, `emoji`, `wallpapers`, `tmux`, `notes`, `powermenu`, `config`, … |
 | `berserker toggle bar` | Show or hide the bar |
 | `berserker lock` | Lock the screen |
 | `berserker reload` / `berserker quit` | Restart / stop the shell |
@@ -160,8 +160,6 @@ The features are the same everywhere; the tools behind them differ. XFCE works l
 | Lock screen | `i3lock-color` | Berserker's own | XFCE's (`xflock4`) |
 | Idle, screen off, sleep | Berserker | Berserker | XFCE's power manager and screensaver |
 | Window look (gaps, borders, rounding, blur) | the i3 edition's config | **Settings > Compositor** | XFCE's window manager settings |
-
-On i3, the workspace overview shows a snapshot of each window from the last time it was on screen; windows you haven't looked at yet show their app icon.
 
 :::note
 Google Lens search uploads the screen region you pick to uguu.se, a temporary file host, so Google can fetch it. Don't use it on anything private.

@@ -23,7 +23,6 @@ Change any of these in Berserker's **Settings > Binds**.
 | `Super + ,` | Wallpapers |
 | `Super + T` | tmux sessions |
 | `Super + N` | Notes |
-| `Super + Tab` | Workspace overview |
 | `Super + L` | Lock screen |
 | `Super + Backspace` | Power menu |
 | `Super + Shift + C` | Settings |
@@ -42,8 +41,8 @@ A key your window manager's config already binds always wins, and Berserker leav
 
 | Edition | Keys the edition keeps | Reach these from the bar or dashboard instead |
 |---------|------------------------|-----------------------------------------------|
-| i3 | `Super + Tab`, `Super + L`, `Super + Shift + C` | Overview, lock screen, settings |
-| Hyprland | `Super + Tab`, `Super + L`, `Super + S`, `Super + Shift + S`, media keys | Overview, lock screen, tools, region screenshot |
+| i3 | `Super + L`, `Super + Shift + C` | Lock screen, settings |
+| Hyprland | `Super + L`, `Super + S`, `Super + Shift + S`, media keys | Lock screen, tools, region screenshot |
 | XFCE | brightness keys | Nothing: Berserker gets every key in the table above |
 
 On XFCE, the brightness keys stay with XFCE's power manager, Berserker locks the screen through `xflock4`, and its shortcuts appear in XFCE's own **Application Shortcuts** list. On i3, `Super + Shift + X` locks the screen through Berserker. On Hyprland, the edition binds the volume, brightness and media keys itself, and volume changes still show Berserker's popup.

@@ -26,7 +26,6 @@ The other desktop editions (KDE Plasma, GNOME and DWM) keep their own panels and
 - **Notifications**, with a history you can scroll back through.
 - **On-screen popups** for volume and brightness, and media controls.
 - **Lock screen and idle handling**: dims, locks, turns the screen off and suspends when you're away, and locks before suspending or when you close the lid. **Caffeine** pauses all of it.
-- **Workspace overview** with window previews.
 - **Tools menu**: region screenshots, Google Lens search, screen recording, OCR (copy text out of the screen), QR code reading, a colour picker and a webcam mirror.
 - **Wallpapers** per monitor, with the colour scheme taken from the wallpaper or from a colour preset.
 - **Night light**, power profiles (with `power-profiles-daemon` installed) and [hack mode](/wiki/desktop/berserker-settings#hack-mode), a lighter shell for heavy work.
