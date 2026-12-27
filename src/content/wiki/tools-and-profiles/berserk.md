@@ -16,7 +16,7 @@ berserk doctor    # check the installer backends and set up PATH
 berserk sync      # fetch the latest tool catalog
 ```
 
-- **`berserk doctor`** checks that every backend is installed (`pipx`, `go`, `cargo`, `gem`, `npm`, `git`), installs the helpers berserk needs (such as `cargo-install-update`), creates `/opt/berserk` for tools cloned from git, and adds the directories berserk installs into to your `PATH` in your shell's startup file (`.bashrc`, `.zshrc` or fish's `config.fish`). Open a new terminal afterwards.
+- **`berserk doctor`** checks that every backend is installed (`pipx`, `go`, `cargo`, `gem`, `npm`, `git`), installs `cargo-update` if it's missing, creates `/opt/berserk` for tools cloned from git, and adds the directories berserk installs into to your `PATH` in your shell's startup file (`.bashrc`, `.zshrc` or fish's `config.fish`). Open a new terminal afterwards.
 - **`berserk sync`** clones the curated catalog from [github.com/berserkarch/berserk-repo](https://github.com/berserkarch/berserk-repo) into `/usr/share/berserk`, or pulls the latest changes if it's already there.
 
 Then explore what's available:
@@ -30,7 +30,7 @@ berserk search bloodhound
 ```
 
 :::note
-Some installs need root (system packages, writing to `/usr/local/bin`, `berserk sync`). berserk asks for your `sudo` password once, before a batch of installs or updates starts, so a prompt never gets lost in the middle of the output.
+Some installs need root (system packages, writing to `/usr/local/bin`, `berserk sync`). berserk asks for your `sudo` password once, before a batch of installs or updates starts, and keeps it until it's done, so a prompt never gets lost in the middle of the output.
 :::
 
 ## Installing tools
@@ -56,6 +56,17 @@ Not sure what you're getting? Add `--dry-run` to see what would be installed wit
 berserk install --profile ad-attacks --dry-run
 ```
 
+### Compiling the newest code
+
+Most compiled tools come from upstream's latest release. To get code that's newer than that, add `--source`, and berserk compiles upstream's newest commit instead:
+
+```bash
+berserk install --source ffuf
+berserk install ffuf                   # back to the release
+```
+
+It works for tools whose catalog entry says how to compile them; `berserk search info <tool>` shows whether it does. berserk remembers your choice, and updates compile the tool again when there's a new commit.
+
 ### Tools that aren't in the catalog
 
 `berserk install <name>` looks in the catalog first, then in pacman's repos, then in the AUR. AUR packages are uploaded by users and nobody reviews them, so berserk shows who maintains the package and always asks first, even with `--yes`. `paru` then shows you the build script and builds it as your user, never as root. Use `--no-aur` to leave the AUR out.
@@ -64,10 +75,10 @@ berserk install --profile ad-attacks --dry-run
 
 ```bash
 berserk update                         # full update: news, pacman, AUR, then your tools
-berserk update --tools                 # only the tools berserk installed
-berserk update nuclei                  # one tool
+berserk update --tools                 # only the catalog and the tools berserk installed
+berserk update nuclei                  # one tool you have installed
 berserk update --profile ad-attacks    # a profile
-berserk update --backend cargo         # only one backend: pipx, cargo, gem, npm, go or git
+berserk update --backend cargo         # only one backend: pipx, cargo, gem, npm, go, git, binary or custom
 berserk update --dry-run               # preview
 ```
 
@@ -76,21 +87,28 @@ A plain `berserk update` updates the whole system, in this order:
 1. It shows Arch Linux and Berserk Arch news since the last update, and lets you stop there.
 2. It runs `sudo pacman -Syu`. If that fails or you cancel it, the update stops.
 3. It lists AUR updates and asks before building them with `paru`, even with `--yes`. `--no-aur` skips this step.
-4. It updates the tools berserk installed.
+4. It updates the tool catalog, as `berserk sync` does.
+5. It updates the tools berserk installed.
 
-`berserk update --tools` runs only the last step, with every backend's updater in parallel:
+If step 2 brings a new version of berserk itself, that one does the last two steps.
 
-| Backend | What runs |
+`berserk update --tools` runs only the last two steps. The backends run side by side, with at most four updates at a time:
+
+| Backend | What's updated |
 |---|---|
-| pipx | `pipx upgrade-all` |
-| cargo | `cargo install-update -a` (`berserk doctor` installs the helper) |
-| gem | `gem update` for each gem berserk installed |
-| go | `go install <package>@latest` for each Go tool berserk installed |
-| git | `git pull --ff-only` in each repository berserk cloned |
-| npm | `sudo npm update -g` |
+| pipx | Everything from PyPI, with `pipx upgrade-all`. Tools from a git repo, when it has new commits |
+| cargo | Everything cargo installed, with `cargo install-update -a` |
+| gem | Each gem berserk installed |
+| npm | Each npm tool berserk installed, in `~/.local` |
+| go | Each Go tool berserk installed, with `go install <package>@latest` |
+| git | Each repository berserk cloned, with `git pull --ff-only` |
+| binary | Tools whose project has a new release |
+| custom | Tools whose project has a new version. If their catalog entry doesn't say where to look, berserk lists them with the command that updates them |
 
-:::caution
-The npm step updates **every** globally installed npm package, not only the ones berserk installed. Use `berserk update --backend <name>` to skip it.
+When the catalog starts to install a tool another way, the next update installs it that way and removes the old copy.
+
+:::note[Coming from berserk 0.5.0]
+The first full update also reinstalls the tools you have once, to record exactly what's installed. npm tools move from `/usr` to `~/.local`.
 :::
 
 Remove tools, or preview a removal:
@@ -198,7 +216,9 @@ categories:
     description: "Firmware analysis and extraction"
 ```
 
-`includes` pulls in every member of the listed profiles. Install your profile like any other:
+`includes` pulls in every member of the listed profiles. Profiles and categories can also list pacman packages, without a tool entry for each: `packages: [smbclient, krb5]`. A package that already has a tool entry can't be in such a list.
+
+Install your profile like any other:
 
 ```bash
 berserk install --profile iot-assessment
@@ -232,10 +252,10 @@ Every tool needs a `name` and an `installer`.
 |---|---|---|
 | `pipx` | PyPI or a Python repo | `repo: author/project` or `package: pypi-name` |
 | `go` | Go modules | `repo` or `package`, e.g. `repo: projectdiscovery/nuclei/v3/cmd/nuclei` |
-| `cargo` | crates.io | `package` (defaults to `name`) |
+| `cargo` | crates.io, or a git repo if you set `repo` | `package` (defaults to `name`) |
 | `gem` | RubyGems | `package` (defaults to `name`) |
-| `npm` | npm | `package` (defaults to `name`) |
-| `binary` | GitHub releases | `repo: owner/repo` and `asset_pattern`, e.g. `linux-amd64` |
+| `npm` | npm, into `~/.local` | `package` (defaults to `name`) |
+| `binary` | The latest GitHub release | `repo: owner/repo` and `asset_pattern`, part of the file's name or, with a `*`, all of it: `frp_*_linux_amd64.tar.gz` |
 | `git` | A git repository, cloned to `/opt/berserk/<name>` | `repo: owner/repo` |
 | `system` | pacman | `arch_package` (defaults to `name`) |
 | `custom` | Your own shell commands | `steps: [cmd1, cmd2, ...]` |
@@ -249,11 +269,56 @@ Every tool needs a `name` and an `installer`.
 | `profiles` | Profiles the tool belongs to (must be declared) |
 | `aliases` | Other names it can be installed by |
 | `depends` | pacman packages to install first: `depends: {arch: [openssl]}` |
-| `python_version` | `pipx` only: the Python version to use |
-| `branch` | `git` only: the branch to clone (defaults to the repo's default) |
+| `bins` | The commands the tool installs. berserk checks that they're there after an install, and for `binary` they're what it takes from the archive |
+| `root` | `root: true` makes the commands in `bins` work with plain `sudo`, through links in `/usr/local/bin` |
+| `source` | A second way to install the tool, by compiling it, for `berserk install --source` (see below) |
+| `repo` | `custom` only: the GitHub project to check for new versions |
+| `remove_steps` | Shell commands that undo a `custom` install |
+| `python_version` | `pipx` only: the Python version to use. pipx downloads it if you don't have it |
+| `branch` | `git`: the branch to clone (defaults to the repo's default). `custom`: follow this branch's commits instead of releases |
 | `entry_scripts` | `git` only: scripts to turn into commands (see below) |
 | `runtime` | `git` only, required with `entry_scripts`: currently `python` |
-| `pip_deps` | `git` only: extra pip packages, on top of the repo's `requirements.txt` |
+| `pip_deps` | `git` and `pipx`: extra pip packages, on top of the ones the tool asks for |
+
+#### Custom steps
+
+All `steps` run in one bash, so variables and `cd` carry over from one to the next. The install stops at the first command that fails, also inside a pipe, and the error says which step it was. Use `|| true` for a command that may fail.
+
+```yaml
+tools:
+  - name: my-internal-tool
+    installer: custom
+    repo: myorg/tool             # update it when this project has a new version
+    steps:
+      - dir=$(mktemp -d)
+      - git clone --depth 1 https://github.com/myorg/tool "$dir"
+      - make -C "$dir"
+      - sudo install -m755 "$dir/tool" /usr/local/bin/tool
+      - rm -rf "$dir"
+    remove_steps:
+      - sudo rm -f /usr/local/bin/tool
+    bins: [tool]
+```
+
+Without `remove_steps`, `berserk remove` can only tell you which files to delete by hand.
+
+#### Release or source
+
+With a `source` block, a tool can come from its release or be compiled from the newest commit:
+
+```yaml
+tools:
+  - name: ffuf
+    installer: binary
+    repo: ffuf/ffuf
+    asset_pattern: "ffuf_*_linux_amd64.tar.gz"
+    bins: [ffuf]
+    source:
+      installer: go
+      package: github.com/ffuf/ffuf/v2@master
+```
+
+The block takes the same fields as an entry with that installer, which can be `go`, `cargo`, `git`, `pipx` or `custom`.
 
 #### Python script repositories
 
@@ -303,12 +368,6 @@ tools:
   - name: systool             # system: pacman
     installer: system
     arch_package: systool
-
-  - name: my-internal-tool    # custom: your own shell steps
-    installer: custom
-    steps:
-      - "git clone https://github.com/myorg/tool /tmp/tool"
-      - "cd /tmp/tool && sudo make install"
 ```
 
 ### Your own containers
@@ -329,7 +388,7 @@ Add a YAML file under `containers/` in the catalog folder. Each file is a plain 
 
 ## Configuration
 
-Settings live in `config.yaml` in the catalog folder (`/usr/share/berserk/config.yaml`). Every key is optional:
+Your settings go in `~/.config/berserk/config.yaml`. Every key is optional: what you leave out comes from the catalog's own `/usr/share/berserk/config.yaml`, then from the defaults below. Don't edit the catalog's file, because that can keep `berserk sync` from updating it. With `--config <dir>`, only the `config.yaml` in that folder is used.
 
 ```yaml
 github_token: ""            # default: ""
@@ -343,8 +402,8 @@ docker_data_dir: ~/berserk  # default: ~/berserk
 |---|---|
 | `github_token` | A GitHub personal access token for the `binary` installer, which raises GitHub's download rate limit from 60 to 5,000 requests an hour. The `GITHUB_TOKEN` environment variable overrides it. |
 | `install_dir` | Where downloaded binaries go. berserk uses `sudo` when you can't write there yourself. |
-| `parallel` | Install and update several tools at once. Calls to pacman still run one at a time, so they never fight over the package lock. |
-| `verbose` | Show the raw output of `pipx`, `cargo`, `go` and the rest instead of capturing it. Useful when an install fails. |
+| `parallel` | Install and update up to four tools at once. pacman, npm, gem and `custom` installs still run one at a time each. |
+| `verbose` | Print each command before it runs. The output of the commands is always shown. |
 | `docker_data_dir` | Where container data lives. `~/` means your home folder. `--docker-clean` deletes its `docker` and `containers` sub-folders. |
 
 **Flags you can add to any command:**
@@ -358,7 +417,7 @@ berserk --version                               # which berserk you're running
 
 ## How berserk tracks what's installed
 
-Every successful install is recorded in `~/.local/state/berserk/installed.yaml` (or under `$XDG_STATE_HOME` if you set it). That's how `list`, `search -i` and `search --available` know what you have, even for tools whose commands don't match their name: `impacket` installs `secretsdump.py` and friends, never an `impacket` command.
+Every successful install is recorded in `~/.local/state/berserk/installed.yaml` (or under `$XDG_STATE_HOME` if you set it). It has each tool's package name, commands and version, so berserk can still update or remove a tool after its catalog entry has changed. It's also how `list`, `search -i` and `search --available` know what you have, even for tools whose commands don't match their name: `impacket` installs `secretsdump.py` and friends, never an `impacket` command.
 
 For tools you installed before berserk knew about them, it falls back to looking for the command on your `PATH`. Tools from the `git` installer have no such fallback, because a cloned repository puts nothing on `PATH`: a repository you cloned into `/opt/berserk` yourself won't count as installed until berserk installs it.
 
