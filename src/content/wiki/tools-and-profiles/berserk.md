@@ -255,7 +255,7 @@ Every tool needs a `name` and an `installer`.
 | `cargo` | crates.io, or a git repo if you set `repo` | `package` (defaults to `name`) |
 | `gem` | RubyGems | `package` (defaults to `name`) |
 | `npm` | npm, into `~/.local` | `package` (defaults to `name`) |
-| `binary` | The latest GitHub release | `repo: owner/repo` and `asset_pattern`, part of the file's name or, with a `*`, all of it: `frp_*_linux_amd64.tar.gz` |
+| `binary` | The latest GitHub release | `repo: owner/repo` and `asset_pattern`, part of the file's name or, with a `*`, all of it: `frp_*_linux_amd64.tar.gz`. AppImages work too (see below) |
 | `git` | A git repository, cloned to `/opt/berserk/<name>` | `repo: owner/repo` |
 | `system` | pacman | `arch_package` (defaults to `name`) |
 | `custom` | Your own shell commands | `steps: [cmd1, cmd2, ...]` |
@@ -270,6 +270,8 @@ Every tool needs a `name` and an `installer`.
 | `aliases` | Other names it can be installed by |
 | `depends` | pacman packages to install first: `depends: {arch: [openssl]}` |
 | `bins` | The commands the tool installs. berserk checks that they're there after an install, and for `binary` they're what it takes from the archive |
+| `env` | `binary` only: variables the tool always starts with (see below) |
+| `vm_env` | `binary` only: variables it starts with in a virtual machine |
 | `root` | `root: true` makes the commands in `bins` work with plain `sudo`, through links in `/usr/local/bin` |
 | `source` | A second way to install the tool, by compiling it, for `berserk install --source` (see below) |
 | `repo` | `custom` only: the GitHub project to check for new versions |
@@ -279,6 +281,27 @@ Every tool needs a `name` and an `installer`.
 | `entry_scripts` | `git` only: scripts to turn into commands (see below) |
 | `runtime` | `git` only, required with `entry_scripts`: currently `python` |
 | `pip_deps` | `git` and `pipx`: extra pip packages, on top of the ones the tool asks for |
+
+#### AppImages and variables
+
+With `asset_pattern: "*.AppImage"`, berserk installs the AppImage as a command. The menu entry and icons that come inside it are installed too, and removed with the tool.
+
+`env` and `vm_env` set variables for tools that need them. They work from the terminal and from the menu, and a variable you've set yourself wins:
+
+```yaml
+tools:
+  - name: en-croissant
+    installer: binary
+    repo: franciscoBSalgueiro/en-croissant
+    asset_pattern: "*_amd64.AppImage"
+    bins: [en-croissant]
+    depends:
+      arch: [fuse3]              # most AppImages need it to start
+    vm_env:
+      WEBKIT_DISABLE_DMABUF_RENDERER: "1"
+```
+
+If you change the variables later, the next `berserk update` applies them without downloading the tool again.
 
 #### Custom steps
 
